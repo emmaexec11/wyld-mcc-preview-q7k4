@@ -64,6 +64,7 @@ main>section:nth-of-type(even){background:var(--alt)}
 .tier .pr b{font-size:24px;font-weight:600;letter-spacing:-.03em;line-height:1.1;display:block}
 .tier .pr br{display:none}
 .tier .pr s{color:var(--mute);font-size:12px;display:block}
+.tier .pr .fs{display:block;margin-top:2px;font-style:normal;font-size:12px;font-weight:600;color:var(--ink)}
 .tier .pr .sv{display:block;margin-top:4px;font-style:normal;font-size:12px;font-weight:600;color:var(--accent)}
 .tag{position:absolute;top:-8px;left:56px;background:var(--accent);color:#fff;font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:0 8px;line-height:16px;border-radius:0;outline:2px solid #fff}
 .tag.g{background:var(--ink)}
@@ -237,14 +238,14 @@ dialog .x{position:absolute;right:8px;top:8px;width:44px;height:44px;border-radi
     <h3>How many packs?</h3>
     <label class="tier on" data-t="1"><input type="radio" name="tier" value="1" checked><span class="rb"></span>
       <span><b>1 pack · 3 tins</b><small>Hazelnut, Fallen Leaves, Raspberry Kiss<br>+ 1 free lip balm</small></span>
-      <span class="pr"><b>$30</b><br><s>$74.85</s><em class="sv">Save $44.85</em></span></label>
+      <span class="pr"><b>$30</b><br><s>$74.85</s><em class="sv">Save $44.85</em><i class="fs">Free shipping</i></span></label>
     <label class="tier" data-t="2"><span class="tag g">Keep one, give one</span><input type="radio" name="tier" value="2"><span class="rb"></span>
       <span><b>2 packs · 6 tins</b><small>Just $25 a pack.<br>One for you. One to give.<br>+ 1 free lip balm</small></span>
-      <span class="pr"><b>$50</b><br><s>$149.70</s><em class="sv">Save $99.70</em></span></label>
+      <span class="pr"><b>$50</b><br><s>$149.70</s><em class="sv">Save $99.70</em><i class="fs">Free shipping</i></span></label>
     <div class="gift"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="10" width="17" height="10.5" rx="1"/><path d="M12 10v10.5M3.5 14h17M12 10c-2-3.6-5.6-4-6-2.1-.3 1.5 2 2.1 6 2.1zm0 0c2-3.6 5.6-4 6-2.1.3 1.5-2 2.1-6 2.1z"/></svg><p><b>Free Holiday Spice lip balm</b><br>A 6 g tin with every order. Only while they last.</p></div>
     <p class="xmas" id="xmas"><b>Want it by Christmas?</b> Order by Dec 8.</p>
-    <div class="sum"><span>Shipping <b>$0</b></span><span>Total <b id="tot">$30</b> + tax</span></div>
-    <a class="cta" id="cta" href="https://naturallywyld.ca/cart/46636732252417:1,51349960294657:1?checkout">Get my pack · $30 →</a>
+    <div class="sum"><span>Shipping <b>Free</b></span><span>Total <b id="tot">$30</b> + tax</span></div>
+    <a class="cta" id="cta" href="https://naturallywyld.ca/cart/46636732252417:1,51349960294657:1?checkout">Get my pack · $30 · Free shipping</a>
     <p class="fine">Safe checkout with Shopify · <button class="linkbtn" type="button" data-open="faq-guarantee">30-day happiness guarantee</button><br>The crossed-out prices are our usual $24.95 per tin.</p>
   </div>
   <div class="ticks"><span>Made in Kelowna, BC</span><span>Vegan &amp; cruelty-free</span><span>No man-made dyes</span><span>Plastic-free tins</span></div>
@@ -392,7 +393,7 @@ dialog .x{position:absolute;right:8px;top:8px;width:44px;height:44px;border-radi
     <h2>Try all three for <em>$30</em></h2>
     <p class="lede" style="margin-bottom:8px"><b>Plus a free lip balm.</b> Only while they last.</p>
     <p class="lede">3 full-size tins. Free shipping in Canada.<br>24,000+ orders sent from Kelowna, BC.</p>
-    <a class="cta" id="cta2" href="https://naturallywyld.ca/cart/46636732252417:1,51349960294657:1?checkout">Get my pack · $30 →</a>
+    <a class="cta" id="cta2" href="https://naturallywyld.ca/cart/46636732252417:1,51349960294657:1?checkout">Get my pack · $30 · Free shipping</a>
     <p class="fine"><a href="#buy" style="text-decoration:underline">Change pack</a> · Tax added at checkout · 30-day happiness guarantee</p>
   </div>
 </div></section>
@@ -410,8 +411,8 @@ dialog .x{position:absolute;right:8px;top:8px;width:44px;height:44px;border-radi
 <script>
 (function(){
 var S="https://naturallywyld.ca/cart/",P="46636732252417",LB="51349960294657";
-var T={1:{u:P+":1,"+LB+":1",p:30,n:"1 pack + free lip balm",c:"Get my pack · $30 →"},
-       2:{u:P+":2,"+LB+":1",p:50,n:"2 packs + free lip balm",c:"Get 2 packs · $50 →"}};
+var T={1:{u:P+":1,"+LB+":1",p:30,n:"1 pack + free lip balm",c:"Get my pack · $30 · Free shipping"},
+       2:{u:P+":2,"+LB+":1",p:50,n:"2 packs + free lip balm",c:"Get 2 packs · $50 · Free shipping"}};
 // honest deadline: hide the Christmas line after Dec 8 (Pacific time)
 if(Date.now()>Date.parse("2026-12-09T08:00:00Z")){var xm=document.getElementById("xmas");if(xm)xm.hidden=true}
 function $(s){return document.querySelector(s)}function $$(s){return [].slice.call(document.querySelectorAll(s))}
