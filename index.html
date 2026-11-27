@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Multi-Colour Cream Tester Pack · Naturally Wyld (preview)</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="3 full-size Multi-Colour Creams for lips, cheeks and eyes. Coloured with fruit, vegetables and minerals. Hand-poured in Kelowna, BC.">
+<link rel="preload" as="image" href="a/pack-800.webp" imagesrcset="a/pack-500.webp 500w, a/pack-800.webp 800w" imagesizes="(max-width:560px) 100vw, 520px" fetchpriority="high">
+<link rel="preload" as="font" type="font/woff2" href="f/dmserif.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="f/inter-latin.woff2" crossorigin>
+<style>
+@font-face{font-family:"DM Serif Display";src:url(f/dmserif.woff2) format("woff2");font-display:swap;font-weight:400}
+@font-face{font-family:"DM Serif Display";src:url(f/dmserif-italic.woff2) format("woff2");font-style:italic;font-display:swap;font-weight:400}
+@font-face{font-family:Inter;src:url(f/inter-latin.woff2) format("woff2");font-display:swap;font-weight:100 900}
+:root{--bg:#fbf6ef;--card:#fff;--ink:#2a211c;--mute:#6f625a;--line:#eadfd3;--berry:#8e2a3b;--berry2:#a8394c;--sage:#6f7f63;--gold:#e0a93b;--hz:#a57d5a;--fl:#7b2b3d;--rk:#c42a52;--ts:#c0603a;--rw:#8a2e33;--r:16px}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;letter-spacing:-.01em;margin:0}
+h1{font-size:clamp(30px,8.6vw,44px);line-height:1.04}
+h2{font-size:clamp(27px,7.4vw,38px);line-height:1.08;text-align:center}
+h2 em,h1 em{font-style:italic;color:var(--berry)}
+.wrap{max-width:560px;margin:0 auto;padding:0 18px}
+section{padding:44px 0}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--sage);text-align:center;margin:0 0 10px}
+.lede{color:var(--mute);text-align:center;margin:10px auto 0;max-width:30em}
+.stars{color:var(--gold);letter-spacing:1px}
+.bar{background:var(--ink);color:#fff;font-size:12.5px;font-weight:600;letter-spacing:.04em;text-align:center;padding:8px 12px}
+/* hero */
+.hero{padding:6px 0 8px}
+.rate{display:flex;align-items:center;justify-content:center;gap:8px;font-size:13.5px;color:var(--mute);margin:4px 0 6px}
+.rate b{color:var(--ink)}
+.hero h1{text-align:center}
+.sub{text-align:center;color:var(--mute);margin:8px auto 0;font-size:15.5px;max-width:28em}
+.gal{position:relative;margin:12px -18px 0}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:0}
+.track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:center;aspect-ratio:4/3;position:relative;background:#f3ece3;overflow:hidden}
+.slide img,.slide video{width:100%;height:100%;object-fit:cover}
+.chip{position:absolute;left:12px;bottom:12px;background:rgba(255,255,255,.92);border-radius:999px;padding:6px 11px;font-size:12.5px;font-weight:600;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.dots{display:flex;justify-content:center;gap:6px;margin-top:8px}
+.dots i{width:6px;height:6px;border-radius:50%;background:#d8cabc;display:block}
+.dots i.on{background:var(--ink);width:18px;border-radius:3px}
+.thumbs{display:flex;gap:6px;justify-content:center;margin-top:8px}
+.shades{display:flex;justify-content:center;gap:14px;margin:14px 0 4px;font-size:13.5px}
+.shades span{display:flex;align-items:center;gap:6px}
+.dot{width:14px;height:14px;border-radius:50%;display:inline-block;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.use{text-align:center;font-size:14px;color:var(--mute);margin:2px 0 0}
+/* offer */
+.offer{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px 14px 12px;margin-top:12px;box-shadow:0 6px 24px rgba(60,40,20,.06)}
+.offer h3{font-family:Inter,sans-serif;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:0 0 8px}
+.tier{display:grid;grid-template-columns:22px 1fr auto;gap:10px;align-items:center;border:1.5px solid var(--line);border-radius:14px;padding:9px 12px;margin-bottom:8px;cursor:pointer;position:relative;background:#fff;transition:border-color .15s,background .15s}
+.tier input{position:absolute;opacity:0;pointer-events:none}
+.tier .rb{width:20px;height:20px;border-radius:50%;border:2px solid #cbbcae;display:grid;place-items:center}
+.tier.on{border-color:var(--ink);background:#fffdfa}
+.tier.on .rb{border-color:var(--ink)}
+.tier.on .rb:after{content:"";width:10px;height:10px;border-radius:50%;background:var(--ink)}
+.tier b{display:block;font-size:15.5px}
+.tier small{display:block;color:var(--mute);font-size:12.8px;line-height:1.35;margin-top:2px}
+.tier .pr{text-align:right;white-space:nowrap}
+.tier .pr b{font-size:18px}
+.tier .pr s{color:#a39488;font-size:12.5px}
+.tag{position:absolute;top:-9px;right:12px;background:var(--berry);color:#fff;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:999px}
+.tag.g{background:var(--sage)}
+.mini{display:flex;gap:4px;margin-top:6px}
+.mini img{width:30px;height:30px;border-radius:6px;background:#f6f0e8;object-fit:contain}
+.cta{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:56px;border:0;border-radius:14px;background:var(--ink);color:#fff;font:700 17px/1.2 Inter,sans-serif;text-decoration:none;margin-top:6px;box-shadow:0 6px 16px rgba(42,33,28,.22);-webkit-tap-highlight-color:transparent}
+.cta:active{transform:translateY(1px)}
+.fine{font-size:12.8px;color:var(--mute);text-align:center;margin:10px 0 0;line-height:1.5}
+.fine a{color:var(--mute)}
+.trust{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:14px;text-align:center;font-size:11.5px;color:var(--mute);line-height:1.25}
+.trust div{background:#f5eee5;border-radius:12px;padding:10px 4px}
+.trust b{display:block;font-size:18px;margin-bottom:3px}
+/* quote strip */
+.qs{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 18px 8px;margin:0 -18px;scrollbar-width:none}
+.qs::-webkit-scrollbar{display:none}
+.q{flex:0 0 84%;scroll-snap-align:center;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.q p{margin:6px 0 8px;font-size:15px}
+.who{font-size:12.5px;color:var(--mute)}
+.vb{color:var(--sage);font-weight:600}
+/* videos */
+.vids{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:18px 18px 6px;margin:0 -18px;scrollbar-width:none}
+.vids::-webkit-scrollbar{display:none}
+.vid{flex:0 0 46%;aspect-ratio:9/16;border-radius:16px;overflow:hidden;background:#e9e0d6;scroll-snap-align:start;position:relative}
+.vid video{width:100%;height:100%;object-fit:cover}
+.vid span{position:absolute;left:8px;bottom:8px;color:#fff;font-size:11.5px;font-weight:600;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+/* shades */
+.sg{display:grid;gap:10px;margin-top:20px}
+.sh{display:grid;grid-template-columns:76px 1fr;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px}
+.sh img{width:76px;height:76px;object-fit:contain;background:#f8f2ea;border-radius:12px}
+.sh b{font-size:16px}
+.sh p{margin:3px 0 0;font-size:13.8px;color:var(--mute)}
+.sh q{display:inline;font-size:13.5px;font-style:italic;color:var(--ink)}.sh q:before{content:"\201C"}.sh q:after{content:"\201D"}.sh p+q{margin-top:6px}.sh div>q{display:inline-block;margin-top:6px}
+.swatch{margin-top:16px;border-radius:var(--r);overflow:hidden}
+.note{background:#f3ece3;border-radius:var(--r);padding:14px 16px;margin-top:14px;font-size:14px}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px;text-align:center}
+.steps div{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 8px}
+.steps b{display:block;font-family:"DM Serif Display",serif;font-size:26px;color:var(--berry);font-weight:400}
+.steps span{font-size:13.5px;font-weight:600}
+.steps small{display:block;color:var(--mute);font-size:12px;margin-top:3px}
+/* size */
+.size{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:18px}
+.size figure{margin:0;position:relative;border-radius:14px;overflow:hidden;aspect-ratio:4/5;background:#eee}
+.size img{width:100%;height:100%;object-fit:cover}
+.size figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 10px 8px;background:linear-gradient(transparent,rgba(0,0,0,.6));color:#fff;font-size:12px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px;text-align:center}
+.facts div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 6px;font-size:12.5px;color:var(--mute)}
+.facts b{display:block;color:var(--ink);font-size:17px}
+/* compare */
+.cmp{width:100%;border-collapse:separate;border-spacing:0;margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;font-size:14px}
+.cmp th,.cmp td{padding:11px 10px;border-bottom:1px solid var(--line);text-align:center}
+.cmp tr:last-child td{border-bottom:0}
+.cmp td:first-child,.cmp th:first-child{text-align:left}
+.cmp th{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);font-weight:700}
+.cmp .us{background:#fbf3f0;font-weight:700;color:var(--berry)}
+/* reviews */
+.score{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-top:18px}
+.big{font-family:"DM Serif Display",serif;font-size:46px;line-height:1;text-align:center}
+.big small{display:block;font-family:Inter;font-size:12px;color:var(--mute);margin-top:4px}
+.hist div{display:grid;grid-template-columns:22px 1fr 34px;gap:8px;align-items:center;font-size:12px;color:var(--mute);margin:3px 0}
+.hist i{height:7px;border-radius:4px;background:#efe6dc;display:block;overflow:hidden}
+.hist i:after{content:"";display:block;height:100%;width:var(--w);background:var(--gold)}
+.pics{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:14px}
+.pics img{aspect-ratio:4/5;width:100%;height:auto;object-fit:cover;border-radius:10px}
+.chips{display:flex;gap:7px;overflow-x:auto;margin:16px -18px 0;padding:0 18px 4px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:0 0 auto;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 13px;font:600 13px Inter,sans-serif;color:var(--ink);min-height:38px}
+.chips button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.rv{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:15px;margin-top:10px}
+.rv h4{margin:5px 0 4px;font-size:15px}
+.rv p{margin:0 0 8px;font-size:14.5px}
+.rv[hidden]{display:none}
+/* ingredients */
+.ing{display:grid;gap:10px;margin-top:18px}
+.ing div{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px}
+.ing b{font-size:15px}
+.ing p{margin:4px 0 0;color:var(--mute);font-size:14px}
+.never{text-align:center;font-size:13px;color:var(--mute);margin-top:14px;line-height:1.7}
+.never b{color:var(--berry);letter-spacing:.06em}
+/* faq */
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-top:9px;padding:0 16px}
+summary{list-style:none;cursor:pointer;padding:15px 26px 15px 0;font-weight:600;font-size:15px;position:relative}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";position:absolute;right:0;top:12px;font-size:22px;font-weight:400;color:var(--mute)}
+details[open] summary:after{content:"–"}
+details p{margin:0 0 15px;color:var(--mute);font-size:14.5px}
+/* founder */
+.founder{display:grid;grid-template-columns:72px 1fr;gap:14px;align-items:center;background:#f3ece3;border-radius:var(--r);padding:16px}
+.founder img{width:72px;height:72px;border-radius:50%;object-fit:cover}
+.founder p{margin:0;font-size:14.5px}
+.founder small{display:block;color:var(--mute);margin-top:6px;font-size:12.5px}
+.final{background:var(--ink);color:#fff;border-radius:24px;padding:26px 18px;text-align:center}
+.final h2{color:#fff}
+.final .lede{color:#d9cfc6}
+.final .cta{background:#fff;color:var(--ink);margin-top:16px}
+.final .fine,.final .fine a{color:#cbbfb5}
+footer{text-align:center;font-size:12px;color:var(--mute);padding:24px 18px 110px}
+/* sticky */
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(251,246,239,.97);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom));transform:translateY(110%);transition:transform .25s}
+.sticky.show{transform:none}
+.sticky .in{max-width:560px;margin:0 auto;display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center}
+.sticky b{display:block;font-size:14.5px}
+.sticky small{color:var(--mute);font-size:12px}
+.sticky .cta{margin:0;min-height:50px;padding:0 20px;font-size:15.5px;width:auto}
+.lazy{content-visibility:auto;contain-intrinsic-size:auto 900px}
+@media (min-width:700px){.gal{margin:14px 0 0;border-radius:20px;overflow:hidden}.q{flex-basis:46%}.vid{flex-basis:30%}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="bar">Free shipping in Canada · Hand-poured in Kelowna</div>
+
+<main>
+<!-- HERO + BUY BOX -->
+<section class="hero"><div class="wrap">
+  <div class="rate"><span class="stars" aria-hidden="true">★★★★½</span><span><b>4.55</b> / 5 from <b>1,031</b> reviews</span></div>
+  <h1>One tin for lips, cheeks <em>&amp;</em> eyes.</h1>
+  <p class="sub">3 full-size tins, coloured with fruit, veg &amp; minerals. Swipe on with a finger. No brushes.</p>
+
+  <div class="gal" aria-roledescription="carousel">
+    <div class="track" id="track">
+      <div class="slide"><img src="a/pack-800.webp" srcset="a/pack-500.webp 500w, a/pack-800.webp 800w" sizes="(max-width:560px) 100vw, 520px" width="800" height="800" alt="The 3-shade tester pack: Hazelnut, Fallen Leaves and Raspberry Kiss tins, open" fetchpriority="high"><span class="chip">3 full-size tins · 7 g each</span></div>
+      <div class="slide"><img src="a/face-blonde.webp" width="800" height="800" loading="lazy" alt="Soft flush of colour on cheeks, lids and lips"><span class="chip">One tin · cheeks, lids, lips</span></div>
+      <div class="slide"><img src="a/swatch-arm-800.webp" width="800" height="800" loading="lazy" alt="Arm swatches of Multi-Colour Cream shades"><span class="chip">Sheer to buildable colour</span></div>
+      <div class="slide"><img src="a/rv-sixmonths.webp" width="480" height="600" loading="lazy" alt="Customer photo: three tins in the palm of a hand"><span class="chip">Real size, in a customer's hand</span></div>
+      <div class="slide"><img src="a/face-latina.webp" width="500" height="625" loading="lazy" alt="Customer wearing Multi-Colour Cream"><span class="chip">Real customers, real shades</span></div>
+    </div>
+    <div class="dots" id="dots"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+  </div>
+
+
+  <div class="offer" id="buy">
+    <h3>Choose your pack</h3>
+    <label class="tier on" data-t="1"><input type="radio" name="tier" value="1" checked><span class="rb"></span>
+      <span><b>Tester Pack · 3 shades</b><small>Hazelnut, Fallen Leaves, Raspberry Kiss</small></span>
+      <span class="pr"><b>$30</b><br><s>$74.85</s></span></label>
+    <label class="tier" data-t="2"><span class="tag">5 shades</span><input type="radio" name="tier" value="2"><span class="rb"></span>
+      <span><b>Pack + 2 more shades</b><small>+ Terracotta Sunset &amp; Rosewood, $10 each</small>
+      </span>
+      <span class="pr"><b>$50</b><br><s>$124.75</s></span></label>
+    <label class="tier" data-t="3"><span class="tag g">Keep one, gift one</span><input type="radio" name="tier" value="3"><span class="rb"></span>
+      <span><b>2 Tester Packs · 6 tins</b><small>One for you, one to give</small></span>
+      <span class="pr"><b>$60</b><br><s>$149.70</s></span></label>
+    <a class="cta" id="cta" href="https://naturallywyld.ca/cart/46636732252417:1?checkout">Get my 3 shades · $30 →</a>
+    <p class="fine">Free shipping in Canada · plus tax · <a href="https://naturallywyld.ca/policies/refund-policy" target="_blank" rel="noopener">30-day happiness guarantee</a><br>"Reg." prices are our everyday $24.95 per tin.</p>
+  </div>
+
+  <div class="trust">
+    <div><b>🇨🇦</b>Made in Kelowna, BC</div>
+    <div><b>🍓</b>Fruit &amp; veg pigments</div>
+    <div><b>🐰</b>Vegan &amp; cruelty-free</div>
+    <div><b>♻️</b>Plastic-free tins</div>
+  </div>
+</div></section>
+
+<!-- QUICK PROOF -->
+<section style="padding-top:18px"><div class="wrap">
+  <p class="eyebrow">What customers say</p>
+  <div class="qs">
+    <div class="q"><span class="stars">★★★★★</span><p>"Each color cream works with my skin tone which was a wonderful surprise. Moisturising, flattering, and so easy to use and take with you."</p><div class="who">Nao H. · <span class="vb">Verified buyer</span> · Nov 2026</div></div>
+    <div class="q"><span class="stars">★★★★★</span><p>"I have mature skin and I'm fair with silver hair. I thought the Fallen Leaves and Coffee Bean might be too dark for me but I love them the best!"</p><div class="who">Brenda · <span class="vb">Verified buyer</span> · Nov 2026</div></div>
+    <div class="q"><span class="stars">★★★★★</span><p>"So pleasantly surprised. I was influenced doom scrolling and have no regrets. Great pigment, feels nice on the skin."</p><div class="who">Renee G. · <span class="vb">Verified buyer</span> · Nov 2026</div></div>
+  </div>
+</div></section>
+
+<!-- UGC VIDEO -->
+<section class="lazy" style="padding-top:20px"><div class="wrap">
+  <h2>See it on <em>real</em> skin</h2>
+  <p class="lede">Unfiltered clips from customers and creators. Tap to pause.</p>
+  <div class="vids">
+    <div class="vid"><video muted loop playsinline preload="none" poster="a/v05.webp" data-src="a/v05.mp4"></video></div>
+    <div class="vid"><video muted loop playsinline preload="none" poster="a/v01.webp" data-src="a/v01.mp4"></video><span>@simaranjeetkaurmavi</span></div>
+    <div class="vid"><video muted loop playsinline preload="none" poster="a/v06.webp" data-src="a/v06.mp4"></video></div>
+    <div class="vid"><video muted loop playsinline preload="none" poster="a/v07.webp" data-src="a/v07.mp4"></video><span>@ossum_inthecity</span></div>
+    <div class="vid"><video muted loop playsinline preload="none" poster="a/v03.webp" data-src="a/v03.mp4"></video><span>@mommycristinaknows</span></div>
+    <div class="vid"><video muted loop playsinline preload="none" poster="a/v08.webp" data-src="a/v08.mp4"></video></div>
+  </div>
+</div></section>
+
+<!-- SHADE GUIDE -->
+<section class="lazy"><div class="wrap">
+  <p class="eyebrow">Shade guide</p>
+  <h2>Three shades that <em>work together</em></h2>
+  <p class="lede">The colour is sheer on the first swipe and builds with a second layer, so you can go soft for day or deeper for evening.</p>
+  <div class="sg">
+    <div class="sh"><img src="a/tin-hz.webp" alt="Hazelnut tin" width="76" height="76" loading="lazy"><div><b>Hazelnut</b> <span class="dot" style="background:var(--hz);width:12px;height:12px;vertical-align:-1px"></span><p>Warm nude-brown. A soft lid colour or an everyday lip.</p><q>The carmel colour is so pretty on my eyes.</q> <span class="who">· Debbie</span></div></div>
+    <div class="sh"><img src="a/tin-fl.webp" alt="Fallen Leaves tin" width="76" height="76" loading="lazy"><div><b>Fallen Leaves</b> <span class="dot" style="background:var(--fl);width:12px;height:12px;vertical-align:-1px"></span><p>Deep cranberry-wine. Sheer it out on cheeks or layer it on lips.</p><q>The maroon is a gorgeous fall colour.</q> <span class="who">· Debbie</span></div></div>
+    <div class="sh"><img src="a/tin-rk.webp" alt="Raspberry Kiss tin" width="76" height="76" loading="lazy"><div><b>Raspberry Kiss</b> <span class="dot" style="background:var(--rk);width:12px;height:12px;vertical-align:-1px"></span><p>Bright berry-pink. A flush on cheeks, a pop on lips.</p><q>The raspberry, the colour is vibrant and it sticks to the lips.</q> <span class="who">· Victoria L.</span></div></div>
+  </div>
+  <div class="note"><b>Good to know:</b> the finish has a soft shimmer from mineral micas, and it wears like a cream stain rather than a heavy matte paint.</div>
+</div></section>
+
+<!-- HOW TO -->
+<section class="lazy" style="padding-top:8px"><div class="wrap">
+  <h2>Swipe. Tap. <em>Done.</em></h2>
+  <div class="steps">
+    <div><b>1</b><span>Swipe</span><small>A fingertip of colour from the tin</small></div>
+    <div><b>2</b><span>Tap</span><small>On cheeks, lids or lips</small></div>
+    <div><b>3</b><span>Blend</span><small>Add a second layer for more colour</small></div>
+  </div>
+  <div class="qs" style="margin-top:14px">
+    <div class="q"><span class="stars">★★★★★</span><p>"I want the most simple get ready routine possible... One colour and I can put it on my lips, my cheeks and my eyes."</p><div class="who">Alicia Wu · <span class="vb">Verified buyer</span></div></div>
+    <div class="q"><span class="stars">★★★★★</span><p>"As an older woman I need colour but have to be careful what I wear. This is the easiest to apply and just as easy to wear."</p><div class="who">Karen M. · <span class="vb">Verified buyer</span></div></div>
+  </div>
+</div></section>
+
+<!-- SIZE -->
+<section class="lazy"><div class="wrap">
+  <p class="eyebrow">Real size</p>
+  <h2>Full-size. <em>Pocket-size.</em></h2>
+  <p class="lede">Each slide tin holds 7 g of cream and fits a pocket or small bag. Here's what they look like in customers' hands.</p>
+  <div class="size">
+    <figure><img src="a/rv-victoria.webp" alt="Customer holding three tins" width="399" height="499" loading="lazy"><figcaption>Victoria L. · "They fit into small handbags, pockets, or purses easily"</figcaption></figure>
+    <figure><img src="a/v07.webp" alt="Creator holding three tins" width="360" height="640" loading="lazy"><figcaption>@ossum_inthecity</figcaption></figure>
+  </div>
+  <div class="facts">
+    <div><b>7 g</b>per tin</div>
+    <div><b>3</b>full-size tins</div>
+    <div><b>$10</b>per tin in the pack</div>
+  </div>
+  <div class="note">Tip from reviews: slide the lid closed after each use to keep the cream soft and creamy.</div>
+</div></section>
+
+<!-- COMPARE -->
+<section class="lazy" style="padding-top:8px"><div class="wrap">
+  <h2>One tin vs. <em>three products</em></h2>
+  <table class="cmp">
+    <tr><th></th><th class="us">Multi-Colour Cream</th><th>Usual routine</th></tr>
+    <tr><td>Blush, lip and lid colour</td><td class="us">1 tin</td><td>3 products</td></tr>
+    <tr><td>Colour from</td><td class="us">Fruit, veg &amp; minerals</td><td>Varies</td></tr>
+    <tr><td>Packaging</td><td class="us">Plastic-free metal tin</td><td>Plastic compacts &amp; tubes</td></tr>
+    <tr><td>Applies with</td><td class="us">Your fingers</td><td>Brushes &amp; sponges</td></tr>
+    <tr><td>Made</td><td class="us">Hand-poured in Kelowna, BC</td><td>Varies</td></tr>
+  </table>
+</div></section>
+
+<!-- REVIEWS -->
+<section class="lazy" id="reviews"><div class="wrap">
+  <p class="eyebrow">Reviews</p>
+  <h2>1,031 reviews. <em>Here's the real breakdown.</em></h2>
+  <div class="score">
+    <div class="big">4.55<small><span class="stars">★★★★½</span><br>1,031 reviews</small></div>
+    <div class="hist">
+      <div>5★<i style="--w:74%"></i>762</div>
+      <div>4★<i style="--w:13%"></i>139</div>
+      <div>3★<i style="--w:9%"></i>88</div>
+      <div>2★<i style="--w:2%"></i>21</div>
+      <div>1★<i style="--w:2%"></i>21</div>
+    </div>
+  </div>
+  <div class="pics">
+    <img src="a/rv-glo.webp" alt="Customer photo from Glo P." width="480" height="600" loading="lazy">
+    <img src="a/rv-sig.webp" alt="Customer photo from Sig" width="480" height="600" loading="lazy">
+    <img src="a/rv-kimh.webp" alt="Swatches on a hand, photo from Kim H." width="480" height="600" loading="lazy">
+    <img src="a/rv-peggy.webp" alt="Customer photo from Peggy" width="480" height="600" loading="lazy">
+    <img src="a/rv-kelsey.webp" alt="Customer photo from Kelsey E." width="480" height="600" loading="lazy">
+    <img src="a/rv-aliciawu.webp" alt="Tins in a customer's hand, photo from Alicia Wu" width="480" height="600" loading="lazy">
+  </div>
+  <div class="chips" id="chips">
+    <button class="on" data-f="all">All</button><button data-f="tone">Skin tone &amp; shade</button><button data-f="mature">Mature skin</button><button data-f="wear">Wear time</button><button data-f="gift">Gifting</button><button data-f="size">Size &amp; travel</button>
+  </div>
+  <div id="rvs">
+    <div class="rv" data-k="mature wear"><span class="stars">★★★★★</span><h4>The best!</h4><p>"I have mature skin, tried literally hundreds of products over the years, this one not only comes beautifully packaged ideal for travel, but also surpassed my expectations... it leaves a sun kissed effect that lasts throughout the day."</p><div class="who">Glo P. · <span class="vb">Verified buyer</span> · May 2026</div></div>
+    <div class="rv" data-k="tone"><span class="stars">★★★★★</span><h4>Works with my skin tone</h4><p>"Lovely product! Each color cream works with my skin tone which was a wonderful surprise. Moisturising, flattering, and so easy to use and take with you. Love that it is a local/BC product, made in Canada."</p><div class="who">Nao H. · <span class="vb">Verified buyer</span> · Nov 2026</div></div>
+    <div class="rv" data-k="tone mature"><span class="stars">★★★★★</span><h4>Fair, silver hair, love the darker shades</h4><p>"Purchased the tester pack plus the coffee bean and I love them all! I have mature skin and I'm fair with silver hair. I thought the Fallen Leaves and Coffee Bean might be too dark for me but I love them the best! I use them on my eye lids, cheeks and lips."</p><div class="who">Brenda · <span class="vb">Verified buyer</span> · Nov 2026</div></div>
+    <div class="rv" data-k="wear tone"><span class="stars">★★★★★</span><h4>Stays on all day</h4><p>"The pink is just gorgeous and pink, the maroon is a gorgeous fall colour and the carmel colour is so pretty on my eyes. Dark brown eyes. I use a brush to put it on and it stays on all day."</p><div class="who">Debbie · <span class="vb">Verified buyer</span> · Nov 2026</div></div>
+    <div class="rv" data-k="mature wear"><span class="stars">★★★★★</span><h4>At 73, goes on smooth</h4><p>"They are so handy to tuck in your purse or your travel bag. I am 73 years old and they go on nice and smooth. They make my skin glow. I use the raspberry on my lips and [they] last for a long time."</p><div class="who">Norma · Nov 2026</div></div>
+    <div class="rv" data-k="wear"><span class="stars">★★★★★</span><h4>Six months in</h4><p>"First time trying something from this brand. I've been using it for 6 months now. It stays put, doesn't wear off. So smooth and hydrating, doesn't dry out the lips."</p><div class="who">Verified buyer · Aug 2026</div></div>
+    <div class="rv" data-k="gift size"><span class="stars">★★★★★</span><h4>Coming back for Christmas presents</h4><p>"I love the size of these little tins (they fit into small handbags, pockets, or purses easily)... I particularly appreciate that these are made in Canada by Canadian craftspeople. I'm coming back for more for Christmas presents this year! OK, and maybe for some more for me 😀"</p><div class="who">Victoria L. · <span class="vb">Verified buyer</span> · Sep 2026</div></div>
+    <div class="rv" data-k="gift"><span class="stars">★★★★★</span><h4>One for me, one to gift</h4><p>"I really love this product. The colours are very pretty and it goes on nice and smoothly. I ordered one set for myself and one to give as a Christmas gift."</p><div class="who">Nancy H. · <span class="vb">Verified buyer</span> · Nov 2026</div></div>
+    <div class="rv" data-k="gift"><span class="stars">★★★★★</span><h4>Another set for my granddaughter</h4><p>"Love the colours, the cute little tins, the fact they are Canadian, but mostly I love the way it feels on your skin… smooth and silky! They use natural fruit for colours, so I felt good buying another set for my Granddaughter for Christmas!"</p><div class="who">K. Denomme · <span class="vb">Verified buyer</span> · Nov 2026</div></div>
+    <div class="rv" data-k="size wear"><span class="stars">★★★★★</span><h4>Pleasantly surprised</h4><p>"The colour lasts long and you don't need much of it. Goes on flawlessly. I bought the sample pack and the little tins are easy to pop into a pocket or purse. I will definitely be purchasing more when I run out!"</p><div class="who">Janice · <span class="vb">Verified buyer</span> · Nov 2026</div></div>
+    <div class="rv" data-k="size"><span class="stars">★★★★★</span><h4>Perfect for travel</h4><p>"I really loved them, size is perfect for travel or purse, and so easy to apply. I have been complimented on my fresh glow!!!"</p><div class="who">Catherine B. · <span class="vb">Verified buyer</span> · Nov 2026</div></div>
+    <div class="rv" data-k="tone wear"><span class="stars">★★★★★</span><h4>Great starter set</h4><p>"Great starter set! The browns are awesome for eye shadow layers and I love the Raspberry for lips!"</p><div class="who">Kim H. · <span class="vb">Verified buyer</span> · Sep 2026</div></div>
+  </div>
+  <p class="fine">Real Judge.me reviews of the tester pack, shown word for word (some shortened with "..."). "Verified buyer" is Judge.me's own label.</p>
+</div></section>
+
+<!-- INGREDIENTS -->
+<section class="lazy"><div class="wrap">
+  <p class="eyebrow">What's inside</p>
+  <h2>Colour from <em>fruit, veg &amp; minerals</em></h2>
+  <div class="ing">
+    <div><b>🍇 The colour</b><p>Raspberry powder, beet root powder, bilberry extract, iron oxides and micas.</p></div>
+    <div><b>🌿 The cream</b><p>Shea butter, jojoba oil, olive squalane, castor oil, green tea extract, vitamin E and hyaluronic acid.</p></div>
+    <div><b>🌵 The texture</b><p>Myrica berry wax, candelilla wax, bamboo silica and sunflower lecithin. No beeswax.</p></div>
+  </div>
+  <p class="never"><b>NEVER:</b> parabens · PEGs · synthetic dyes · talc · fragrance · phthalates · petroleum · carmine</p>
+  <p class="fine">Full ingredient list is printed on every tin.</p>
+</div></section>
+
+<!-- FAQ -->
+<section class="lazy" style="padding-top:8px"><div class="wrap">
+  <h2>Questions, <em>answered</em></h2>
+  <details><summary>Will these shades suit my skin tone?</summary><p>The three shades are a warm nude, a deep cranberry and a berry-pink. Because the colour is sheer to start and builds with layers, customers with fair, medium and deep skin tones wear them. See the reviews above filtered by "Skin tone &amp; shade".</p></details>
+  <details><summary>How big is each tin?</summary><p>Each tin is a full-size 7 g slide tin. It's small enough for a pocket or purse. A little goes a long way, because you only need a fingertip of colour.</p></details>
+  <details><summary>Can I really use it on my eyes, cheeks and lips?</summary><p>Yes, that's what it's made for. Tap it on lids, dab it on cheeks and swipe it on lips. Many reviewers wear one shade in all three places.</p></details>
+  <details><summary>Is it matte or shimmery?</summary><p>It has a soft shimmer from mineral micas and a creamy, stain-like finish.</p></details>
+  <details><summary>I have sensitive skin. Can I use it?</summary><p>Every ingredient is listed on the tin, and there's no added fragrance. If your skin is sensitive, patch-test on your inner arm first, and check the list for anything you avoid.</p></details>
+  <details><summary>What's the happiness guarantee?</summary><p>We offer a 30-day guarantee. If something isn't right, email hello@naturallywyld.ca and our family will work to make it right. <a href="https://naturallywyld.ca/policies/refund-policy" target="_blank" rel="noopener">Read the full terms</a>.</p></details>
+  <details><summary>What does it cost at checkout?</summary><p>The pack is $30, shipping within Canada is free, and sales tax is added at checkout based on your province.</p></details>
+</div></section>
+
+<!-- FOUNDER -->
+<section class="lazy" style="padding-top:8px"><div class="wrap">
+  <div class="founder"><img src="a/carol.webp" alt="Carol Doherty, founder" width="72" height="72" loading="lazy"><p>"Years of health issues sent our family looking for products we could actually trust. We couldn't find them, so we started making our own. Every tin is still hand-poured by us in Kelowna."<small>Carol Doherty · Founder, Naturally Wyld</small></p></div>
+</div></section>
+
+<!-- FINAL CTA -->
+<section class="lazy" style="padding-top:8px"><div class="wrap">
+  <div class="final">
+    <h2>Try all three for <em style="color:#f1b7c1">$30</em></h2>
+    <p class="lede">3 full-size tins, free shipping across Canada, and 24,000+ orders shipped from Kelowna, BC.</p>
+    <a class="cta" id="cta2" href="https://naturallywyld.ca/cart/46636732252417:1?checkout">Get my 3 shades · $30 →</a>
+    <p class="fine"><a href="#buy" style="text-decoration:underline">Change pack</a> · plus tax · 30-day happiness guarantee</p>
+  </div>
+</div></section>
+</main>
+
+<footer>© Naturally Wyld · Kelowna, BC · Preview build, not the live page</footer>
+
+<div class="sticky" id="sticky" aria-hidden="true"><div class="in">
+  <div><b id="sName">Tester Pack · 3 shades</b><small><span class="stars">★★★★½</span> 4.55 · free shipping</small></div>
+  <a class="cta" id="cta3" href="https://naturallywyld.ca/cart/46636732252417:1?checkout">$30 · Get it →</a>
+</div></div>
+
+<script>
+(function(){
+var S="https://naturallywyld.ca/cart/",P="46636732252417",TS="49513723461889",RW="49513723101441";
+var T={1:{u:P+":1",p:30,n:"Tester Pack · 3 shades",c:"Get my 3 shades · $30 →"},
+       2:{u:P+":1,"+TS+":1,"+RW+":1",p:50,n:"Pack + 2 shades · 5 tins",c:"Get my 5 shades · $50 →"},
+       3:{u:P+":2",p:60,n:"2 Tester Packs · 6 tins",c:"Get 2 packs · $60 →"}};
+var cta=document.getElementById("cta"),cta2=document.getElementById("cta2"),cta3=document.getElementById("cta3"),sName=document.getElementById("sName");
+function set(t){var o=T[t],h=S+o.u+"?checkout";
+  [cta,cta2,cta3].forEach(function(a){a.href=h});cta.textContent=o.c;cta2.textContent=o.c;cta3.textContent="$"+o.p+" · Get it →";sName.textContent=o.n;
+  document.querySelectorAll(".tier").forEach(function(l){l.classList.toggle("on",l.dataset.t==t)});}
+document.querySelectorAll(".tier input").forEach(function(i){i.addEventListener("change",function(){set(i.value)})});
+// gallery dots
+var tr=document.getElementById("track"),ds=document.querySelectorAll("#dots i");
+tr.addEventListener("scroll",function(){var k=Math.round(tr.scrollLeft/tr.clientWidth);ds.forEach(function(d,j){d.classList.toggle("on",j===k)})},{passive:true});
+// sticky after buy box leaves view
+var st=document.getElementById("sticky"),buy=document.getElementById("buy");
+if("IntersectionObserver" in window){
+ new IntersectionObserver(function(e){var v=e[0];var hide=v.isIntersecting;st.classList.toggle("show",!hide);st.setAttribute("aria-hidden",hide)}).observe(cta);
+ // lazy videos
+ var vo=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){if(!v.src&&v.dataset.src){v.src=v.dataset.src}v.play&&v.play().catch(function(){})}else{v.pause&&v.pause()}})},{rootMargin:"200px"});
+ document.querySelectorAll("video[data-src]").forEach(function(v){vo.observe(v);v.addEventListener("click",function(){v.paused?v.play():v.pause()})});
+}
+// review filters
+document.getElementById("chips").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;
+ document.querySelectorAll("#chips button").forEach(function(x){x.classList.toggle("on",x===b)});
+ var f=b.dataset.f;document.querySelectorAll("#rvs .rv").forEach(function(r){r.hidden=!(f==="all"||r.dataset.k.split(" ").indexOf(f)>-1)})});
+})();
+</script>
+</body>
+</html>
