@@ -6,386 +6,224 @@
 <title>Multi-Colour Cream Tester Pack · Naturally Wyld (preview)</title>
 <meta name="robots" content="noindex,nofollow">
 <link rel="icon" href="data:,">
-<meta name="description" content="3 full-size Multi-Colour Creams for lips, cheeks and eyes. Coloured with fruit, vegetables and minerals. Hand-poured in Kelowna, BC.">
+<meta name="description" content="3 full-size Multi-Colour Creams for lips, cheeks and eyes. Coloured with fruit, vegetables and minerals. Made by hand in Kelowna, BC.">
 <link rel="preload" as="image" href="a/pack-800.webp" imagesrcset="a/pack-500.webp 500w, a/pack-800.webp 800w" imagesizes="(max-width:560px) 100vw, 520px" fetchpriority="high">
-<link rel="preload" as="font" type="font/woff2" href="f/dmserif.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="f/inter-latin.woff2" crossorigin>
 <style>
-@font-face{font-family:"DM Serif Display";src:url(f/dmserif.woff2) format("woff2");font-display:swap;font-weight:400}
-@font-face{font-family:"DM Serif Display";src:url(f/dmserif-italic.woff2) format("woff2");font-style:italic;font-display:swap;font-weight:400}
 @font-face{font-family:Inter;src:url(f/inter-latin.woff2) format("woff2");font-display:swap;font-weight:100 900}
-:root{--bg:#fbf6ef;--card:#fff;--ink:#2a211c;--mute:#6f625a;--line:#eadfd3;--berry:#8e2a3b;--berry2:#a8394c;--sage:#6f7f63;--gold:#e0a93b;--hz:#a57d5a;--fl:#7b2b3d;--rk:#c42a52;--ts:#c0603a;--rw:#8a2e33;--r:16px}
+:root{--bg:#fff;--alt:#f7f6f4;--ink:#111;--mute:#595959;--line:#e4e2de;--accent:#8e2a43;--hz:#a57d5a;--fl:#6b2e2e;--rk:#c42a52;--g:24px;--r:8px;--ease:cubic-bezier(.2,.7,.2,1)}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
 img,video{display:block;max-width:100%}
 a{color:inherit}
-h1,h2,h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;letter-spacing:-.01em;margin:0}
-h1{font-size:clamp(30px,8.6vw,44px);line-height:1.04}
-h2{font-size:clamp(27px,7.4vw,38px);line-height:1.08;text-align:center}
-h2 em,h1 em{font-style:italic;color:var(--berry)}
-.wrap{max-width:560px;margin:0 auto;padding:0 18px}
-section{padding:44px 0}
-.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--sage);text-align:center;margin:0 0 10px}
-.lede{color:var(--mute);text-align:center;margin:10px auto 0;max-width:30em}
-.stars{color:var(--gold);letter-spacing:1px}
-.bar{background:var(--ink);color:#fff;font-size:12.5px;font-weight:600;letter-spacing:.04em;text-align:center;padding:8px 12px}
+h1,h2,h3{font-family:Inter,system-ui,sans-serif;font-weight:600;letter-spacing:-.03em;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,9.2vw,40px);line-height:1.05}
+h2{font-size:clamp(28px,8vw,32px);line-height:1.1}
+h2 em,h1 em{font-style:normal;color:inherit}
+.wrap{max-width:560px;margin:0 auto;padding:0 var(--g)}
+section{padding:48px 0}
+main>section:nth-of-type(even){background:var(--alt)}
+.eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:var(--mute);margin:0 0 8px}
+.lede{color:var(--mute);margin:8px 0 0;max-width:32em;font-size:15px;line-height:1.5}
+.stars{color:var(--ink);letter-spacing:1px}
+.bar{background:var(--ink);color:#fff;font-size:12px;font-weight:500;letter-spacing:.06em;text-align:center;padding:0}
+.bar a{display:block;padding:16px;line-height:16px;text-decoration:none;color:#fff}
+.bar a span{opacity:.7}
 /* hero */
-.hero{padding:6px 0 8px}
-.rate{display:flex;align-items:center;justify-content:center;gap:8px;font-size:13.5px;color:var(--mute);margin:4px 0 6px}
-.rate b{color:var(--ink)}
-.hero h1{text-align:center}
-.sub{text-align:center;color:var(--mute);margin:8px auto 0;font-size:15.5px;max-width:28em}
-.gal{position:relative;margin:12px -18px 0}
-.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:0}
+.hero{padding:0 0 48px}
+.rate{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute);text-decoration:none;min-height:48px;margin:0}
+.rate b{color:var(--ink);font-weight:600}
+.rate u{text-decoration:underline;text-underline-offset:3px}
+.sub{color:var(--mute);margin:8px 0 0;font-size:15px;line-height:1.5;max-width:28em}
+.gal{position:relative;margin:24px calc(var(--g)*-1) 0}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
 .track::-webkit-scrollbar{display:none}
-.slide{flex:0 0 100%;scroll-snap-align:center;aspect-ratio:4/3;position:relative;background:#f3ece3;overflow:hidden}
-.slide img,.slide video{width:100%;height:100%;object-fit:cover}
-.chip{position:absolute;left:12px;bottom:12px;background:rgba(255,255,255,.92);border-radius:999px;padding:6px 11px;font-size:12.5px;font-weight:600;box-shadow:0 1px 4px rgba(0,0,0,.08)}
-.dots{display:flex;justify-content:center;gap:6px;margin-top:8px}
-.dots i{width:6px;height:6px;border-radius:50%;background:#d8cabc;display:block}
-.dots i.on{background:var(--ink);width:18px;border-radius:3px}
-.thumbs{display:flex;gap:6px;justify-content:center;margin-top:8px}
-.shades{display:flex;justify-content:center;gap:14px;margin:14px 0 4px;font-size:13.5px}
-.shades span{display:flex;align-items:center;gap:6px}
-.dot{width:14px;height:14px;border-radius:50%;display:inline-block;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
-.use{text-align:center;font-size:14px;color:var(--mute);margin:2px 0 0}
+.slide{flex:0 0 100%;scroll-snap-align:center;aspect-ratio:4/3;position:relative;background:var(--alt);overflow:hidden;cursor:pointer}
+.slide img{width:100%;height:100%;object-fit:cover}
+.chip{position:absolute;left:16px;bottom:16px;background:rgba(255,255,255,.94);padding:8px 16px;font-size:12px;font-weight:500;letter-spacing:.01em;line-height:16px}
+.navb{position:absolute;top:calc(50% - 22px);width:44px;height:44px;border-radius:var(--r);border:0;background:rgba(255,255,255,.92);font-size:20px;line-height:44px;text-align:center;color:var(--ink);padding:0;transition:background .2s;-webkit-tap-highlight-color:transparent}
+.navb:active{background:#fff}
+.navb.p{left:16px}.navb.n{right:16px}
+.dots{display:flex;justify-content:center;margin:0}
+.dots button{width:44px;height:44px;border:0;background:none;padding:0;display:grid;place-items:center;-webkit-tap-highlight-color:transparent}
+.dots button i{display:block;width:16px;height:2px;background:#cfcdc9;transition:background .2s}
+.dots button.on i{background:var(--ink)}
 /* offer */
-.offer{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px 14px 12px;margin-top:12px;box-shadow:0 6px 24px rgba(60,40,20,.06)}
-.offer h3{font-family:Inter,sans-serif;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:0 0 8px}
-.tier{display:grid;grid-template-columns:22px 1fr auto;gap:10px;align-items:center;border:1.5px solid var(--line);border-radius:14px;padding:9px 12px;margin-bottom:8px;cursor:pointer;position:relative;background:#fff;transition:border-color .15s,background .15s}
+.offer{margin-top:8px}
+.offer h3{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin:0 0 16px}
+.tier{display:grid;grid-template-columns:24px 1fr auto;gap:12px;align-items:center;border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:16px;cursor:pointer;position:relative;background:#fff;min-height:64px;transition:border-color .2s,box-shadow .2s;-webkit-tap-highlight-color:transparent}
+.tier:active{background:var(--alt)}
 .tier input{position:absolute;opacity:0;pointer-events:none}
-.tier .rb{width:20px;height:20px;border-radius:50%;border:2px solid #cbbcae;display:grid;place-items:center}
-.tier.on{border-color:var(--ink);background:#fffdfa}
-.tier.on .rb{border-color:var(--ink)}
-.tier.on .rb:after{content:"";width:10px;height:10px;border-radius:50%;background:var(--ink)}
-.tier b{display:block;font-size:15.5px}
-.tier small{display:block;color:var(--mute);font-size:12.8px;line-height:1.35;margin-top:2px}
-.tier .pr{text-align:right;white-space:nowrap}
-.tier .pr b{font-size:18px}
-.tier .pr s{color:#a39488;font-size:12.5px}
-.tag{position:absolute;top:-9px;right:12px;background:var(--berry);color:#fff;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:999px}
-.tag.g{background:var(--sage)}
-.mini{display:flex;gap:4px;margin-top:6px}
-.mini img{width:30px;height:30px;border-radius:6px;background:#f6f0e8;object-fit:contain}
-.cta{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:56px;border:0;border-radius:14px;background:var(--ink);color:#fff;font:700 17px/1.2 Inter,sans-serif;text-decoration:none;margin-top:6px;box-shadow:0 6px 16px rgba(42,33,28,.22);-webkit-tap-highlight-color:transparent}
-.cta:active{transform:translateY(1px)}
-.fine{font-size:12.8px;color:var(--mute);text-align:center;margin:10px 0 0;line-height:1.5}
-.fine a{color:var(--mute)}
-.trust{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:14px;text-align:center;font-size:11.5px;color:var(--mute);line-height:1.25}
-.trust div{background:#f5eee5;border-radius:12px;padding:10px 4px}
-.trust b{display:block;font-size:18px;margin-bottom:3px}
-/* quote strip */
-.qs{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 18px 8px;margin:0 -18px;scrollbar-width:none}
-.qs::-webkit-scrollbar{display:none}
-.q{flex:0 0 84%;scroll-snap-align:center;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px}
-.q p{margin:6px 0 8px;font-size:15px}
-.who{font-size:12.5px;color:var(--mute)}
-.vb{color:var(--sage);font-weight:600}
-/* videos */
-.vids{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:18px 18px 6px;margin:0 -18px;scrollbar-width:none}
-.vids::-webkit-scrollbar{display:none}
-.vid{flex:0 0 46%;aspect-ratio:9/16;border-radius:16px;overflow:hidden;background:#e9e0d6;scroll-snap-align:start;position:relative}
-.vid video{width:100%;height:100%;object-fit:cover}
-.vid span{position:absolute;left:8px;bottom:8px;color:#fff;font-size:11.5px;font-weight:600;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.tier .rb{width:20px;height:20px;border-radius:50%;border:1.5px solid #b5b3af;display:grid;place-items:center;transition:border-color .2s}
+.tier.on{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.tier.on .rb{border-color:var(--ink);background:var(--ink);box-shadow:inset 0 0 0 4px #fff}
+.tier:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
+.tier b{display:block;font-size:15px;font-weight:600;letter-spacing:-.01em}
+.tier small{display:block;color:var(--mute);font-size:13px;line-height:1.4;margin-top:4px}
+.tier .pr{text-align:right;white-space:nowrap;line-height:1.2}
+.tier .pr b{font-size:24px;font-weight:600;letter-spacing:-.03em;line-height:1.1;display:block}
+.tier .pr br{display:none}
+.tier .pr s{color:var(--mute);font-size:12px;display:block}
+.tier .pr .sv{display:block;margin-top:4px;font-style:normal;font-size:12px;font-weight:600;color:var(--accent)}
+.tag{position:absolute;top:-8px;left:56px;background:var(--accent);color:#fff;font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:0 8px;line-height:16px;border-radius:0;outline:2px solid #fff}
+.tag.g{background:var(--ink)}
+.sum{display:flex;justify-content:space-between;font-size:13px;margin:0 0 16px;color:var(--mute)}
+.sum b{color:var(--ink);font-weight:600}
+.cta{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:56px;border:0;border-radius:var(--r);background:var(--ink);color:#fff;font:600 16px/1.2 Inter,sans-serif;letter-spacing:0;text-decoration:none;-webkit-tap-highlight-color:transparent;transition:background .2s,transform .2s var(--ease)}
+.cta:active{background:#000;transform:scale(.985)}
+.cta:focus-visible,.more:focus-visible,summary:focus-visible,.chips button:focus-visible,.navb:focus-visible,.dots button:focus-visible,.linkbtn:focus-visible,.snap .score:focus-visible,.pics button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.fine{font-size:12px;color:var(--mute);margin:16px 0 0;line-height:1.5}
+.fine a,.linkbtn,details p a{position:relative}
+.fine a:after,.linkbtn:after,details p a:after{content:"";position:absolute;inset:-16px -8px}
+.linkbtn{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;text-underline-offset:2px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.ticks{display:flex;flex-wrap:wrap;gap:8px 16px;margin:24px 0 0;font-size:12px;color:var(--mute)}
+.ticks span:before{content:"";display:inline-block;width:10px;height:10px;margin-right:8px;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6.4l2.6 2.6L10 3.4' fill='none' stroke='%23111' stroke-width='1.8' stroke-linecap='square'/%3E%3C/svg%3E")}
+/* snapshot: no box */
+.snap{margin-top:32px;padding-top:32px;border-top:1px solid var(--line)}
+.snap .score{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center;border:0;padding:0;margin:0;background:none;cursor:pointer;text-align:left;width:100%;font:inherit;color:inherit;min-height:64px;-webkit-tap-highlight-color:transparent}
+.big{font-size:48px;font-weight:600;letter-spacing:-.04em;line-height:1;text-align:left}
+.big small{display:block;font-size:12px;font-weight:400;letter-spacing:0;color:var(--mute);margin-top:8px;line-height:1.5}
+.hist2 b{display:block;font-size:18px;font-weight:600;letter-spacing:-.02em;line-height:1.2;margin-bottom:8px}
+.hist2 span{display:block;font-size:13px;line-height:1.5;color:var(--mute)}
+.pics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:24px}
+.pics button{border:0;padding:0;background:var(--alt);overflow:hidden;cursor:pointer;position:relative;aspect-ratio:4/5;transition:opacity .2s;-webkit-tap-highlight-color:transparent}
+.pics button:active{opacity:.85}
+.pics img{aspect-ratio:4/5;width:100%;height:100%;object-fit:cover}
+.pics button:after{content:"★ 5";position:absolute;left:8px;bottom:8px;background:rgba(255,255,255,.94);color:var(--ink);font-size:10px;font-weight:600;padding:0 8px;line-height:16px}
+.more{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;margin-top:16px;border:1px solid var(--ink);background:#fff;border-radius:var(--r);font:600 14px/1.2 Inter,sans-serif;color:var(--ink);cursor:pointer;text-decoration:none;transition:background .2s,color .2s;-webkit-tap-highlight-color:transparent}
+.more:active{background:var(--ink);color:#fff}
 /* shades */
-.sg{display:grid;gap:10px;margin-top:20px}
-.sh{display:grid;grid-template-columns:76px 1fr;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px}
-.sh img{width:76px;height:76px;object-fit:contain;background:#f8f2ea;border-radius:12px}
-.sh b{font-size:16px}
-.sh p{margin:3px 0 0;font-size:13.8px;color:var(--mute)}
-.sh q{display:inline;font-size:13.5px;font-style:italic;color:var(--ink)}.sh q:before{content:"\201C"}.sh q:after{content:"\201D"}.sh p+q{margin-top:6px}.sh div>q{display:inline-block;margin-top:6px}
-.swatch{margin-top:16px;border-radius:var(--r);overflow:hidden}
-.note{background:#f3ece3;border-radius:var(--r);padding:14px 16px;margin-top:14px;font-size:14px}
-/* steps */
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px;text-align:center}
-.steps div{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 8px}
-.steps b{display:block;font-family:"DM Serif Display",serif;font-size:26px;color:var(--berry);font-weight:400}
-.steps span{font-size:13.5px;font-weight:600}
-.steps small{display:block;color:var(--mute);font-size:12px;margin-top:3px}
+.sg{margin-top:24px;border-top:1px solid var(--line)}
+details.sh{border-bottom:1px solid var(--line);padding:0;margin:0;background:none;border-radius:0;cursor:pointer}
+details.sh summary{display:grid;grid-template-columns:64px 1fr 24px;gap:16px;align-items:center;padding:16px 0;min-height:96px}
+details.sh summary:after{position:static;margin:0;width:24px;height:24px;background:none;border-radius:0;line-height:24px;font-size:24px}
+.sh img{width:64px;height:64px;object-fit:contain;background:#fff}
+.sh b{font-size:15px;font-weight:600}
+.sh p{font-weight:400;margin:4px 0 0;font-size:13px;line-height:1.45;color:var(--mute)}
+details.sh .how{margin:0;padding:0 0 24px;font-size:13px;line-height:1.6;color:var(--mute)}
+.dot{width:12px;height:12px;border-radius:50%;display:inline-block}
+.note{margin-top:32px;font-size:14px;line-height:1.5;color:var(--mute);padding:0}
+.note b{color:var(--ink);font-weight:600}
 /* size */
-.size{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:18px}
-.size figure{margin:0;position:relative;border-radius:14px;overflow:hidden;aspect-ratio:4/5;background:#eee}
+.size{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:24px}
+.size figure{margin:0;position:relative;overflow:hidden;aspect-ratio:4/5;background:var(--alt);cursor:pointer}
 .size img{width:100%;height:100%;object-fit:cover}
-.size figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 10px 8px;background:linear-gradient(transparent,rgba(0,0,0,.6));color:#fff;font-size:12px}
-.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px;text-align:center}
-.facts div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 6px;font-size:12.5px;color:var(--mute)}
-.facts b{display:block;color:var(--ink);font-size:17px}
-/* compare */
-.cmp{width:100%;border-collapse:separate;border-spacing:0;margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;font-size:14px}
-.cmp th,.cmp td{padding:11px 10px;border-bottom:1px solid var(--line);text-align:center}
-.cmp tr:last-child td{border-bottom:0}
-.cmp td:first-child,.cmp th:first-child{text-align:left}
-.cmp th{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);font-weight:700}
-.cmp .us{background:#fbf3f0;font-weight:700;color:var(--berry)}
+.size figcaption{position:absolute;left:0;right:0;bottom:0;padding:32px 16px 16px;background:linear-gradient(transparent,rgba(0,0,0,.55));color:#fff;font-size:12px;line-height:1.4}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);margin-top:32px;border-top:1px solid var(--line)}
+.facts div{padding:16px 8px 0;font-size:12px;color:var(--mute);line-height:1.4}
+.facts div+div{border-left:1px solid var(--line)}
+.facts div:first-child{padding-left:0}
+.facts b{display:block;color:var(--ink);font-size:24px;font-weight:600;letter-spacing:-.03em;line-height:1.1;margin-bottom:4px}
+/* videos */
+.vids{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:24px var(--g) 0;margin:0 calc(var(--g)*-1);scrollbar-width:none;scroll-padding:0 var(--g)}
+.vids::-webkit-scrollbar{display:none}
+.vid{flex:0 0 46%;aspect-ratio:9/16;overflow:hidden;background:var(--line);scroll-snap-align:start;position:relative}
+.vid video{width:100%;height:100%;object-fit:cover}
+.vid:after{content:"";position:absolute;inset:auto 0 0 0;height:40%;background:linear-gradient(transparent,rgba(0,0,0,.45));pointer-events:none}
+.vid button{position:absolute;inset:0;border:0;background:none;padding:0;cursor:pointer;z-index:1;-webkit-tap-highlight-color:transparent}
+.vid span:not(.pl){position:absolute;z-index:2;left:8px;bottom:8px;right:8px;color:#fff;font-size:12px;font-weight:500;line-height:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;pointer-events:none}
+.vid .pl{position:absolute;z-index:2;right:8px;top:8px;width:32px;height:32px;border-radius:var(--r);font-size:0;background:rgba(255,255,255,.92) no-repeat center/12px;pointer-events:none}
+.vid .pl[data-s=p]{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Crect x='2' y='1.5' width='2.8' height='9' fill='%23111'/%3E%3Crect x='7.2' y='1.5' width='2.8' height='9' fill='%23111'/%3E%3C/svg%3E")}
+.vid .pl[data-s=s]{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3 1.6v8.8L10.4 6z' fill='%23111'/%3E%3C/svg%3E");background-position:55% center}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);margin-top:32px;border-top:1px solid var(--line)}
+.steps div{padding:16px 8px 0}
+.steps div:first-child{padding-left:0}
+.steps div+div{border-left:1px solid var(--line)}
+.steps b{display:block;font-size:24px;font-weight:600;letter-spacing:-.03em;line-height:1.1;color:var(--ink)}
+.steps span{display:block;font-size:14px;font-weight:600;margin-top:8px}
+.steps small{display:block;color:var(--mute);font-size:12px;line-height:1.4;margin-top:4px}
 /* reviews */
-.score{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-top:18px}
-.big{font-family:"DM Serif Display",serif;font-size:46px;line-height:1;text-align:center}
-.big small{display:block;font-family:Inter;font-size:12px;color:var(--mute);margin-top:4px}
-.hist div{display:grid;grid-template-columns:22px 1fr 34px;gap:8px;align-items:center;font-size:12px;color:var(--mute);margin:3px 0}
-.hist i{height:7px;border-radius:4px;background:#efe6dc;display:block;overflow:hidden}
-.hist i:after{content:"";display:block;height:100%;width:var(--w);background:var(--gold)}
-.pics{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:14px}
-.pics img{aspect-ratio:4/5;width:100%;height:auto;object-fit:cover;border-radius:10px}
-.chips{display:flex;gap:7px;overflow-x:auto;margin:16px -18px 0;padding:0 18px 4px;scrollbar-width:none}
+.chips{display:flex;gap:8px;overflow-x:auto;margin:24px calc(var(--g)*-1) 0;padding:0 var(--g);scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
-.chips button{flex:0 0 auto;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 13px;font:600 13px Inter,sans-serif;color:var(--ink);min-height:38px}
+.chips button{flex:0 0 auto;border:1px solid var(--line);background:#fff;border-radius:var(--r);padding:0 16px;font:500 13px Inter,sans-serif;color:var(--ink);min-height:44px;transition:background .2s,color .2s,border-color .2s;-webkit-tap-highlight-color:transparent}
 .chips button.on{background:var(--ink);border-color:var(--ink);color:#fff}
-.rv{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:15px;margin-top:10px}
-.rv h4{margin:5px 0 4px;font-size:15px}
-.rv p{margin:0 0 8px;font-size:14.5px}
+#rvs{margin-top:16px}
+.rv{border-top:1px solid var(--line);padding:24px 0 8px}
+.rv h4{margin:8px 0;font-size:15px;font-weight:600;letter-spacing:-.01em}
+.rv p{margin:0 0 16px;font-size:15px;line-height:1.5;color:#333}
 .rv[hidden]{display:none}
-/* ingredients */
-.ing{display:grid;gap:10px;margin-top:18px}
-.ing div{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px}
-.ing b{font-size:15px}
-.ing p{margin:4px 0 0;color:var(--mute);font-size:14px}
-.never{text-align:center;font-size:13px;color:var(--mute);margin-top:14px;line-height:1.7}
-.never b{color:var(--berry);letter-spacing:.06em}
-/* faq */
-details{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-top:9px;padding:0 16px}
-summary{list-style:none;cursor:pointer;padding:15px 26px 15px 0;font-weight:600;font-size:15px;position:relative}
-summary::-webkit-details-marker{display:none}
-summary:after{content:"+";position:absolute;right:0;top:12px;font-size:22px;font-weight:400;color:var(--mute)}
-details[open] summary:after{content:"–"}
-details p{margin:0 0 15px;color:var(--mute);font-size:14.5px}
-/* founder */
-.founder{display:grid;grid-template-columns:72px 1fr;gap:14px;align-items:center;background:#f3ece3;border-radius:var(--r);padding:16px}
-.founder img{width:72px;height:72px;border-radius:50%;object-fit:cover}
-.founder p{margin:0;font-size:14.5px}
-.founder small{display:block;color:var(--mute);margin-top:6px;font-size:12.5px}
-.final{background:var(--ink);color:#fff;border-radius:24px;padding:26px 18px;text-align:center}
-.final h2{color:#fff}
-.final .lede{color:#d9cfc6}
-.final .cta{background:#fff;color:var(--ink);margin-top:16px}
-.final .fine,.final .fine a{color:#cbbfb5}
-footer{text-align:center;font-size:12px;color:var(--mute);padding:24px 18px 110px}
-/* sticky */
-.sticky{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(251,246,239,.97);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom));transform:translateY(110%);transition:transform .25s}
-.sticky.show{transform:none}
-.sticky .in{max-width:560px;margin:0 auto;display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center}
-.sticky b{display:block;font-size:14.5px}
-.sticky small{color:var(--mute);font-size:12px}
-.sticky .cta{margin:0;min-height:50px;padding:0 20px;font-size:15.5px;width:auto}
-.lazy{content-visibility:auto;contain-intrinsic-size:auto 900px}
-@media (min-width:700px){.gal{margin:14px 0 0;border-radius:20px;overflow:hidden}.q{flex-basis:46%}.vid{flex-basis:30%}}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
-/* round 2 */
-.bar a{color:#fff;text-decoration:none}
-.bar a span{opacity:.75;font-weight:500}
-.rate{text-decoration:none}
-.rate u{text-decoration:underline;text-underline-offset:2px}
-.slide{cursor:pointer}
-.dots button{width:22px;height:22px;border:0;background:none;padding:8px;margin:0 -4px;display:grid;place-items:center}
-.dots button i{width:6px;height:6px;border-radius:50%;background:#d8cabc;display:block}
-.dots button.on i{background:var(--ink);width:18px;border-radius:3px}
-.navb{position:absolute;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.85);font-size:18px;line-height:36px;text-align:center;box-shadow:0 1px 4px rgba(0,0,0,.12);color:var(--ink)}
-.navb.p{left:10px}.navb.n{right:10px}
-.sum{display:flex;justify-content:space-between;font-size:13.5px;margin:10px 2px 0;color:var(--mute)}
-.sum b{color:var(--ink)}
-.linkbtn{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
-.ticks{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;margin:14px 0 0;font-size:12.8px;color:var(--mute)}
-.ticks span:before{content:"✓ ";color:var(--sage);font-weight:700}
-.snap{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px;margin-top:16px}
-.snap .score{border:0;padding:0;margin:0;background:none;cursor:pointer;text-align:left;width:100%;font:inherit;color:inherit}
-.pics button{border:0;padding:0;background:none;border-radius:10px;overflow:hidden;cursor:pointer;position:relative}
-.pics button:after{content:"★ 5";position:absolute;left:6px;bottom:6px;background:rgba(0,0,0,.55);color:#fff;font-size:10.5px;font-weight:700;padding:2px 6px;border-radius:999px}
-.more{display:block;width:100%;min-height:46px;margin-top:12px;border:1.5px solid var(--ink);background:#fff;border-radius:12px;font:700 14.5px Inter,sans-serif;color:var(--ink);cursor:pointer;text-align:center;text-decoration:none;line-height:43px}
-.sh{grid-template-columns:76px 1fr;cursor:pointer}
-.sh summary{padding:0;list-style:none}
-details.sh{display:block;padding:12px;margin-top:0}
-details.sh summary{display:grid;grid-template-columns:76px 1fr 18px;gap:14px;align-items:center;padding:0}
-details.sh summary:after{position:static;font-size:20px}
-details.sh .how{margin:10px 0 2px;font-size:13.8px;color:var(--mute)}
-.vid button{position:absolute;inset:0;border:0;background:none;padding:0;cursor:pointer}
-.vid .pl{position:absolute;right:8px;top:8px;width:30px;height:30px;border-radius:50%;background:rgba(0,0,0,.45);color:#fff;font-size:12px;display:grid;place-items:center;pointer-events:none}
-.size figure[data-img]{cursor:pointer}
-.steps.flat div{background:none;border:0;padding:6px 4px}
-.facts div{background:none;border:0;border-top:2px solid var(--line);border-radius:0}
-dialog{border:0;border-radius:18px;padding:0;max-width:min(92vw,460px);width:100%;background:#fff;color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}
-dialog::backdrop{background:rgba(20,14,10,.6)}
-dialog img{width:100%;max-height:60vh;object-fit:cover}
-dialog .db{padding:14px 16px 16px}
-dialog .db p{margin:6px 0 8px;font-size:15px}
-dialog .x{position:absolute;right:10px;top:10px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.92);font-size:20px;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.2)}
 .rv.extra{display:none}
 #rvs.all .rv.extra{display:block}
 #rvs.all .rv.extra[hidden]{display:none}
-.anchor{scroll-margin-top:12px}
-.sv{display:block;font-style:normal;font-size:11.5px;font-weight:700;color:var(--sage)}
-
-/* round 3: premium polish */
-:root{--bg:#f9f4ed;--card:#fffdf9;--ink:#2b221e;--mute:#6a5e56;--line:#e8ddd0;--hair:#eadfd2;--tint:#f3ebe0;--berry:#86303f;--berry2:#9b3b4c;--sage:#5d6d52;--r:18px;--ease:cubic-bezier(.2,.7,.2,1)}
-body{line-height:1.55;letter-spacing:.002em}
-h1,h2,h3{letter-spacing:-.022em}
-h1{line-height:1.02}
-h2{line-height:1.06;text-wrap:balance}
-.eyebrow{font-size:11px;letter-spacing:.2em;font-weight:600;margin-bottom:12px}
-.lede{line-height:1.55;font-size:15.5px}
-section{padding:52px 0}
-.bar{background:var(--ink);padding:0;font-size:12px;letter-spacing:.06em;font-weight:500}
-.bar a{display:block;padding:14px 12px;line-height:16px}
-.rate{padding:10px 0 4px;margin:0;min-height:44px}
-.rate b{font-weight:600}
-.sub{line-height:1.5;margin-top:10px}
-/* gallery */
-.gal{margin:16px 0 0}
-.track{border-radius:22px;box-shadow:0 18px 40px -22px rgba(60,40,20,.35),0 0 0 1px rgba(60,40,20,.05);-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
-.slide{aspect-ratio:6/5;background:var(--tint)}
-.chip{left:12px;bottom:12px;background:rgba(255,253,249,.82);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font-size:12px;font-weight:600;letter-spacing:.01em;padding:6px 12px;box-shadow:0 0 0 1px rgba(60,40,20,.06)}
-.navb{width:44px;height:44px;line-height:42px;background:rgba(255,253,249,.82);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 0 0 1px rgba(60,40,20,.07);font-size:20px;transition:transform .15s var(--ease)}
-.navb:active{transform:translateY(-50%) scale(.94)}
-.navb.p{left:8px}.navb.n{right:8px}
-.dots{margin-top:0;gap:0}
-.dots button{width:32px;height:44px;margin:0;padding:0}
-.dots button i,.dots button.on i{height:6px;border-radius:3px;background:#d6c8b9;transition:width .25s var(--ease),background .25s}
-.dots button i{width:6px}
-.dots button.on i{width:20px;background:var(--ink)}
-.dots{margin-top:-4px;margin-bottom:-8px}
-/* offer */
-.offer{background:var(--card);border:1px solid var(--hair);border-radius:24px;padding:16px 14px 14px;margin-top:8px;box-shadow:0 24px 48px -28px rgba(60,40,20,.28),0 1px 0 #fff inset}
-.offer h3{font-size:11px;letter-spacing:.18em;font-weight:600;margin:0 2px 12px}
-.tier{border:1px solid var(--line);border-radius:16px;padding:12px 12px 10px;margin-bottom:10px;background:var(--card);min-height:60px;transition:border-color .2s,box-shadow .2s,background .2s,transform .15s var(--ease);-webkit-tap-highlight-color:transparent}
-.tier:active{transform:scale(.985)}
-.tier.on{border-color:var(--ink);background:#fff;box-shadow:0 0 0 1px var(--ink),0 10px 22px -14px rgba(43,34,30,.45)}
-.tier:has(input:focus-visible){outline:2px solid var(--berry);outline-offset:2px}
-.tier .rb{width:20px;height:20px;border:1.5px solid #c6b7a8;transition:border-color .2s,background .2s}
-.tier.on .rb{border-color:var(--ink);background:var(--ink);box-shadow:inset 0 0 0 4px #fff}
-.tier.on .rb:after{display:none}
-.tier b{font-size:15px;font-weight:600;letter-spacing:-.005em}
-.tier small{font-size:12.5px;line-height:1.35}
-.tier .pr{line-height:1.2}
-.tier .pr b{font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:24px;letter-spacing:-.02em;line-height:1.1}
-.tier .pr br{display:none}
-.tier .pr s{display:inline;font-size:12px;color:var(--mute);margin-left:4px}
-.tier .pr .sv{margin-top:2px;font-size:11.5px;font-weight:600;color:var(--sage)}
-.tag{top:-9px;left:44px;right:auto;font-size:10px;font-weight:600;letter-spacing:.1em;padding:3px 9px;background:var(--berry);box-shadow:0 0 0 2px var(--card)}
-.sum{margin:12px 4px 0;font-size:13px}
-.cta{min-height:56px;border-radius:16px;font:600 16.5px/1.2 Inter,sans-serif;letter-spacing:.005em;background:linear-gradient(180deg,#3a2f29,#2b221e);box-shadow:0 12px 24px -10px rgba(43,34,30,.55),0 1px 0 rgba(255,255,255,.12) inset;margin-top:10px;transition:transform .15s var(--ease),box-shadow .15s}
-.cta:active{transform:scale(.985);box-shadow:0 6px 12px -8px rgba(43,34,30,.5)}
-.cta:focus-visible,.more:focus-visible,summary:focus-visible,.chips button:focus-visible,.navb:focus-visible,.dots button:focus-visible{outline:2px solid var(--berry);outline-offset:2px}
-.fine{font-size:12.5px;margin-top:12px;line-height:1.55}
-.fine a,.linkbtn{position:relative}
-.fine a:after,.linkbtn:after{content:"";position:absolute;inset:-14px -6px}
-.linkbtn{-webkit-tap-highlight-color:transparent}
-.ticks{gap:6px 16px;margin-top:16px;font-size:12.5px;letter-spacing:.01em}
-.ticks span:before{content:"";display:inline-block;width:10px;height:10px;margin-right:6px;vertical-align:-1px;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6.4l2.6 2.6L10 3.4' fill='none' stroke='%235d6d52' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
-/* snapshot */
-.snap{background:var(--card);border:1px solid var(--hair);border-radius:24px;padding:16px;margin-top:20px}
-.big{font-size:48px;letter-spacing:-.03em}
-.big small{font-size:11.5px;line-height:1.5}
-.hist div{font-size:11.5px;margin:4px 0;grid-template-columns:24px 1fr 30px}
-.hist i{height:6px;border-radius:3px;background:var(--tint)}
-.hist i:after{background:var(--gold);border-radius:3px}
-.snap .score{min-height:44px}
-.hist2 b{display:block;font-family:"DM Serif Display",serif;font-weight:400;font-size:21px;line-height:1.15;margin-bottom:6px}.hist2 span{display:block;font-size:12.5px;line-height:1.45;color:var(--mute)}
-.pics{gap:6px;margin-top:16px}
-.pics button{border-radius:12px;transition:transform .15s var(--ease)}
-.pics button:active{transform:scale(.98)}
-.pics img{border-radius:12px}
-.pics button:after{background:rgba(43,34,30,.6);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);font-weight:600}
-.more{border:1px solid var(--ink);border-radius:14px;min-height:48px;line-height:46px;font:600 14.5px/46px Inter,sans-serif;background:transparent;transition:background .2s,color .2s,transform .15s var(--ease);-webkit-tap-highlight-color:transparent}
-.more:active{background:var(--ink);color:#fff;transform:scale(.99)}
-/* surfaces: static info = flat, tappable = raised */
-.note{background:var(--tint);border-radius:var(--r);padding:16px 18px;font-size:14px;line-height:1.55}
-.sh,details.sh{border:1px solid var(--hair);border-radius:20px;background:var(--card)}
-.sg{gap:10px}
-.sh img{border-radius:14px;background:var(--tint)}
-details.sh summary:after{width:28px;height:28px;border-radius:50%;background:var(--tint);display:grid;place-items:center;font-size:18px;line-height:1;color:var(--ink)}
-details.sh b{font-size:16px;font-weight:600}
-.sh p{line-height:1.45}
-details.sh .how{border-top:1px solid var(--hair);padding-top:12px;margin-top:12px;line-height:1.6}
-.size figure{border-radius:18px;box-shadow:0 0 0 1px rgba(60,40,20,.06);transition:transform .15s var(--ease)}
-.size figure:active{transform:scale(.99)}
-.size figcaption{font-size:12px;line-height:1.35;padding:28px 12px 10px}
-.facts{gap:0;margin-top:20px}
-.facts div{border-top:1px solid var(--hair);border-radius:0;padding:14px 6px 4px;font-size:12px;letter-spacing:.02em}
-.facts div+div{border-left:1px solid var(--hair)}
-.facts b{font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:26px;letter-spacing:-.02em;line-height:1.1}
-/* video rail */
-.vids{gap:12px;padding:20px 18px 8px}
-.vid{border-radius:20px;box-shadow:0 0 0 1px rgba(60,40,20,.06)}
-.vid:after{content:"";position:absolute;inset:auto 0 0 0;height:40%;background:linear-gradient(transparent,rgba(20,14,10,.5));pointer-events:none}
-.vid span:not(.pl){z-index:1;left:10px;bottom:10px;background:rgba(255,253,249,.88);color:var(--ink);text-shadow:none;border-radius:999px;padding:4px 10px;font-size:11px;font-weight:600;max-width:calc(100% - 20px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.vid .pl{z-index:1;right:10px;top:10px;width:32px;height:32px;font-size:0;background:rgba(255,253,249,.82) no-repeat center/12px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
-.vid .pl[data-s=p]{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Crect x='2' y='1.5' width='2.8' height='9' rx='1' fill='%232b221e'/%3E%3Crect x='7.2' y='1.5' width='2.8' height='9' rx='1' fill='%232b221e'/%3E%3C/svg%3E")}
-.vid .pl[data-s=s]{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3 1.6v8.8L10.4 6z' fill='%232b221e'/%3E%3C/svg%3E");background-position:55% center}
-.steps.flat{margin-top:24px;gap:0}
-.steps.flat div{padding:4px 8px}
-.steps.flat div+div{border-left:1px solid var(--hair)}
-.steps b{font-size:30px;line-height:1.1}
-.steps span{font-size:14px}
-/* reviews list */
-.score{border-radius:var(--r)}
-.chips{margin-top:20px;gap:8px}
-.chips button{min-height:44px;padding:0 16px;border:1px solid var(--line);background:var(--card);font:500 13.5px Inter,sans-serif;transition:background .2s,color .2s,border-color .2s,transform .15s var(--ease);-webkit-tap-highlight-color:transparent}
-.chips button:active{transform:scale(.97)}
-.chips button.on{font-weight:600}
-#rvs{margin-top:8px}
-.rv{background:none;border:0;border-top:1px solid var(--hair);border-radius:0;padding:20px 2px 18px;margin:0}
-#rvs .rv:first-child,#rvs .rv:not([hidden]){}
-.rv h4{font-size:15.5px;font-weight:600;margin:8px 0 6px;letter-spacing:-.005em}
-.rv p{font-size:14.5px;line-height:1.6;color:#41362f}
-.who{font-size:12.5px}
+.who{font-size:12px;color:var(--mute)}
+.vb{color:var(--ink);font-weight:600}
 /* ingredients */
-.ing{gap:0;margin-top:22px;border-top:1px solid var(--hair)}
-.ing div{background:none;border:0;border-bottom:1px solid var(--hair);border-radius:0;padding:16px 2px}
+.ing{margin-top:24px;border-top:1px solid var(--line)}
+.ing div{border-bottom:1px solid var(--line);padding:16px 0}
 .ing b{font-size:15px;font-weight:600}
-.ing p{line-height:1.55}
-.never{margin-top:20px;font-size:12.5px;letter-spacing:.02em}
-.never b{letter-spacing:.14em;font-weight:600}
+.ing p{margin:8px 0 0;color:var(--mute);font-size:14px;line-height:1.5}
+.never{font-size:12px;color:var(--mute);margin:24px 0 0;line-height:1.6}
+.never b{color:var(--accent);letter-spacing:.12em;font-weight:600}
 /* compare */
-.cmp{border:1px solid var(--hair);border-radius:20px;margin-top:22px;font-size:13.5px;background:var(--card)}
-.cmp th,.cmp td{padding:13px 10px;border-bottom:1px solid var(--hair);line-height:1.35}
-.cmp th{font-size:11px;letter-spacing:.1em;font-weight:600}
-.cmp .us{background:#f8eeea;color:var(--berry);font-weight:600}
+.cmp{width:100%;border-collapse:collapse;margin-top:24px;font-size:13px}
+.cmp th,.cmp td{padding:12px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;line-height:1.4}
+.cmp th:first-child,.cmp td:first-child{padding-left:0;color:var(--mute)}
+.cmp th:last-child,.cmp td:last-child{padding-right:0}
+.cmp tr:first-child th{border-top:1px solid var(--line)}
+.cmp th{font-size:12px;font-weight:600;color:var(--mute);letter-spacing:.04em;text-transform:uppercase}
+.cmp .us{font-weight:600;color:var(--ink)}
+.cmp th.us{color:var(--accent)}
 /* faq */
-details{border:1px solid var(--hair);border-radius:16px;background:var(--card);margin-top:10px;transition:border-color .2s}
-details[open]{border-color:#d9cbbb}
-summary{padding:16px 36px 16px 0;font-weight:600;font-size:15px;line-height:1.35;min-height:52px;-webkit-tap-highlight-color:transparent}
-summary:after{top:50%;right:0;margin-top:-14px;width:28px;height:28px;border-radius:50%;background:var(--tint);display:grid;place-items:center;font-size:18px;line-height:28px;text-align:center;color:var(--ink);transition:transform .25s var(--ease)}
-details[open] summary:after{content:"+";transform:rotate(45deg)}
-details.sh summary:after{margin-top:0;line-height:1}
+#faq-tone{border-top:1px solid var(--line);margin-top:24px}
+details{border-bottom:1px solid var(--line)}
+details:not(.sh){margin:0}
+.sg+*{}
+summary{list-style:none;cursor:pointer;padding:16px 40px 16px 0;font-weight:600;font-size:15px;line-height:1.4;min-height:56px;position:relative;display:flex;align-items:center;-webkit-tap-highlight-color:transparent}
+summary::-webkit-details-marker{display:none}
+details:not(.sh) summary:after{content:"+";position:absolute;right:0;top:50%;margin-top:-12px;width:24px;height:24px;font-size:24px;font-weight:300;line-height:24px;text-align:center;color:var(--ink);transition:transform .2s var(--ease)}
+details:not(.sh)[open] summary:after{transform:rotate(45deg)}
+details.sh summary:after{content:"+";font-weight:300;text-align:center;color:var(--ink);transition:transform .2s var(--ease)}
 details.sh[open] summary:after{transform:rotate(45deg)}
-details p{line-height:1.6}
-details[open]>p{animation:dn .3s var(--ease)}
-@keyframes dn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+details.sh summary{display:grid}
+details p{margin:0 0 24px;color:var(--mute);font-size:14px;line-height:1.6}
+details[open]>p{animation:dn .2s var(--ease)}
+@keyframes dn{from{opacity:0}to{opacity:1}}
 /* founder + final */
-.founder{background:var(--tint);border-radius:24px;padding:20px;grid-template-columns:72px 1fr;gap:16px}
-.founder img{box-shadow:0 0 0 3px var(--card)}
-.founder p{font-family:"DM Serif Display",Georgia,serif;font-size:17px;line-height:1.4;letter-spacing:-.005em}
-.founder small{font-family:Inter,sans-serif;font-size:12px;letter-spacing:.04em;margin-top:10px}
-.final{background:linear-gradient(180deg,#342923,#2b221e);border-radius:28px;padding:36px 20px 28px}
-.final .cta{background:#fffdf9;color:var(--ink);box-shadow:0 12px 24px -12px rgba(0,0,0,.5)}
-.final .lede{color:#dcd1c7}
-.final .fine a{position:relative;display:inline-block}
-.final .fine a:after{inset:-14px -8px}
-footer{font-size:12px}
+.founder{display:grid;grid-template-columns:72px 1fr;gap:24px;align-items:start}
+.founder img{width:72px;height:96px;object-fit:cover}
+.founder p{margin:0;font-size:16px;line-height:1.5;letter-spacing:-.01em}
+.founder small{display:block;color:var(--mute);margin-top:16px;font-size:12px;letter-spacing:0}
+.final .cta{margin-top:24px}
+.final .fine{text-align:left}
+.final .fine a{display:inline-block}
+footer{background:var(--alt);font-size:12px;color:var(--mute);padding:0 var(--g) 96px}
 /* sticky */
-.sticky{background:rgba(249,244,237,.78);-webkit-backdrop-filter:saturate(1.4) blur(18px);backdrop-filter:saturate(1.4) blur(18px);border-top:1px solid rgba(60,40,20,.08);padding:10px 14px calc(10px + env(safe-area-inset-bottom));transition:transform .3s var(--ease)}
-.sticky b{font-size:14.5px;font-weight:600}
-.sticky .cta{border-radius:14px;min-height:48px;font-size:15px;margin:0}
-/* heading reveal (JS adds .fu only when motion is allowed) */
-.fu{opacity:0;transform:translateY(12px);transition:opacity .45s var(--ease),transform .45s var(--ease)}
-.fu.in{opacity:1;transform:none}
-@media (min-width:700px){.track{border-radius:24px}.gal{margin-top:16px;border-radius:0;overflow:visible}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.fu{opacity:1;transform:none}}
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:20;background:#fff;border-top:1px solid var(--line);padding:8px var(--g) calc(8px + env(safe-area-inset-bottom));transform:translateY(110%);transition:transform .2s var(--ease)}
+.sticky.show{transform:none}
+.sticky .in{max-width:560px;margin:0 auto;display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center}
+.sticky b{display:block;font-size:14px;font-weight:600}
+.sticky small{color:var(--mute);font-size:12px}
+.sticky .cta{margin:0;min-height:48px;padding:0 24px;font-size:15px;width:auto}
+/* lightbox */
+dialog{border:0;border-radius:0;padding:0;max-width:min(92vw,460px);width:100%;background:#fff;color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+dialog img{width:100%;max-height:60vh;object-fit:cover}
+dialog .db{padding:16px 24px 24px}
+dialog .db p{margin:8px 0 16px;font-size:15px}
+dialog .x{position:absolute;right:8px;top:8px;width:44px;height:44px;border-radius:var(--r);border:0;background:rgba(255,255,255,.94);font-size:24px;line-height:1;cursor:pointer;color:var(--ink)}
+.anchor{scroll-margin-top:16px}
+.lazy{content-visibility:auto;contain-intrinsic-size:auto 900px}
+.fu{opacity:0;transition:opacity .2s ease}
+.fu.in{opacity:1}
+@media (min-width:700px){.vid{flex-basis:30%}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.fu{opacity:1}}
 </style>
 </head>
 <body>
-<div class="bar"><a href="#faq-cost" data-open="faq-cost">Free shipping in Canada · Hand-poured in Kelowna <span>›</span></a></div>
+<div class="bar"><a href="#faq-cost" data-open="faq-cost">Free shipping in Canada · Made by hand in Kelowna <span>›</span></a></div>
 
 <main>
 <section class="hero"><div class="wrap">
   <a class="rate" href="#reviews"><span class="stars" aria-hidden="true">★★★★★</span><span><b>4.9</b> · <u>436+ reviews</u></span></a>
   <h1>One tin for lips, cheeks <em>&amp;</em> eyes.</h1>
-  <p class="sub">3 full-size tins, coloured with fruit, veg &amp; minerals. Swipe on with a finger. No brushes.</p>
+  <p class="sub">3 full-size tins.<br>Coloured with fruit, veg &amp; minerals.<br>Swipe on with a finger. No brushes.</p>
 
   <div class="gal" aria-roledescription="carousel" aria-label="Product photos">
     <div class="track" id="track">
-      <div class="slide"><img src="a/pack-800.webp" srcset="a/pack-500.webp 500w, a/pack-800.webp 800w" sizes="(max-width:560px) 100vw, 520px" width="800" height="800" alt="The 3-shade tester pack: Hazelnut, Fallen Leaves and Raspberry Kiss tins, open" fetchpriority="high"><span class="chip">3 full-size tins · 7 g each</span></div>
-      <div class="slide"><img src="a/face-blonde.webp" width="800" height="800" loading="lazy" alt="Soft flush of colour on cheeks, lids and lips"><span class="chip">One tin · cheeks, lids, lips</span></div>
-      <div class="slide"><img src="a/swatch-arm-800.webp" width="800" height="800" loading="lazy" alt="Arm swatches of Multi-Colour Cream shades"><span class="chip">Sheer to buildable colour</span></div>
-      <div class="slide"><img src="a/rv-sixmonths.webp" width="480" height="600" loading="lazy" alt="Customer photo: three tins in the palm of a hand"><span class="chip">Real size, in a customer's hand</span></div>
+      <div class="slide"><img src="a/pack-800.webp" srcset="a/pack-500.webp 500w, a/pack-800.webp 800w" sizes="(max-width:560px) 100vw, 520px" width="800" height="800" alt="The 3 open tins: Hazelnut, Fallen Leaves and Raspberry Kiss" fetchpriority="high"><span class="chip">3 full-size tins · 7 g each</span></div>
+      <div class="slide"><img src="a/face-blonde.webp" width="800" height="800" loading="lazy" alt="Soft colour on cheeks, lids and lips"><span class="chip">One tin · cheeks, lids, lips</span></div>
+      <div class="slide"><img src="a/swatch-arm-800.webp" width="800" height="800" loading="lazy" alt="Arm swatches of the cream shades"><span class="chip">Light colour you can build up</span></div>
+      <div class="slide"><img src="a/rv-sixmonths.webp" width="480" height="600" loading="lazy" alt="Customer photo: three tins in a hand"><span class="chip">Real size, in a hand</span></div>
       <div class="slide"><img src="a/face-latina.webp" width="500" height="625" loading="lazy" alt="Customer wearing Multi-Colour Cream"><span class="chip">Real customers, real shades</span></div>
     </div>
     <button class="navb p" type="button" data-step="-1" aria-label="Previous photo">‹</button>
@@ -399,22 +237,22 @@ footer{font-size:12px}
       <span><b>Tester Pack · 3 shades</b><small>Hazelnut, Fallen Leaves, Raspberry Kiss</small></span>
       <span class="pr"><b>$30</b><br><s>$74.85</s><em class="sv">Save $44.85</em></span></label>
     <label class="tier" data-t="2"><span class="tag">5 shades</span><input type="radio" name="tier" value="2"><span class="rb"></span>
-      <span><b>Pack + 2 more shades</b><small>+ Terracotta Sunset &amp; Rosewood, $10 each</small></span>
+      <span><b>Pack + 2 more shades</b><small>Adds Terracotta Sunset &amp; Rosewood. $10 each</small></span>
       <span class="pr"><b>$50</b><br><s>$124.75</s><em class="sv">Save $74.75</em></span></label>
     <label class="tier" data-t="3"><span class="tag g">Keep one, gift one</span><input type="radio" name="tier" value="3"><span class="rb"></span>
       <span><b>2 Tester Packs · 6 tins</b><small>One for you, one to give</small></span>
       <span class="pr"><b>$60</b><br><s>$149.70</s><em class="sv">Save $89.70</em></span></label>
     <div class="sum"><span>Shipping <b>$0</b></span><span>Total <b id="tot">$30</b> + tax</span></div>
     <a class="cta" id="cta" href="https://naturallywyld.ca/cart/46636732252417:1?checkout">Get my 3 shades · $30 →</a>
-    <p class="fine">Secure Shopify checkout · <button class="linkbtn" type="button" data-open="faq-guarantee">30-day happiness guarantee</button><br>"Reg." prices are our everyday $24.95 per tin.</p>
+    <p class="fine">Safe checkout with Shopify · <button class="linkbtn" type="button" data-open="faq-guarantee">30-day happiness guarantee</button><br>The crossed-out prices are our usual $24.95 per tin.</p>
   </div>
-  <div class="ticks"><span>Made in Kelowna, BC</span><span>Vegan &amp; cruelty-free</span><span>No synthetic dyes</span><span>Plastic-free tins</span></div>
+  <div class="ticks"><span>Made in Kelowna, BC</span><span>Vegan &amp; cruelty-free</span><span>No man-made dyes</span><span>Plastic-free tins</span></div>
 
   <!-- review snapshot: inside the first quarter of the page -->
   <div class="snap">
     <button class="score" type="button" data-go="reviews" aria-label="Read the reviews">
       <div class="big">4.9<small><span class="stars">★★★★★</span><br>From 436+ Reviews</small></div>
-      <div class="hist2"><b>436+ Five-Star Reviews</b><span>Tap a photo to read that customer's review, or see them all below.</span></div>
+      <div class="hist2"><b>436+ Five-Star Reviews</b><span>Tap a photo to read the review. Or see them all below.</span></div>
     </button>
     <div class="pics">
       <button type="button" data-img="a/rv-glo.webp" data-who="Glo P. · Verified buyer · May 2026" data-q="I have mature skin, tried literally hundreds of products over the years, this one not only comes beautifully packaged ideal for travel, but also surpassed my expectations... it leaves a sun kissed effect that lasts throughout the day."><img src="a/rv-glo.webp" alt="Customer photo from Glo P." width="480" height="600" loading="lazy"></button>
@@ -429,38 +267,38 @@ footer{font-size:12px}
 </div></section>
 
 <!-- SHADE GUIDE -->
-<section class="lazy" style="padding-top:26px"><div class="wrap">
+<section class="lazy"><div class="wrap">
   <p class="eyebrow">Shade guide</p>
   <h2>Three shades that <em>work together</em></h2>
-  <p class="lede">Sheer on the first swipe, deeper with a second layer. Tap a shade to see how customers wear it.</p>
+  <p class="lede">Light on the first swipe. Deeper with a second layer.<br>Tap a shade to see how customers wear it.</p>
   <div class="sg">
-    <details class="sh"><summary><img src="a/tin-hz.webp" alt="Hazelnut tin" width="76" height="76" loading="lazy"><div><b>Hazelnut</b> <span class="dot" style="background:var(--hz);width:12px;height:12px;vertical-align:-1px"></span><p>Warm nude-brown. A soft lid colour or an everyday lip.</p></div></summary>
+    <details class="sh"><summary><img src="a/tin-hz.webp" alt="Hazelnut tin" width="76" height="76" loading="lazy"><div><b>Hazelnut</b> <span class="dot" style="background:var(--hz);width:12px;height:12px;vertical-align:-1px"></span><p>Warm tan-brown. Soft on lids or lips.</p></div></summary>
       <p class="how">"The carmel colour is so pretty on my eyes. Dark brown eyes." · Debbie, verified buyer<br>"The browns are awesome for eye shadow layers." · Kim H., verified buyer</p></details>
-    <details class="sh"><summary><img src="a/tin-fl.webp" alt="Fallen Leaves tin" width="76" height="76" loading="lazy"><div><b>Fallen Leaves</b> <span class="dot" style="background:var(--fl);width:12px;height:12px;vertical-align:-1px"></span><p>Deep cranberry-wine. Sheer it out on cheeks or layer it on lips.</p></div></summary>
+    <details class="sh"><summary><img src="a/tin-fl.webp" alt="Fallen Leaves tin" width="76" height="76" loading="lazy"><div><b>Fallen Leaves</b> <span class="dot" style="background:var(--fl);width:12px;height:12px;vertical-align:-1px"></span><p>Deep red-wine. Dab it light on cheeks. Layer it on lips.</p></div></summary>
       <p class="how">"I'm fair with silver hair. I thought the Fallen Leaves and Coffee Bean might be too dark for me but I love them the best!" · Brenda, verified buyer</p></details>
-    <details class="sh"><summary><img src="a/tin-rk.webp" alt="Raspberry Kiss tin" width="76" height="76" loading="lazy"><div><b>Raspberry Kiss</b> <span class="dot" style="background:var(--rk);width:12px;height:12px;vertical-align:-1px"></span><p>Bright berry-pink. A flush on cheeks, a pop on lips.</p></div></summary>
+    <details class="sh"><summary><img src="a/tin-rk.webp" alt="Raspberry Kiss tin" width="76" height="76" loading="lazy"><div><b>Raspberry Kiss</b> <span class="dot" style="background:var(--rk);width:12px;height:12px;vertical-align:-1px"></span><p>Bright berry pink. A glow on cheeks, a pop on lips.</p></div></summary>
       <p class="how">"Probably my favourite is the raspberry, the colour is vibrant and it sticks to the lips and does not bleed." · Victoria L., verified buyer</p></details>
   </div>
-  <div class="note"><b>Good to know:</b> the finish has a soft shimmer from mineral micas, and it wears like a cream stain rather than a heavy matte paint.</div>
+  <div class="note"><b>Good to know:</b> it has a soft shimmer from mineral micas (shiny minerals).<br>It feels like a cream stain, not a thick matte paint.</div>
 </div></section>
 
 <!-- SIZE -->
-<section class="lazy" style="padding-top:8px"><div class="wrap">
+<section class="lazy"><div class="wrap">
   <p class="eyebrow">Real size</p>
   <h2>Full-size. <em>Pocket-size.</em></h2>
-  <p class="lede">Each slide tin holds 7 g of cream and fits a pocket or small bag.</p>
+  <p class="lede">Each slide tin holds 7 g of cream.<br>It fits in a pocket or small bag.</p>
   <div class="size">
     <figure data-img="a/rv-victoria.webp" data-who="Victoria L. · Verified buyer · Sep 2026" data-q="I love the size of these little tins (they fit into small handbags, pockets, or purses easily), and I love the fact that they are not in plastic..."><img src="a/rv-victoria.webp" alt="Customer holding three tins" width="399" height="499" loading="lazy"><figcaption>Victoria L. · "They fit into small handbags, pockets, or purses easily"</figcaption></figure>
     <figure data-img="a/v07.webp" data-who="@ossum_inthecity · creator clip" data-q=""><img src="a/v07.webp" alt="Creator holding three tins" width="360" height="640" loading="lazy"><figcaption>@ossum_inthecity</figcaption></figure>
   </div>
   <div class="facts"><div><b>7 g</b>per tin</div><div><b>3</b>full-size tins</div><div><b>$10</b>per tin in the pack</div></div>
-  <div class="note">Tip from reviews: slide the lid closed after each use to keep the cream soft and creamy.</div>
+  <div class="note">Tip from reviews: slide the lid shut after each use. This keeps the cream soft.</div>
 </div></section>
 
 <!-- UGC VIDEO -->
-<section class="lazy" style="padding-top:8px"><div class="wrap">
+<section class="lazy"><div class="wrap">
   <h2>See it on <em>real</em> skin</h2>
-  <p class="lede">Unfiltered clips from customers and creators. Tap a clip to pause or play.</p>
+  <p class="lede">Clips from customers and creators.<br>Tap a clip to play or pause.</p>
   <div class="vids">
     <div class="vid"><video muted loop playsinline preload="none" poster="a/v05.webp" data-src="a/v05.mp4"></video><button type="button" aria-label="Play or pause"></button><span class="pl" data-s="p"></span></div>
     <div class="vid"><video muted loop playsinline preload="none" poster="a/v01.webp" data-src="a/v01.mp4"></video><button type="button" aria-label="Play or pause"></button><span class="pl" data-s="p"></span><span>@simaranjeetkaurmavi</span></div>
@@ -470,9 +308,9 @@ footer{font-size:12px}
     <div class="vid"><video muted loop playsinline preload="none" poster="a/v08.webp" data-src="a/v08.mp4"></video><button type="button" aria-label="Play or pause"></button><span class="pl" data-s="p"></span></div>
   </div>
   <div class="steps flat">
-    <div><b>1</b><span>Swipe</span><small>A fingertip of colour</small></div>
-    <div><b>2</b><span>Tap</span><small>Cheeks, lids or lips</small></div>
-    <div><b>3</b><span>Blend</span><small>Layer for more colour</small></div>
+    <div><b>1</b><span>Swipe</span><small>Take a little colour</small></div>
+    <div><b>2</b><span>Tap</span><small>On cheeks, lids or lips</small></div>
+    <div><b>3</b><span>Blend</span><small>Add layers for more</small></div>
   </div>
 </div></section>
 
@@ -481,7 +319,7 @@ footer{font-size:12px}
   <p class="eyebrow">Reviews</p>
   <h2>What <em>our customers</em> say</h2>
   <div class="chips" id="chips">
-    <button class="on" data-f="all">All</button><button data-f="tone">Skin tone &amp; shade</button><button data-f="mature">Mature skin</button><button data-f="wear">Wear time</button><button data-f="gift">Gifting</button><button data-f="size">Size &amp; travel</button>
+    <button class="on" data-f="all">All</button><button data-f="tone">Skin tone &amp; shade</button><button data-f="mature">Mature skin</button><button data-f="wear">Wear time</button><button data-f="gift">Gifts</button><button data-f="size">Size &amp; travel</button>
   </div>
   <div id="rvs">
     <div class="rv" data-k="tone"><span class="stars">★★★★★</span><h4>Works with my skin tone</h4><p>"Lovely product! Each color cream works with my skin tone which was a wonderful surprise. Moisturising, flattering, and so easy to use and take with you. Love that it is a local/BC product, made in Canada."</p><div class="who">Nao H. · <span class="vb">Verified buyer</span> · Nov 2026</div></div>
@@ -499,64 +337,64 @@ footer{font-size:12px}
     <div class="rv extra" data-k="tone"><span class="stars">★★★★★</span><h4>No regrets</h4><p>"So pleasantly surprised. I was influenced doom scrolling and have no regrets. Great pigment, feels nice on the skin."</p><div class="who">Renee G. · <span class="vb">Verified buyer</span> · Nov 2026</div></div>
   </div>
   <button class="more" type="button" id="moreRv">Show 9 more reviews</button>
-  <p class="fine">Real Judge.me reviews of the tester pack, shown word for word (some shortened with "..."). "Verified buyer" is Judge.me's own label.</p>
+  <p class="fine">These are real reviews from Judge.me. The words are as written.<br>Some are cut short with "...". "Verified buyer" is Judge.me's label.</p>
 </div></section>
 
 <!-- INGREDIENTS -->
-<section class="lazy" style="padding-top:8px"><div class="wrap">
+<section class="lazy"><div class="wrap">
   <p class="eyebrow">What's inside</p>
   <h2>Colour from <em>fruit, veg &amp; minerals</em></h2>
   <div class="ing">
-    <div><b>🍇 The colour</b><p>Raspberry powder, beet root powder, bilberry extract, iron oxides and micas.</p></div>
-    <div><b>🌿 The cream</b><p>Shea butter, jojoba oil, olive squalane, castor oil, green tea extract, vitamin E and hyaluronic acid.</p></div>
+    <div><b>🍇 The colour</b><p>Raspberry powder, beet root powder, bilberry extract, iron oxides (mineral colours) and micas (shiny minerals).</p></div>
+    <div><b>🌿 The cream</b><p>Shea butter, jojoba oil, olive squalane (plant oil), castor oil, green tea extract, vitamin E and hyaluronic acid.</p></div>
     <div><b>🌵 The texture</b><p>Myrica berry wax, candelilla wax, bamboo silica and sunflower lecithin. No beeswax.</p></div>
   </div>
   <p class="never"><b>NEVER:</b> parabens · PEGs · synthetic dyes · talc · fragrance · phthalates · petroleum · carmine</p>
-  <p class="fine">Full ingredient list is printed on every tin.</p>
+  <p class="fine">The full ingredient list is on every tin.</p>
 </div></section>
 
 <!-- COMPARE -->
-<section class="lazy" style="padding-top:8px"><div class="wrap">
+<section class="lazy"><div class="wrap">
   <h2>One tin vs. <em>three products</em></h2>
   <table class="cmp">
     <tr><th></th><th class="us">Multi-Colour Cream</th><th>Usual routine</th></tr>
     <tr><td>Blush, lip and lid colour</td><td class="us">1 tin</td><td>3 products</td></tr>
-    <tr><td>Colour from</td><td class="us">Fruit, veg &amp; minerals</td><td>Varies</td></tr>
+    <tr><td>Colour from</td><td class="us">Fruit, veg &amp; minerals</td><td>It differs</td></tr>
     <tr><td>Packaging</td><td class="us">Plastic-free metal tin</td><td>Plastic compacts &amp; tubes</td></tr>
     <tr><td>Applies with</td><td class="us">Your fingers</td><td>Brushes &amp; sponges</td></tr>
-    <tr><td>Made</td><td class="us">Hand-poured in Kelowna, BC</td><td>Varies</td></tr>
+    <tr><td>Made</td><td class="us">Made by hand in Kelowna, BC</td><td>It differs</td></tr>
   </table>
 </div></section>
 
 <!-- FAQ -->
-<section class="lazy" style="padding-top:8px"><div class="wrap">
+<section class="lazy"><div class="wrap">
   <h2>Questions, <em>answered</em></h2>
-  <details id="faq-tone" class="anchor"><summary>Will these shades suit my skin tone?</summary><p>The three shades are a warm nude, a deep cranberry and a berry-pink. Because the colour is sheer to start and builds with layers, customers with fair, medium and deep skin tones wear them. Filter the reviews above by "Skin tone &amp; shade".</p></details>
-  <details id="faq-size" class="anchor"><summary>How big is each tin?</summary><p>Each tin is a full-size 7 g slide tin. It's small enough for a pocket or purse. A little goes a long way, because you only need a fingertip of colour.</p></details>
-  <details class="anchor"><summary>Can I really use it on my eyes, cheeks and lips?</summary><p>Yes, that's what it's made for. Tap it on lids, dab it on cheeks and swipe it on lips. Many reviewers wear one shade in all three places.</p></details>
-  <details class="anchor"><summary>Is it matte or shimmery?</summary><p>It has a soft shimmer from mineral micas and a creamy, stain-like finish.</p></details>
-  <details class="anchor"><summary>I have sensitive skin. Can I use it?</summary><p>Every ingredient is listed on the tin, and there's no added fragrance. If your skin is sensitive, patch-test on your inner arm first, and check the list for anything you avoid.</p></details>
-  <details id="faq-guarantee" class="anchor"><summary>What's the happiness guarantee?</summary><p>We offer a 30-day guarantee. If something isn't right, email hello@naturallywyld.ca and our family will work to make it right. The guarantee covers up to 2 items on a first order, and return shipping is the customer's unless the item is damaged, defective or sent in error. <a href="https://naturallywyld.ca/policies/refund-policy">Full terms</a>.</p></details>
-  <details id="faq-cost" class="anchor"><summary>What does it cost at checkout?</summary><p>The pack is $30 and shipping within Canada is free. Sales tax for your province is added at checkout. Checkout is Shopify's secure checkout.</p></details>
+  <details id="faq-tone" class="anchor"><summary>Will these shades suit my skin tone?</summary><p>There are three shades. One is warm tan. One is deep red. One is berry pink.<br>The colour starts light and builds with layers.<br>Customers with fair, medium and deep skin tones wear them.<br>Use the "Skin tone &amp; shade" filter in the reviews above.</p></details>
+  <details id="faq-size" class="anchor"><summary>How big is each tin?</summary><p>Each tin is full size and holds 7 g.<br>It fits in a pocket or purse.<br>A little goes a long way. You only need a small dab.</p></details>
+  <details class="anchor"><summary>Can I use it on my eyes, cheeks and lips?</summary><p>Yes. That's what it's made for.<br>Tap it on lids. Dab it on cheeks. Swipe it on lips.<br>Many reviewers use one shade in all three places.</p></details>
+  <details class="anchor"><summary>Is it matte or shiny?</summary><p>It has a soft shimmer from mineral micas.<br>It feels creamy, like a stain.</p></details>
+  <details class="anchor"><summary>I have sensitive skin. What should I do?</summary><p>Please patch test first. Dab a little on your inner arm.<br>Every ingredient is listed on the tin. Check it for anything you avoid.<br>There is no added fragrance.</p></details>
+  <details id="faq-guarantee" class="anchor"><summary>What is the happiness guarantee?</summary><p>You have 30 days. If something is not right, email hello@naturallywyld.ca.<br>Our family will work to make it right.<br>It covers up to 2 items on a first order.<br>You pay for return shipping.<br>But not if the item came broken, faulty or wrong.<br><a href="https://naturallywyld.ca/policies/refund-policy">Read the full terms</a>.</p></details>
+  <details id="faq-cost" class="anchor"><summary>What will I pay at checkout?</summary><p>The pack is $30. Shipping in Canada is free.<br>Tax for your province is added at checkout.<br>Checkout is safe, with Shopify.</p></details>
 </div></section>
 
 <!-- FOUNDER -->
-<section class="lazy" style="padding-top:8px"><div class="wrap">
+<section class="lazy"><div class="wrap">
   <div class="founder"><img src="a/carol.webp" alt="Carol Doherty, founder" width="72" height="72" loading="lazy"><p>"Years of health issues sent our family looking for products we could actually trust. We couldn't find them, so we started making our own. Every tin is still hand-poured by us in Kelowna."<small>Carol Doherty · Founder, Naturally Wyld</small></p></div>
 </div></section>
 
 <!-- FINAL CTA -->
-<section class="lazy" style="padding-top:8px"><div class="wrap">
+<section class="lazy"><div class="wrap">
   <div class="final">
-    <h2>Try all three for <em style="color:#f1b7c1">$30</em></h2>
-    <p class="lede">3 full-size tins, free shipping across Canada, and 24,000+ orders shipped from Kelowna, BC.</p>
+    <h2>Try all three for <em>$30</em></h2>
+    <p class="lede">3 full-size tins. Free shipping in Canada.<br>24,000+ orders sent from Kelowna, BC.</p>
     <a class="cta" id="cta2" href="https://naturallywyld.ca/cart/46636732252417:1?checkout">Get my 3 shades · $30 →</a>
-    <p class="fine"><a href="#buy" style="text-decoration:underline">Change pack</a> · plus tax · 30-day happiness guarantee</p>
+    <p class="fine"><a href="#buy" style="text-decoration:underline">Change pack</a> · Tax added at checkout · 30-day happiness guarantee</p>
   </div>
 </div></section>
 </main>
 
-<footer>© Naturally Wyld · Kelowna, BC · Preview build, not the live page</footer>
+<footer>© Naturally Wyld · Kelowna, BC · This is a preview, not the live page</footer>
 
 <div class="sticky" id="sticky" aria-hidden="true"><div class="in">
   <div><b id="sName">Tester Pack · 3 shades</b><small><span class="stars">★★★★★</span> 4.9 · free shipping</small></div>
@@ -589,7 +427,7 @@ $$(".navb").forEach(function(b){b.onclick=function(){go(cur()+ +b.dataset.step)}
 // sticky CTA whenever the main CTA is off screen
 var st=$("#sticky");
 if("IntersectionObserver" in window){
- new IntersectionObserver(function(e){var hide=e[0].isIntersecting;st.classList.toggle("show",!hide);st.setAttribute("aria-hidden",hide)}).observe(cta);
+ var vis={};var so=new IntersectionObserver(function(es){es.forEach(function(e){vis[e.target.id]=e.isIntersecting});var hide=vis.cta||vis.buy;st.classList.toggle("show",!hide);st.setAttribute("aria-hidden",hide)});so.observe(cta);so.observe($("#buy"));
  var vo=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){if(!v.src&&v.dataset.src){v.src=v.dataset.src}if(!v.dataset.user){var p=v.play();p&&p.catch&&p.catch(function(){})}}else{v.pause()}})},{rootMargin:"200px"});
  $$("video[data-src]").forEach(function(v){vo.observe(v)});
 }else{st.classList.add("show");$$("video[data-src]").forEach(function(v){v.src=v.dataset.src})}
