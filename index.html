@@ -67,6 +67,8 @@ main>section:nth-of-type(even){background:var(--alt)}
 .tier .pr .sv{display:block;margin-top:4px;font-style:normal;font-size:12px;font-weight:600;color:var(--accent)}
 .tag{position:absolute;top:-8px;left:56px;background:var(--accent);color:#fff;font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:0 8px;line-height:16px;border-radius:0;outline:2px solid #fff}
 .tag.g{background:var(--ink)}
+.gift{display:grid;grid-template-columns:24px 1fr;gap:12px;align-items:start;padding:16px 0;border-top:1px solid var(--line);margin-top:8px}.gift svg{width:24px;height:24px;fill:none;stroke:var(--accent);stroke-width:1.6;stroke-linejoin:round}.gift p{margin:0;font-size:14px;line-height:1.45;color:var(--mute)}.gift b{color:var(--ink);font-weight:600}
+.xmas{margin:0 0 16px;font-size:14px;line-height:1.45;padding:8px 12px;background:var(--alt);border-left:2px solid var(--accent)}.xmas b{font-weight:600}
 .sum{display:flex;justify-content:space-between;font-size:13px;margin:0 0 16px;color:var(--mute)}
 .sum b{color:var(--ink);font-weight:600}
 .cta{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:56px;border:0;border-radius:var(--r);background:var(--ink);color:#fff;font:600 16px/1.2 Inter,sans-serif;letter-spacing:0;text-decoration:none;-webkit-tap-highlight-color:transparent;transition:background .2s,transform .2s var(--ease)}
@@ -210,11 +212,11 @@ dialog .x{position:absolute;right:8px;top:8px;width:44px;height:44px;border-radi
 </style>
 </head>
 <body>
-<div class="bar"><a href="#faq-cost" data-open="faq-cost">Free shipping in Canada · Made by hand in Kelowna <span>›</span></a></div>
+<div class="bar"><a href="#faq-gift" data-open="faq-gift">Free lip balm with every pack · Free shipping <span>›</span></a></div>
 
 <main>
 <section class="hero"><div class="wrap">
-  <a class="rate" href="#reviews"><span class="stars" aria-hidden="true">★★★★★</span><span><b>4.9</b> · <u>436+ reviews</u></span></a>
+  <a class="rate" href="#reviews"><span class="stars" aria-hidden="true">★★★★½</span><span><b>4.6</b> · <u>1,000+ reviews</u></span></a>
   <h1>One tin for lips, cheeks <em>&amp;</em> eyes.</h1>
   <p class="sub">3 full-size tins.<br>Coloured with fruit, veg &amp; minerals.<br>Swipe on with a finger. No brushes.</p>
 
@@ -232,18 +234,17 @@ dialog .x{position:absolute;right:8px;top:8px;width:44px;height:44px;border-radi
   </div>
 
   <div class="offer" id="buy">
-    <h3>Choose your pack</h3>
+    <h3>How many packs?</h3>
     <label class="tier on" data-t="1"><input type="radio" name="tier" value="1" checked><span class="rb"></span>
-      <span><b>Tester Pack · 3 shades</b><small>Hazelnut, Fallen Leaves, Raspberry Kiss</small></span>
+      <span><b>1 pack · 3 tins</b><small>Hazelnut, Fallen Leaves, Raspberry Kiss<br>+ 1 free lip balm</small></span>
       <span class="pr"><b>$30</b><br><s>$74.85</s><em class="sv">Save $44.85</em></span></label>
-    <label class="tier" data-t="2"><span class="tag">5 shades</span><input type="radio" name="tier" value="2"><span class="rb"></span>
-      <span><b>Pack + 2 more shades</b><small>Adds Terracotta Sunset &amp; Rosewood. $10 each</small></span>
-      <span class="pr"><b>$50</b><br><s>$124.75</s><em class="sv">Save $74.75</em></span></label>
-    <label class="tier" data-t="3"><span class="tag g">Keep one, gift one</span><input type="radio" name="tier" value="3"><span class="rb"></span>
-      <span><b>2 Tester Packs · 6 tins</b><small>One for you, one to give</small></span>
+    <label class="tier" data-t="2"><span class="tag g">Keep one, give one</span><input type="radio" name="tier" value="2"><span class="rb"></span>
+      <span><b>2 packs · 6 tins</b><small>One for you. One to give.<br>+ 2 free lip balms</small></span>
       <span class="pr"><b>$60</b><br><s>$149.70</s><em class="sv">Save $89.70</em></span></label>
+    <div class="gift"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="10" width="17" height="10.5" rx="1"/><path d="M12 10v10.5M3.5 14h17M12 10c-2-3.6-5.6-4-6-2.1-.3 1.5 2 2.1 6 2.1zm0 0c2-3.6 5.6-4 6-2.1.3 1.5-2 2.1-6 2.1z"/></svg><p><b>Free Holiday Spice lip balm</b><br>A 6 g tin in every pack. Only while they last.</p></div>
+    <p class="xmas" id="xmas"><b>Want it by Christmas?</b> Order by Dec 8.</p>
     <div class="sum"><span>Shipping <b>$0</b></span><span>Total <b id="tot">$30</b> + tax</span></div>
-    <a class="cta" id="cta" href="https://naturallywyld.ca/cart/46636732252417:1?checkout">Get my 3 shades · $30 →</a>
+    <a class="cta" id="cta" href="https://naturallywyld.ca/cart/46636732252417:1,51349960294657:1?checkout">Get my pack · $30 →</a>
     <p class="fine">Safe checkout with Shopify · <button class="linkbtn" type="button" data-open="faq-guarantee">30-day happiness guarantee</button><br>The crossed-out prices are our usual $24.95 per tin.</p>
   </div>
   <div class="ticks"><span>Made in Kelowna, BC</span><span>Vegan &amp; cruelty-free</span><span>No man-made dyes</span><span>Plastic-free tins</span></div>
@@ -251,8 +252,8 @@ dialog .x{position:absolute;right:8px;top:8px;width:44px;height:44px;border-radi
   <!-- review snapshot: inside the first quarter of the page -->
   <div class="snap">
     <button class="score" type="button" data-go="reviews" aria-label="Read the reviews">
-      <div class="big">4.9<small><span class="stars">★★★★★</span><br>From 436+ Reviews</small></div>
-      <div class="hist2"><b>436+ Five-Star Reviews</b><span>Tap a photo to read the review. Or see them all below.</span></div>
+      <div class="big">4.6<small><span class="stars">★★★★½</span><br>From 1,000+ Reviews</small></div>
+      <div class="hist2"><b>760+ Five-Star Reviews</b><span>Tap a photo to read the review. Or see them all below.</span></div>
     </button>
     <div class="pics">
       <button type="button" data-img="a/rv-glo.webp" data-who="Glo P. · Verified buyer · May 2026" data-q="I have mature skin, tried literally hundreds of products over the years, this one not only comes beautifully packaged ideal for travel, but also surpassed my expectations... it leaves a sun kissed effect that lasts throughout the day."><img src="a/rv-glo.webp" alt="Customer photo from Glo P." width="480" height="600" loading="lazy"></button>
@@ -375,7 +376,9 @@ dialog .x{position:absolute;right:8px;top:8px;width:44px;height:44px;border-radi
   <details class="anchor"><summary>Is it matte or shiny?</summary><p>It has a soft shimmer from mineral micas.<br>It feels creamy, like a stain.</p></details>
   <details class="anchor"><summary>I have sensitive skin. What should I do?</summary><p>Please patch test first. Dab a little on your inner arm.<br>Every ingredient is listed on the tin. Check it for anything you avoid.<br>There is no added fragrance.</p></details>
   <details id="faq-guarantee" class="anchor"><summary>What is the happiness guarantee?</summary><p>You have 30 days. If something is not right, email hello@naturallywyld.ca.<br>Our family will work to make it right.<br>It covers up to 2 items on a first order.<br>You pay for return shipping.<br>But not if the item came broken, faulty or wrong.<br><a href="https://naturallywyld.ca/policies/refund-policy">Read the full terms</a>.</p></details>
-  <details id="faq-cost" class="anchor"><summary>What will I pay at checkout?</summary><p>The pack is $30. Shipping in Canada is free.<br>Tax for your province is added at checkout.<br>Checkout is safe, with Shopify.</p></details>
+  <details id="faq-gift" class="anchor"><summary>Is the lip balm really free?</summary><p>Yes. It is added to your cart at $0.<br>You get one Holiday Spice lip balm (6 g tin) per pack.<br>We only have a set amount. When they are gone, the gift ends.</p></details>
+  <details id="faq-xmas" class="anchor"><summary>Will it come by Christmas?</summary><p>Order by Dec 8 to get it by Christmas in most of Canada.<br>This is based on Canada Post's holiday dates.<br>Rural and far-north towns can take longer.</p></details>
+  <details id="faq-cost" class="anchor"><summary>What will I pay at checkout?</summary><p>1 pack is $30. 2 packs are $60. Shipping in Canada is free.<br>Tax for your province is added at checkout.<br>Checkout is safe, with Shopify.</p></details>
 </div></section>
 
 <!-- FOUNDER -->
@@ -387,8 +390,9 @@ dialog .x{position:absolute;right:8px;top:8px;width:44px;height:44px;border-radi
 <section class="lazy"><div class="wrap">
   <div class="final">
     <h2>Try all three for <em>$30</em></h2>
+    <p class="lede" style="margin-bottom:8px"><b>Plus a free lip balm.</b> Only while they last.</p>
     <p class="lede">3 full-size tins. Free shipping in Canada.<br>24,000+ orders sent from Kelowna, BC.</p>
-    <a class="cta" id="cta2" href="https://naturallywyld.ca/cart/46636732252417:1?checkout">Get my 3 shades · $30 →</a>
+    <a class="cta" id="cta2" href="https://naturallywyld.ca/cart/46636732252417:1,51349960294657:1?checkout">Get my pack · $30 →</a>
     <p class="fine"><a href="#buy" style="text-decoration:underline">Change pack</a> · Tax added at checkout · 30-day happiness guarantee</p>
   </div>
 </div></section>
@@ -397,18 +401,19 @@ dialog .x{position:absolute;right:8px;top:8px;width:44px;height:44px;border-radi
 <footer>© Naturally Wyld · Kelowna, BC · This is a preview, not the live page</footer>
 
 <div class="sticky" id="sticky" aria-hidden="true"><div class="in">
-  <div><b id="sName">Tester Pack · 3 shades</b><small><span class="stars">★★★★★</span> 4.9 · free shipping</small></div>
-  <a class="cta" id="cta3" href="https://naturallywyld.ca/cart/46636732252417:1?checkout">$30 · Get it →</a>
+  <div><b id="sName">1 pack + free lip balm</b><small><span class="stars">★★★★½</span> 4.6 · free shipping</small></div>
+  <a class="cta" id="cta3" href="https://naturallywyld.ca/cart/46636732252417:1,51349960294657:1?checkout">$30 · Get it →</a>
 </div></div>
 
 <dialog id="lb"><button class="x" type="button" aria-label="Close">×</button><img id="lbImg" alt=""><div class="db"><span class="stars">★★★★★</span><p id="lbQ"></p><div class="who" id="lbW"></div></div></dialog>
 
 <script>
 (function(){
-var S="https://naturallywyld.ca/cart/",P="46636732252417",TS="49513723461889",RW="49513723101441";
-var T={1:{u:P+":1",p:30,n:"Tester Pack · 3 shades",c:"Get my 3 shades · $30 →"},
-       2:{u:P+":1,"+TS+":1,"+RW+":1",p:50,n:"Pack + 2 shades · 5 tins",c:"Get my 5 shades · $50 →"},
-       3:{u:P+":2",p:60,n:"2 Tester Packs · 6 tins",c:"Get 2 packs · $60 →"}};
+var S="https://naturallywyld.ca/cart/",P="46636732252417",LB="51349960294657";
+var T={1:{u:P+":1,"+LB+":1",p:30,n:"1 pack + free lip balm",c:"Get my pack · $30 →"},
+       2:{u:P+":2,"+LB+":2",p:60,n:"2 packs + 2 free lip balms",c:"Get 2 packs · $60 →"}};
+// honest deadline: hide the Christmas line after Dec 8 (Pacific time)
+if(Date.now()>Date.parse("2026-12-09T08:00:00Z")){var xm=document.getElementById("xmas");if(xm)xm.hidden=true}
 function $(s){return document.querySelector(s)}function $$(s){return [].slice.call(document.querySelectorAll(s))}
 var cta=$("#cta"),cta2=$("#cta2"),cta3=$("#cta3");
 function set(t){var o=T[t],h=S+o.u+"?checkout";[cta,cta2,cta3].forEach(function(a){a.href=h});
