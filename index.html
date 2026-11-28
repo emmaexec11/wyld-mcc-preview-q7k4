@@ -1,4 +1,14 @@
 <!doctype html>
+<!--
+ PREVIEW ONLY. NOT LIVE. Round 5 (Nov 27 2026, guarantee image + order check step).
+ DO NOT PUBLISH THIS PAGE ON THE STORE UNTIL:
+  1. The $10-off-at-2-packs automatic discount exists in Shopify (combines with MCC60 and MMC FREESHIP).
+     Until then checkout charges $60 for 2 packs, not the $50 shown here. Flag: TWO_PACK_DISCOUNT_LIVE below.
+  2. TODO-RATING is settled: this page shows 4.9 / 1,000+ reviews (Devon's call). Judge.me shows 4.55 from 1,031 reviews.
+  3. The crossed-out "$74.85 / $149.70" and "usual $24.95 per tin" lines have price history proof (Competition Act "ordinary price" test).
+  4. One real test checkout per button ($30 and $50). Confirm the checkout lines match the "At checkout you may see..." text.
+  5. Meta pixel + events are added when the page is built on Shopify (this preview has none on purpose).
+-->
 <html lang="en-CA">
 <head>
 <meta charset="utf-8">
@@ -44,6 +54,7 @@ main>section:nth-of-type(even){background:var(--alt)}
 .navb{position:absolute;top:calc(50% - 22px);width:44px;height:44px;border-radius:var(--r);border:0;background:rgba(255,255,255,.92);font-size:20px;line-height:44px;text-align:center;color:var(--ink);padding:0;transition:background .2s;-webkit-tap-highlight-color:transparent}
 .navb:active{background:#fff}
 .navb.p{left:16px}.navb.n{right:16px}
+.gal.noarr .navb{display:none}
 .dots{display:flex;justify-content:center;margin:0}
 .dots button{width:44px;height:44px;border:0;background:none;padding:0;display:grid;place-items:center;-webkit-tap-highlight-color:transparent}
 .dots button i{display:block;width:16px;height:2px;background:#cfcdc9;transition:background .2s}
@@ -197,6 +208,38 @@ footer{background:var(--alt);font-size:12px;color:var(--mute);padding:0 var(--g)
 .sticky b{display:block;font-size:14px;font-weight:600}
 .sticky small{color:var(--mute);font-size:12px}
 .sticky .cta{margin:0;min-height:48px;padding:0 24px;font-size:15px;width:auto}
+
+/* round 5: totals, trust list, order check sheet */
+.tots{margin:0 0 16px;border-top:1px solid var(--line);padding-top:12px}
+.tots div{display:flex;justify-content:space-between;font-size:14px;padding:3px 0;color:var(--mute)}
+.tots b{color:var(--ink);font-weight:600}
+.tots .t{font-size:16px;color:var(--ink);font-weight:600;padding-top:8px;margin-top:4px;border-top:1px solid var(--line)}
+.tots .t b{font-size:20px;letter-spacing:-.02em}
+.tots small{display:block;font-size:12px;color:var(--mute);margin-top:2px}
+.plain{font-size:13px;line-height:1.5;color:var(--mute);margin:12px 0 0}
+.pv{font-size:12px;line-height:1.45;margin:12px 0 0;padding:8px 12px;background:#fff6e5;border-left:2px solid #c98a00;color:#5a3d00}
+.trust{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:0;border-top:1px solid var(--line)}
+.trust li{display:flex;align-items:center;gap:12px;min-height:48px;border-bottom:1px solid var(--line);font-size:13px;line-height:1.4;color:var(--mute)}
+.trust svg{flex:0 0 20px;width:20px;height:20px;fill:none;stroke:var(--accent);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.trust b{color:var(--ink);font-weight:600}
+.trust a,.trust .linkbtn{color:var(--ink)}
+.trust .linkbtn{font-weight:600;text-align:left;min-height:48px;padding:0}
+.trust .linkbtn:after{inset:0}
+#cf{max-width:560px;width:100%;margin:auto auto 0;border-radius:12px 12px 0 0;padding:24px var(--g) calc(24px + env(safe-area-inset-bottom));max-height:92vh;overflow:auto;position:fixed}
+#cf::backdrop{background:rgba(0,0,0,.55)}
+#cf h3{font-size:22px;letter-spacing:-.02em;margin:0 40px 12px 0}
+#cf .x{right:12px;top:12px}
+.cfl{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.cfl li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+.cfl li b{font-weight:600;white-space:nowrap}
+.cfl li small{display:block;color:var(--mute);font-size:12px}
+.cfl .t{font-weight:600;font-size:17px}
+.cfl .t b{font-size:22px;letter-spacing:-.02em}
+.cfn{font-size:13px;line-height:1.5;color:var(--mute);margin:12px 0 0}
+#cf .cta{margin-top:16px}
+.ghost{display:block;width:100%;min-height:48px;margin-top:8px;border:0;background:none;font:600 15px/1.2 Inter,sans-serif;color:var(--ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.ghost:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+html.lock{overflow:hidden}
 /* lightbox */
 dialog{border:0;border-radius:0;padding:0;max-width:min(92vw,460px);width:100%;background:#fff;color:var(--ink)}
 dialog::backdrop{background:rgba(0,0,0,.6)}
@@ -217,6 +260,7 @@ dialog .x{position:absolute;right:8px;top:8px;width:44px;height:44px;border-radi
 
 <main>
 <section class="hero"><div class="wrap">
+  <!-- TODO-RATING: shows 4.9 / 1,000+ (Devon). Judge.me shows 4.55 from 1,031 reviews. Decide before live. -->
   <a class="rate" href="#reviews"><span class="stars" aria-hidden="true">★★★★★</span><span><b>4.9</b> · <u>1,000+ reviews</u></span></a>
   <h1>One tin for lips, cheeks <em>&amp;</em> eyes.</h1>
   <p class="sub">3 full-size tins.<br>Coloured with fruit, veg &amp; minerals.<br>Swipe on with a finger. No brushes.</p>
@@ -224,6 +268,7 @@ dialog .x{position:absolute;right:8px;top:8px;width:44px;height:44px;border-radi
   <div class="gal" aria-roledescription="carousel" aria-label="Product photos">
     <div class="track" id="track">
       <div class="slide"><img src="a/pack-800.webp" srcset="a/pack-500.webp 500w, a/pack-800.webp 800w" sizes="(max-width:560px) 100vw, 520px" width="800" height="800" alt="The 3 open tins: Hazelnut, Fallen Leaves and Raspberry Kiss" fetchpriority="high"><span class="chip">3 full-size tins · 7 g each</span></div>
+      <div class="slide"><img src="a/guarantee-gallery.webp" srcset="a/guarantee-gallery-800.webp 800w, a/guarantee-gallery.webp 1200w" sizes="(max-width:560px) 100vw, 560px" width="1200" height="900" loading="lazy" alt="30-day guarantee. Not happy with your order? Email us. We will work to make it right. Email hello@naturallywyld.ca. Covers up to 2 items on a first order."></div>
       <div class="slide"><img src="a/face-blonde.webp" width="800" height="800" loading="lazy" alt="Soft colour on cheeks, lids and lips"><span class="chip">One tin · cheeks, lids, lips</span></div>
       <div class="slide"><img src="a/swatch-arm-800.webp" width="800" height="800" loading="lazy" alt="Arm swatches of the cream shades"><span class="chip">Light colour you can build up</span></div>
       <div class="slide"><img src="a/rv-sixmonths.webp" width="480" height="600" loading="lazy" alt="Customer photo: three tins in a hand"><span class="chip">Real size, in a hand</span></div>
@@ -243,14 +288,31 @@ dialog .x{position:absolute;right:8px;top:8px;width:44px;height:44px;border-radi
       <span><b>2 packs · 6 tins</b><small>Just $25 a pack.<br>One for you. One to give.<br>+ 1 free lip balm</small></span>
       <span class="pr"><b>$50</b><br><s>$149.70</s><em class="sv">Save $99.70</em><i class="fs">Free shipping</i></span></label>
     <div class="gift"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="10" width="17" height="10.5" rx="1"/><path d="M12 10v10.5M3.5 14h17M12 10c-2-3.6-5.6-4-6-2.1-.3 1.5 2 2.1 6 2.1zm0 0c2-3.6 5.6-4 6-2.1.3 1.5-2 2.1-6 2.1z"/></svg><p><b>Free Holiday Spice lip balm</b><br>A 6 g tin with every order. Only while they last.</p></div>
+    <!-- TODO-DEC8: holiday line (kept per Devon). Shipping policy page says "2-5 business days" to fulfil; recent orders show fulfilment records made within hours (Nov 27, busy day). Canada Post Regular Parcel national send-by is Dec 10. Confirm real handling + service, then hide this and the Christmas FAQ after the holidays (line hides itself after Dec 8). -->
     <p class="xmas" id="xmas"><b>Want it by Christmas?</b> Order by Dec 8.</p>
-    <div class="sum"><span>Shipping <b>Free</b></span><span>Total <b id="tot">$30</b> + tax</span></div>
+    <div class="tots" aria-live="polite">
+      <div><span id="pName">1 pack · 3 tins</span><b id="pp">$30</b></div>
+      <div><span>Free Holiday Spice lip balm</span><b>$0</b></div>
+      <div><span>Shipping</span><b>Free</b></div>
+      <div class="t"><span>Total today</span><b id="tot">$30</b></div>
+      <small>Plus tax, added at checkout.</small>
+    </div>
     <a class="cta" id="cta" href="https://naturallywyld.ca/cart/46636732252417:1,51349960294657:1?checkout">Get my pack · $30 · Free shipping</a>
-    <p class="fine">Safe checkout with Shopify · <button class="linkbtn" type="button" data-open="faq-guarantee">30-day happiness guarantee</button><br>The crossed-out prices are our usual $24.95 per tin.</p>
+    <p class="plain" id="plain">Next: you check your order here. Then you pay on Shopify's secure checkout. There you may see $90 a pack with a $60 discount taken off. You pay $30 a pack.</p>
+    <p class="pv" id="pv" hidden><b>Preview note:</b> checkout still charges $60 for 2 packs. The $10-off discount is not set up yet.</p>
+    <ul class="trust">
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9L3.5 9.7l5.9-.8z"/></svg><span><b>4.9</b> · <a href="#reviews">1,000+ reviews</a></span><!-- TODO-RATING: Judge.me 4.55 / 1,031 --></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-10.5a6.5 6.5 0 0 1 13 0C18.5 15.4 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.3"/></svg><span><b>Made in Kelowna, BC, Canada</b></span></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 8-7.5 9.5-4.3-1.5-7.5-4.9-7.5-9.5V6z"/><path d="M8.8 12.2l2.2 2.2 4.2-4.4"/></svg><button class="linkbtn" type="button" data-open="faq-guarantee">30-day guarantee. Read the terms</button></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="1.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg><span><b>Secure checkout with Shopify.</b> Shop Pay, Apple Pay, Google Pay or card.</span></li>
+    </ul>
+    <!-- TODO-A3: confirm price history before live (ordinary-price test) -->
+    <p class="fine">The crossed-out prices are our usual $24.95 per tin.</p>
   </div>
   <div class="ticks"><span>Made in Kelowna, BC</span><span>Vegan &amp; cruelty-free</span><span>No man-made dyes</span><span>Plastic-free tins</span></div>
 
   <!-- review snapshot: inside the first quarter of the page -->
+  <!-- TODO-RATING (see hero) -->
   <div class="snap">
     <button class="score" type="button" data-go="reviews" aria-label="Read the reviews">
       <div class="big">4.9<small><span class="stars">★★★★★</span><br>From 1,000+ Reviews</small></div>
@@ -376,10 +438,9 @@ dialog .x{position:absolute;right:8px;top:8px;width:44px;height:44px;border-radi
   <details class="anchor"><summary>Can I use it on my eyes, cheeks and lips?</summary><p>Yes. That's what it's made for.<br>Tap it on lids. Dab it on cheeks. Swipe it on lips.<br>Many reviewers use one shade in all three places.</p></details>
   <details class="anchor"><summary>Is it matte or shiny?</summary><p>It has a soft shimmer from mineral micas.<br>It feels creamy, like a stain.</p></details>
   <details class="anchor"><summary>I have sensitive skin. What should I do?</summary><p>Please patch test first. Dab a little on your inner arm.<br>Every ingredient is listed on the tin. Check it for anything you avoid.<br>There is no added fragrance.</p></details>
-  <details id="faq-guarantee" class="anchor"><summary>What is the happiness guarantee?</summary><p>You have 30 days. If something is not right, email hello@naturallywyld.ca.<br>Our family will work to make it right.<br>It covers up to 2 items on a first order.<br>You pay for return shipping.<br>But not if the item came broken, faulty or wrong.<br><a href="https://naturallywyld.ca/policies/refund-policy">Read the full terms</a>.</p></details>
-  <details id="faq-gift" class="anchor"><summary>Is the lip balm really free?</summary><p>Yes. It is added to your cart at $0.<br>You get one Holiday Spice lip balm (6 g tin) with your order.<br>We only have a set amount. When they are gone, the gift ends.</p></details>
+  <details id="faq-guarantee" class="anchor"><summary>What is the 30-day guarantee?</summary><p>You have 30 days. Not happy with your order? Email hello@naturallywyld.ca.<br>Our family will work to make it right.<br>We make small batches, so we do not take normal returns.<br>The guarantee covers up to 2 items on a first order.<br>If something has to go back, you pay the return shipping. The exception is an item that came damaged, faulty or wrong.<br>Shipping fees are not refunded.<br>Damaged order? Email photos to sos@naturallywyld.ca within 14 days of getting it.<br><a href="https://naturallywyld.ca/policies/refund-policy">Read the full terms</a>.</p></details><details id="faq-gift" class="anchor"><summary>Is the lip balm really free?</summary><p>Yes. It is added to your cart at $0.<br>You get one Holiday Spice lip balm (6 g tin) with your order.<br>We only have a set amount. When they are gone, the gift ends.</p></details>
   <details id="faq-xmas" class="anchor"><summary>Will it come by Christmas?</summary><p>Order by Dec 8 to get it by Christmas in most of Canada.<br>This is based on Canada Post's holiday dates.<br>Rural and far-north towns can take longer.</p></details>
-  <details id="faq-cost" class="anchor"><summary>What will I pay at checkout?</summary><p>1 pack is $30. 2 packs are $50. That is $25 a pack.<br>Shipping in Canada is free.<br>Tax for your province is added at checkout.<br>Checkout is safe, with Shopify.</p></details>
+  <details id="faq-cost" class="anchor"><summary>What will I pay at checkout?</summary><p>1 pack is $30. 2 packs are $50. That is $25 a pack.<br>Shipping in Canada is free.<br>Tax for your province is added at checkout.<br>At checkout you may see $90 a pack with a $60 discount taken off. You still pay $30 a pack.<br>Checkout is secure, with Shopify. You can use Shop Pay, Apple Pay, Google Pay or a card.</p></details>
 </div></section>
 
 <!-- FOUNDER -->
@@ -394,7 +455,7 @@ dialog .x{position:absolute;right:8px;top:8px;width:44px;height:44px;border-radi
     <p class="lede" style="margin-bottom:8px"><b>Plus a free lip balm.</b> Only while they last.</p>
     <p class="lede">3 full-size tins. Free shipping in Canada.<br>24,000+ orders sent from Kelowna, BC.</p>
     <a class="cta" id="cta2" href="https://naturallywyld.ca/cart/46636732252417:1,51349960294657:1?checkout">Get my pack · $30 · Free shipping</a>
-    <p class="fine"><a href="#buy" style="text-decoration:underline">Change pack</a> · Tax added at checkout · 30-day happiness guarantee</p>
+    <p class="fine"><a href="#buy" style="text-decoration:underline">Change pack</a> · Tax added at checkout · 30-day guarantee</p>
   </div>
 </div></section>
 </main>
@@ -402,32 +463,55 @@ dialog .x{position:absolute;right:8px;top:8px;width:44px;height:44px;border-radi
 <footer>© Naturally Wyld · Kelowna, BC · This is a preview, not the live page</footer>
 
 <div class="sticky" id="sticky" aria-hidden="true"><div class="in">
-  <div><b id="sName">1 pack + free lip balm</b><small><span class="stars">★★★★★</span> 4.9 · free shipping</small></div>
+  <div><b id="sName">1 pack + free lip balm</b><!-- TODO-RATING --><small><span class="stars">★★★★★</span> 4.9 · free shipping</small></div>
   <a class="cta" id="cta3" href="https://naturallywyld.ca/cart/46636732252417:1,51349960294657:1?checkout">$30 · Get it →</a>
 </div></div>
+
+<dialog id="cf" aria-labelledby="cfH"><button class="x" type="button" aria-label="Close">×</button>
+  <h3 id="cfH">Check your order</h3>
+  <ul class="cfl">
+    <li><span id="cfPack">1 pack · 3 tins<small>Hazelnut, Fallen Leaves, Raspberry Kiss</small></span><b id="cfP">$30</b></li>
+    <li><span>Free Holiday Spice lip balm<small>A 6 g tin, with your order</small></span><b>$0</b></li>
+    <li><span>Shipping in Canada</span><b>Free</b></li>
+    <li class="t"><span>Total</span><b id="cfTot">$30</b></li>
+  </ul>
+  <p class="cfn">Plus tax, added at checkout.</p>
+  <p class="cfn" id="cfPlain"></p>
+  <p class="pv" id="cfPv" hidden><b>Preview note:</b> checkout still charges $60 for 2 packs. The $10-off discount is not set up yet.</p>
+  <a class="cta" id="cfGo" href="https://naturallywyld.ca/cart/46636732252417:1,51349960294657:1?checkout">Go to secure checkout</a>
+  <button class="ghost" type="button" id="cfBack">Change my order</button>
+</dialog>
 
 <dialog id="lb"><button class="x" type="button" aria-label="Close">×</button><img id="lbImg" alt=""><div class="db"><span class="stars">★★★★★</span><p id="lbQ"></p><div class="who" id="lbW"></div></div></dialog>
 
 <script>
 (function(){
 var S="https://naturallywyld.ca/cart/",P="46636732252417",LB="51349960294657";
-var T={1:{u:P+":1,"+LB+":1",p:30,n:"1 pack + free lip balm",c:"Get my pack · $30 · Free shipping"},
-       2:{u:P+":2,"+LB+":1",p:50,n:"2 packs + free lip balm",c:"Get 2 packs · $50 · Free shipping"}};
+// FLAG: set to true ONLY after the $10-off-at-2 automatic discount exists in Shopify. Until then checkout charges $60 for 2 packs.
+var TWO_PACK_DISCOUNT_LIVE=false;
+var T={1:{u:P+":1,"+LB+":1",p:30,n:"1 pack + free lip balm",c:"Get my pack · $30 · Free shipping",pk:"1 pack · 3 tins",sub:"Hazelnut, Fallen Leaves, Raspberry Kiss",
+        pl:"Next: you check your order here. Then you pay on Shopify's secure checkout. There you may see $90 a pack with a $60 discount taken off. You pay $30 a pack."},
+       2:{u:P+":2,"+LB+":1",p:50,n:"2 packs + free lip balm",c:"Get 2 packs · $50 · Free shipping",pk:"2 packs · 6 tins",sub:"Two of each: Hazelnut, Fallen Leaves, Raspberry Kiss",
+        pl:"Next: you check your order here. Then you pay on Shopify's secure checkout. There you may see $90 a pack with a $60 discount taken off."}};
 // honest deadline: hide the Christmas line after Dec 8 (Pacific time)
 if(Date.now()>Date.parse("2026-12-09T08:00:00Z")){var xm=document.getElementById("xmas");if(xm)xm.hidden=true}
 function $(s){return document.querySelector(s)}function $$(s){return [].slice.call(document.querySelectorAll(s))}
 var cta=$("#cta"),cta2=$("#cta2"),cta3=$("#cta3");
-function set(t){var o=T[t],h=S+o.u+"?checkout";[cta,cta2,cta3].forEach(function(a){a.href=h});
+function set(t){var o=T[t],h=S+o.u+"?checkout";if(t==2&&TWO_PACK_DISCOUNT_LIVE)o.pl=o.pl.replace("taken off.","taken off, plus our $10 2-pack discount. You pay $50.");[cta,cta2,cta3].forEach(function(a){a.href=h});
  cta.textContent=o.c;cta2.textContent=o.c;cta3.textContent="$"+o.p+" · Get it →";$("#sName").textContent=o.n;$("#tot").textContent="$"+o.p;
+ $("#pName").textContent=o.pk;$("#pp").textContent="$"+o.p;$("#plain").textContent=o.pl;
+ $("#cfPack").innerHTML=o.pk+"<small>"+o.sub+"</small>";$("#cfP").textContent="$"+o.p;$("#cfTot").textContent="$"+o.p;$("#cfPlain").textContent=o.pl.replace(/^Next: you check your order here\. /,"");$("#cfGo").href=h;
+ var warn=(t==2&&!TWO_PACK_DISCOUNT_LIVE);$("#pv").hidden=!warn;$("#cfPv").hidden=!warn;
  $$(".tier").forEach(function(l){l.classList.toggle("on",l.dataset.t==t)});}
 $$(".tier input").forEach(function(i){i.addEventListener("change",function(){set(i.value)})});
+set(1);
 // gallery: swipe, tap image = next, arrows, dots as buttons
 var tr=$("#track"),sl=$$("#track .slide"),dw=$("#dots");
 sl.forEach(function(_,j){var b=document.createElement("button");b.type="button";b.setAttribute("aria-label","Photo "+(j+1));b.innerHTML="<i></i>";b.onclick=function(){go(j)};dw.appendChild(b)});
 var ds=$$("#dots button");ds[0].classList.add("on");
 function cur(){return Math.round(tr.scrollLeft/tr.clientWidth)}
 function go(j){j=(j+sl.length)%sl.length;tr.scrollTo({left:j*tr.clientWidth,behavior:"smooth"})}
-tr.addEventListener("scroll",function(){var k=cur();ds.forEach(function(d,j){d.classList.toggle("on",j===k)})},{passive:true});
+tr.addEventListener("scroll",function(){var k=cur();$(".gal").classList.toggle("noarr",k===1);ds.forEach(function(d,j){d.classList.toggle("on",j===k)})},{passive:true});
 sl.forEach(function(s){s.addEventListener("click",function(){go(cur()+1)})});
 $$(".navb").forEach(function(b){b.onclick=function(){go(cur()+ +b.dataset.step)}});
 // sticky CTA whenever the main CTA is off screen
@@ -440,6 +524,16 @@ if("IntersectionObserver" in window){
 $$(".vid button").forEach(function(b){var v=b.parentNode.querySelector("video"),pl=b.parentNode.querySelector(".pl");
  function ui(){pl.dataset.s=v.paused?"s":"p"}v.addEventListener("play",ui);v.addEventListener("pause",ui);ui();
  b.onclick=function(){if(!v.src)v.src=v.dataset.src;if(v.paused){v.dataset.user="";v.play()}else{v.dataset.user="1";v.pause()}}});
+// order check step: tap a buy button, see pack, gift, shipping, total, then go to secure checkout
+var cf=$("#cf");
+function lock(on){document.documentElement.classList.toggle("lock",on)}
+if(cf&&cf.showModal){
+ [cta,cta2,cta3].forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();cf.showModal();lock(true)})});
+ function closeCf(){cf.close()}
+ cf.addEventListener("close",function(){lock(false)});
+ $("#cf .x").addEventListener("click",closeCf);$("#cfBack").addEventListener("click",function(){closeCf();var b=document.getElementById("buy");b&&b.scrollIntoView({behavior:"smooth",block:"center"})});
+ cf.addEventListener("click",function(e){if(e.target===cf)closeCf()});
+}
 // lightbox for every photo that looks tappable
 var lb=$("#lb");
 function openLb(el){$("#lbImg").src=el.dataset.img;$("#lbImg").alt="";$("#lbQ").textContent=el.dataset.q?"\u201C"+el.dataset.q+"\u201D":"";$("#lb .stars").style.display=el.dataset.q?"":"none";$("#lbW").textContent=el.dataset.who;
