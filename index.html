@@ -72,7 +72,7 @@
     raw=(p.get('angle')||p.get('utm_content')||'').toLowerCase().replace(/\s+/g,'-');
   }catch(e){}
   var key=A[raw]?raw:(ALIAS[raw]||'');
-  var def={h:'Try 3 colours for $30',s:'One tin for lips, cheeks and eyes.<br>Done in 60 seconds.',img:PACK,srcset:PACKSS,alt:DEFALT,chip:DEFCHIP,k:'default'};
+  var def={h:'Tired of a bag of half-used makeup?',s:'One tin for lips, cheeks and eyes.',img:PACK,srcset:PACKSS,alt:DEFALT,chip:DEFCHIP,k:'default'};
   var c=key?Object.assign({k:key},A[key]):def;
   window.__NW=c;
   var sizes='(max-width:560px) 100vw, 560px';
@@ -83,7 +83,6 @@
 })();
 </script>
 <!-- round 12: Inter is no longer preloaded so the hero photo gets the bandwidth first (font-display:swap) -->
-<link rel="preload" as="font" type="font/woff2" href="f/dmserif.woff2" crossorigin>
 <link rel="stylesheet" href="exit-popup.css" media="print" onload="this.media='all'">
 <style>
 @font-face{font-family:Inter;src:url(f/inter-latin.woff2) format("woff2");font-display:swap;font-weight:100 900}
@@ -557,7 +556,7 @@ dialog{border-radius:22px}
 .bar .bs{display:none}@media (max-width:480px){.bar .bl{display:none}.bar .bs{display:inline;opacity:1}}
 .bar a span.bl,.bar a span.bs{opacity:1}
 /* round 9 buy box (bundle-picker pattern) */
-.offer{margin-top:20px}
+   .offer{margin-top:16px}
 .offer h3{margin-bottom:10px}
 .tier{grid-template-columns:22px 1fr auto;align-items:start;padding:14px 14px 14px 14px;margin-bottom:10px;min-height:0}
 .tier .rb{margin-top:2px}
@@ -848,6 +847,92 @@ footer{background:transparent;color:var(--mute);border-top:1px solid var(--line)
 }
 #cf .cfs{display:block;border:0;padding:4px 0 8px;color:var(--mute);font-size:13px;line-height:1.45;font-weight:500}
 #cf .cfs span{display:block}
+
+/* r19: 2026 clean-beauty visual system + pain-led first screen. Layout of cards, hero height, cart links and angle swaps stay. */
+:root{
+  --bg:#FFFFFF;
+  --alt:#FAFAF8;
+  --sand:#FAFAF8;
+  --blush:#FAFAF8;
+  --clay:#F4F3F1;
+  --tint:#F4F3F1;
+  --sage:#6B2D3C;
+  --ink:#1A1A1A;
+  --mute:#5C5C5C;
+  --line:#E6E6E4;
+  --accent:#6B2D3C;
+  --card:#FFFFFF;
+  --onink:#FFFFFF;
+  --rc:12px;
+  --r:12px;
+  --grain:none;
+}
+body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1,h2,.big,.subh,.hquote{font-family:Inter,system-ui,sans-serif;font-weight:600;font-style:normal;letter-spacing:-.04em;color:var(--ink)}
+h3{font-family:Inter,system-ui,sans-serif;font-weight:650;letter-spacing:-.03em}
+.hquote{font-weight:500;letter-spacing:-.02em;color:var(--ink)}
+h1 em,h2 em{color:var(--ink);font-style:normal}
+   .hero h1{margin-top:16px;font-size:clamp(28px,7.4vw,44px);line-height:1.12;letter-spacing:-.045em;max-width:14em}
+.hero .sub{margin-top:8px;font-size:16px;line-height:1.4;color:var(--ink)}
+ .deal{margin:8px 0 0;font-size:20px;line-height:1.25;letter-spacing:-.03em;color:var(--ink)}
+.deal b{font-weight:700}
+.clean{margin:6px 0 0;font-size:13px;line-height:1.4;color:var(--mute)}
+ .hero .rate{margin-top:10px;min-height:32px}
+.offer{margin-top:20px}
+ #buy .cta,.offer .cta{margin-top:12px}
+.urgent{margin:8px 0 0;font-size:12px;line-height:1.35;color:var(--mute);text-align:center}
+.trust{margin:12px 0 0}
+.cta{background:#1A1A1A;color:#fff;border-radius:999px}
+.cta:active{background:#111}
+.final .cta{color:#fff}
+.bar{background:#fff;color:var(--ink);border-bottom:1px solid var(--line)}
+.bar a{color:var(--ink)}
+.sticky{background:rgba(255,255,255,.97);border-top:1px solid var(--line)}
+.card,.facts div,.ingc>div,.never,.badges li,.tots,.left,.rv,.vs,.founder,.gua,.tier,.full{background:var(--card)}
+.tier,.tier[data-t="4"],.tier.on,.tier[data-t="4"].on{background:#fff}
+.tier,.tier[data-t="4"]{border:1px solid var(--line);border-radius:12px;box-shadow:none;border-color:var(--line)}
+.tier[data-t="4"] .gift{border-top-color:var(--line)}
+.tier.on,.tier[data-t="4"].on{background:#fff;border-color:#1A1A1A;box-shadow:0 0 0 1px #1A1A1A}
+.tier:active{background:var(--alt)}
+.tier .pr .sv{display:block;margin-top:4px;font-style:normal;font-size:11px;font-weight:650;color:var(--accent);background:none;border-radius:0;padding:0;line-height:1.3}
+.tier .pt{color:var(--mute)}
+.pop,.pop4{background:#fff;color:var(--accent);font-weight:650;font-size:10.5px;letter-spacing:.08em;line-height:22px;padding:0 10px;top:-12px;box-shadow:0 0 0 1px var(--line);text-transform:uppercase}
+.stars{color:var(--ink)}
+.eyebrow{color:var(--accent)}
+.uses .ico,.ingc h3 .ico{background:var(--tint);color:var(--accent)}
+.steps i{background:var(--ink);color:#fff}
+.left h3,.left .tags span:before{color:var(--accent)}
+.s-sand,.s-alt,.s-blush{margin:0;border-radius:0;background:var(--bg);background-image:none}
+#why,section.s-sand{background:var(--tint);background-image:none;margin:0;border-radius:0}
+#shades{background:var(--bg)}
+.final{border-radius:0;background:var(--bg);background-image:none;color:var(--ink)}
+.gua,.fam,.recap,.wyg{background:var(--tint);background-image:none;border-radius:var(--rc)}
+#cf,dialog{background:#fff;border-radius:16px}
+.pqs{gap:12px}
+.vs-h .o,.vs-r .o:before{background:var(--ink)}
+.vs-r .o{background:var(--tint)}
+.vs-r .t{background:#fff}
+.wyg-h,.attrs span,.xmas .ic,.tip .ic,.badges .ic,.mini .ic,.whyq .ic,.wi .truck,.gua .ico{color:var(--accent)}
+.xmas{background:transparent}
+.tip{border:1px dashed var(--line)}
+.wyg-up{border:1px dashed var(--line);background:#fff}
+footer{background:transparent;color:var(--mute);border-top:1px solid var(--line)}
+.chips button{background:#fff;color:var(--ink);border-color:var(--line)}
+.chips button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.rv{background:#fff;border:1px solid var(--line)}
+.rv p{color:var(--ink)}
+.nat div,.attrs div,.uses div,.steps div,.facts div,.qa li{background:#fff;border:1px solid var(--line)}
+.core .ic{background:#fff;color:var(--accent)}
+/* pain-to-solution: calm 3-line swap, not a cream box */
+.swap{padding:40px 0;background:var(--bg)}
+.swap h2{font-size:clamp(22px,6vw,32px);line-height:1.2;margin:0 0 20px;letter-spacing:-.035em}
+.swap ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.swap li{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--line)}
+.swap li span{color:var(--mute);font-size:14px;line-height:1.4}
+.swap li b{font-weight:600;font-size:14px;line-height:1.4;color:var(--ink);letter-spacing:-.02em}
+@media (max-width:370px){
+  .swap li{grid-template-columns:1fr;gap:4px;padding:12px 0}
+}
 </style>
 </head>
 <body>
@@ -903,12 +988,14 @@ footer{background:transparent;color:var(--mute);border-top:1px solid var(--line)
   <script>
 (function(){
   var c=window.__NW||{};
-  document.write('<h1 id="heroH">'+(c.h||'Try 3 colours for $30')+'</h1>');
-  document.write('<p class="sub" id="heroS">'+(c.s||'One tin for lips, cheeks and eyes.<br>Done in 60 seconds.')+'</p>');
+  document.write('<h1 id="heroH">'+(c.h||'Tired of a bag of half-used makeup?')+'</h1>');
+  document.write('<p class="sub" id="heroS">'+(c.s||'One tin for lips, cheeks and eyes.')+'</p>');
 })();
 </script>
-  <noscript><h1>Try 3 colours for $30</h1>
-  <p class="sub">One tin for lips, cheeks and eyes.<br>Done in 60 seconds.</p></noscript>
+  <noscript><h1>Tired of a bag of half-used makeup?</h1>
+  <p class="sub">One tin for lips, cheeks and eyes.</p></noscript>
+  <p class="deal"><b>3 colours for $30.</b></p>
+  <p class="clean">Colour from fruit, veg and minerals. Made in Kelowna.</p>
   <a class="rate" href="#reviews"><span class="stars" aria-hidden="true">★★★★★</span><span><b>4.9</b> · <u>436+ reviews</u></span></a>
 
 
@@ -939,6 +1026,7 @@ footer{background:transparent;color:var(--mute);border-top:1px solid var(--line)
       </label>
       <a class="cta" id="cta" href="https://naturallywyld.ca/cart/46636732252417:1?checkout">Get 3 colours · $30</a>
       <!-- VARIANT B cart link (balm on every order): https://naturallywyld.ca/cart/46636732252417:1,51349960294657:1?checkout -->
+      <p class="urgent">$30 intro price. Free shipping. Free balm with 4 colours, while stock lasts.</p>
       <p class="trust"><span>24,000+ orders</span><span aria-hidden="true">·</span><span>Free shipping</span><span aria-hidden="true">·</span><span><button class="linkbtn" type="button" data-open="faq-guarantee">30-day guarantee</button></span></p>
       <!-- Round 12: real proof right under the button (moved up from the old "Real photos from buyers" section). Real Judge.me photos + quotes only. -->
       <div class="proof">
@@ -969,6 +1057,16 @@ footer{background:transparent;color:var(--mute);border-top:1px solid var(--line)
       <p class="fine">A single 7 g tin is $24.95 on our site. That is $10 a tin in this pack. You save $44.85 on the tins plus $12 shipping, or $59.80 plus $12 with 4 colours. Tax is added at checkout.</p>
     </div>
   </div>
+</div></section>
+
+<!-- r19: short pain-to-solution, high on the page. Claims already used on this page only. -->
+<section class="swap" id="swap"><div class="wrap">
+  <h2>A simpler morning</h2>
+  <ul>
+    <li><span>A bag of half-used makeup</span><b>One tin for lips, cheeks and eyes</b></li>
+    <li><span>Too many products at once</span><b>Done in 60 seconds</b></li>
+    <li><span>Not sure what is in your makeup</span><b>Colour from fruit, veg and minerals, made in Kelowna</b></li>
+  </ul>
 </div></section>
 
 <!-- 5. HOW TO USE (round 13/14): Nev's how-to video + 3 steps, moved above Why so the clip is visible on the first scroll. Customer clips stay in the proof strip (no repeats). -->
@@ -1265,7 +1363,7 @@ addEventListener("load",function(){setTimeout(function(){var s=document.createEl
  window.nwClarity={set:ct,event:ce,live:live};
  if(!live)return;
  (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,"clarity","script","xd8w4v25p5");
- ct("lp_version","challenger-r18c");
+ ct("lp_version","challenger-r19");
  ct("lp_angle",(window.__NW&&window.__NW.k)||"default");
  ct("pack","3tin");
  function pk(){var o=document.querySelector(".tier.on");return o&&o.dataset.t=="4"?"4tin":"3tin"}
