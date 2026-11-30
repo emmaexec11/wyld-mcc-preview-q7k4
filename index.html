@@ -1,6 +1,6 @@
 <!doctype html>
 <!--
- PREVIEW ONLY. NOT LIVE. Round 6 (Nov 29 2026, layout + scannable graphics). Backup of round 5: index-r5-pre-layout.html
+ PREVIEW ONLY. NOT LIVE. Round 7 (Nov 29 2026, natural theme + "why this" section + 4-tin preview option). Backups: index-r6.html, index-r5-pre-layout.html
  DO NOT PUBLISH THIS PAGE ON THE STORE UNTIL:
   1. The $10-off-at-2-packs automatic discount exists in Shopify (combines with MCC60 and MMC FREESHIP).
      Until then checkout charges $60 for 2 packs, not the $50 shown here. Flag: TWO_PACK_DISCOUNT_LIVE below.
@@ -8,6 +8,8 @@
   3. The crossed-out "$74.85 / $149.70" and "usual $24.95 per tin" lines have price history proof (Competition Act "ordinary price" test).
   4. One real test checkout per button ($30 and $50). Confirm the checkout lines match the "At checkout you may see..." text.
   5. Meta pixel + events are added when the page is built on Shopify (this preview has none on purpose).
+  6. TODO-4TIN: the $40 4-tin option has no Shopify variant/cart link yet (flag FOUR_TIN_LIVE=false). Its buttons do not go to checkout.
+  7. TODO-INCI: confirm the final ingredient list with Dad before using the "why" comparison live.
 -->
 <html lang="en-CA">
 <head>
@@ -19,6 +21,7 @@
 <meta name="description" content="3 full-size Multi-Colour Creams for lips, cheeks and eyes. Coloured with fruit, vegetables and minerals. Made by hand in Kelowna, BC.">
 <link rel="preload" as="image" href="a/pack-800.webp" imagesrcset="a/pack-500.webp 500w, a/pack-800.webp 800w" imagesizes="(max-width:560px) 100vw, 560px" fetchpriority="high">
 <link rel="preload" as="font" type="font/woff2" href="f/inter-latin.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="f/dmserif.woff2" crossorigin>
 <style>
 @font-face{font-family:Inter;src:url(f/inter-latin.woff2) format("woff2");font-display:swap;font-weight:100 900}
 :root{--bg:#fff;--alt:#f7f4f1;--blush:#f8eeee;--ink:#141414;--mute:#5a5a5a;--line:#e7e3de;--accent:#8e2a43;--hz:#a57d5a;--fl:#6b2e2e;--rk:#c42a52;--g:20px;--r:8px;--rc:16px;--ease:cubic-bezier(.2,.7,.2,1)}
@@ -71,7 +74,7 @@ section{padding:56px 0}
 .wyg-row{display:grid;grid-template-columns:1.25fr 14px 1fr 14px 1fr;align-items:start;text-align:center}
 .plus{font-size:18px;font-weight:300;color:var(--mute);line-height:64px}
 .wi .th{height:64px;display:flex;align-items:center;justify-content:center;margin-bottom:8px}
-.wi .tins{gap:4px}.wi .tins img{width:33px;height:61px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.12))}
+.wi .tins{gap:4px}.wi .tins img[hidden]{display:none}.wi .tins.four{gap:2px}.wi .tins.four img{width:27px;height:50px}.wi .tins img{width:33px;height:61px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.12))}
 .wi .balm img{width:38px;height:60px;border-radius:5px;border:3px solid #d6d3cf;box-shadow:0 2px 3px rgba(0,0,0,.12);object-fit:cover;background:#fff}
 .wi .truck{width:52px;height:52px;border-radius:50%;background:#fff;color:var(--accent);display:grid;place-items:center}
 .wi .truck .ic{width:28px;height:28px}
@@ -351,6 +354,139 @@ dialog .x{position:absolute;right:8px;top:8px;width:44px;height:44px;border-radi
  .sticky .in{max-width:1080px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.fu{opacity:1;transform:none}}
+/* ===== ROUND 7: warmer, natural, premium theme (overrides above) ===== */
+@font-face{font-family:"DM Serif Display";src:url(f/dmserif.woff2) format("woff2");font-display:swap;font-weight:400}
+@font-face{font-family:"DM Serif Display";src:url(f/dmserif-italic.woff2) format("woff2");font-display:swap;font-weight:400;font-style:italic}
+:root{--bg:#fcfaf6;--alt:#f4eee6;--sand:#f1e9df;--blush:#f5e8e1;--clay:#ead8cc;--sage:#7f8c68;--ink:#2b2420;--mute:#6d635b;--line:#e7ddd2;--accent:#8a3a3f;--rc:22px;--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .27 0 0 0 0 .2 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+body{background:var(--bg);color:var(--ink);font-size:15.5px;line-height:1.6}
+h1,h2{font-family:"DM Serif Display",Georgia,serif;font-weight:400;letter-spacing:-.01em}
+h1{font-size:clamp(34px,9.4vw,54px);line-height:1.04}
+h2{font-size:clamp(30px,8vw,44px);line-height:1.08}
+h1 em,h2 em{font-style:italic;color:var(--accent)}
+h3{font-weight:600;letter-spacing:-.015em}
+.eyebrow{color:var(--sage);letter-spacing:.16em;font-weight:600}
+.eyebrow:before{width:20px;height:1px}
+.lede{color:var(--mute)}
+section{padding:64px 0}
+.s-sand,.s-alt,.s-blush{margin:0 8px;border-radius:32px;background-image:var(--grain)}
+.s-sand{background-color:var(--sand)}.s-alt{background-color:var(--alt)}.s-blush{background-color:var(--blush)}
+.card{border-color:var(--line);background:#fff}
+.bar{background:var(--clay);color:var(--ink);font-weight:500;letter-spacing:.03em}
+.bar a{color:var(--ink)}
+.cta{background:var(--ink);border-radius:999px;font-weight:600;letter-spacing:.01em}
+.cta:active{background:#1a1512}
+.more{border-radius:999px;border-color:var(--ink)}
+/* hero */
+.hero{padding:12px 0 56px}
+.rate b{font-weight:600}
+.stars{color:var(--accent)}
+.sub{font-size:16px;color:var(--mute);margin-top:12px}
+.slide{background:var(--alt)}
+.chip{background:rgba(252,250,246,.95);font-weight:500}
+.wyg{background:var(--sand) var(--grain);border-radius:24px 24px 24px 24px;padding:18px 16px}
+.wyg-h{color:var(--sage);font-weight:600}
+.wyg-p{border-top-color:rgba(43,36,32,.12)}
+.wyg-p span{font-weight:500;color:var(--mute)}
+.wyg-p b{font-size:28px;font-weight:600}
+.wyg-p em{background:none;color:var(--accent);padding:0;font-size:13px;font-weight:600}
+.wi .truck{color:var(--sage)}
+.whyq{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px 12px}
+.whyq li{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;line-height:1.35;color:var(--ink);font-weight:500}
+.whyq .ic{width:18px;height:18px;color:var(--sage);margin-top:1px}
+.whyq a{color:var(--mute);font-size:12px}
+.offer h3{color:var(--mute);font-weight:600}
+.tier{border-color:var(--line);border-radius:18px}
+.tier.on{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink);background:#fff}
+.tier b{font-weight:600}
+.tier .pr b{font-weight:600;font-size:24px}
+.tier .pr .sv{color:var(--mute);font-weight:500}
+.tier .inc{background:var(--alt);color:var(--ink);font-weight:500}
+.tag{background:var(--sage);font-weight:600;letter-spacing:.08em}
+.xmas{background:transparent;border:1px solid var(--line);border-radius:14px}
+.xmas .ic{color:var(--sage)}
+.tots{background:var(--alt);border-radius:18px}
+.badges li{border-color:var(--line);border-radius:18px;background:#fff}
+.badges .ic{color:var(--sage)}
+/* why */
+.vs{border-radius:22px;overflow:hidden;border:1px solid var(--line);background:#fff;font-size:13.5px;line-height:1.4}
+.vs-h,.vs-r{display:grid;grid-template-columns:64px 1fr 1fr}
+.vs-h span{padding:14px 12px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:600}
+.vs-h .o{color:#fff;background:var(--sage)}
+.vs-h .t{color:var(--mute);background:var(--alt)}
+.vs-r span{padding:13px 12px;border-top:1px solid var(--line)}
+.vs-r .l{font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;color:var(--mute);padding-right:4px}
+.vs-r .o{font-weight:600;background:#f6f8f1;position:relative;padding-left:32px}
+.vs-r .o:before{content:"";position:absolute;left:10px;top:14px;width:16px;height:16px;border-radius:50%;background:var(--sage) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3 6.2l2 2L9 4' fill='none' stroke='%23fff' stroke-width='1.6'/%3E%3C/svg%3E") center/12px no-repeat}
+.vs-r .t{color:var(--mute);background:#fbf8f4}
+.nat{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
+.nat div{background:#fff;border-radius:24px 24px 24px 8px;padding:16px 10px 14px;text-align:center}
+.nat svg{width:52px;height:52px;margin:0 auto 8px;display:block}
+.nat b{display:block;font-size:14px;font-weight:600;line-height:1.25}
+.nat small{display:block;font-size:11.5px;color:var(--mute);line-height:1.35;margin-top:3px}
+.left{margin-top:16px;padding:18px;border-radius:22px;background:#fff}
+.left h3{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 12px;font-weight:600}
+.left .tags span{background:var(--alt);display:inline-flex;align-items:center;gap:6px}
+.left .tags span:before{content:"×";font-weight:700;color:var(--accent)}
+.fam{display:grid;grid-template-columns:64px 1fr;gap:14px;align-items:center;margin-top:16px;padding:16px;border-radius:22px;background:var(--clay)}
+.fam img{width:64px;height:64px;border-radius:50%;object-fit:cover}
+.fam p{margin:0;font-size:14.5px;line-height:1.45}
+.fam b{font-weight:600}
+.fam small{display:block;font-size:12px;color:var(--mute);margin-top:4px}
+/* proof + others */
+.big{font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:60px;letter-spacing:-.02em}
+.q{border-radius:22px}
+.pics button{border-radius:16px}
+.pics button:after{border-radius:999px}
+details.sh{border-radius:22px}
+.attrs div{border-radius:20px}
+.attrs span,.wyg-h{color:var(--sage)}
+.uses div,.steps div{background:var(--alt)}
+.uses .ico{background:var(--blush);border-radius:48% 52% 45% 55%/55% 45% 55% 45%;color:var(--accent)}
+.steps i{background:var(--sage);font-weight:600}
+.subh{font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:24px;letter-spacing:0}
+.vid,.size figure{border-radius:18px}
+.facts div{background:#fff;border-radius:18px}
+.tip{border-color:#d9cfc3;background:rgba(255,255,255,.5);border-radius:18px}
+.tip .ic{color:var(--sage)}
+.rv{background:var(--alt);border-radius:22px}
+.chips button{background:transparent}
+.chips button.on{background:var(--ink)}
+.ingc>div{background:#fff;border:0;border-radius:22px}
+.ingc h3 .ico{background:var(--blush);border-radius:48% 52% 45% 55%/55% 45% 55% 45%}
+.tags span{background:var(--alt)}
+.never{background:#fff}
+.founder{border-radius:22px}
+.gua{background:var(--clay);color:var(--ink);border-radius:22px}
+.gua .ico{background:rgba(255,255,255,.6);color:var(--sage)}
+.gua p{color:var(--mute)}
+.gua .linkbtn{color:var(--ink)}
+details:not(.sh) summary:after{background:#fff}
+.final{background:var(--clay) var(--grain);border-radius:32px;padding:44px 20px;color:var(--ink)}
+.final h2{color:var(--ink)}
+.final .lede{color:var(--mute)}
+.mini li{background:rgba(255,255,255,.55);border-radius:18px;font-weight:500}
+.mini .ic{color:var(--sage)}
+.final .cta{background:var(--ink);color:#fff}
+.final .fine{color:var(--mute)}
+footer{background:transparent;color:var(--mute);border-top:1px solid var(--line)}
+.sticky{background:rgba(252,250,246,.97)}
+.sticky .cta{border-radius:999px}
+#cf{border-radius:28px 28px 0 0;background:var(--bg)}
+dialog{border-radius:22px}
+.pv{border-radius:0 12px 12px 0}
+@media (min-width:760px){
+ section{padding:96px 0}
+ .s-sand,.s-alt,.s-blush{margin:0 24px;border-radius:48px}
+ .vs{font-size:15px}
+ .vs-h,.vs-r{grid-template-columns:120px 1fr 1fr}
+ .vs-h span,.vs-r span{padding:16px 20px}
+ .vs-r .o{padding-left:44px}.vs-r .o:before{left:18px;top:18px}
+ .whygrid{display:grid;grid-template-columns:1.15fr 1fr;gap:32px;align-items:start}
+ .nat{grid-template-columns:repeat(3,1fr);margin-top:0}
+ .gal .track{border-radius:28px}
+ .whyq{grid-template-columns:1fr 1fr}
+ .final{padding:64px 48px}
+}
 </style>
 </head>
 <body>
@@ -381,7 +517,7 @@ dialog .x{position:absolute;right:8px;top:8px;width:44px;height:44px;border-radi
   <!-- TODO-RATING: shows 4.9 / 1,000+ (Devon). Judge.me shows 4.55 from 1,031 reviews. Decide before live. -->
   <a class="rate" href="#reviews"><span class="stars" aria-hidden="true">★★★★★</span><span><b>4.9</b> · <u>1,000+ reviews</u></span></a>
   <h1>One tin for lips, cheeks <em>&amp;</em> eyes.</h1>
-  <p class="sub">Coloured with fruit, veg &amp; minerals. Swipe on with a finger. No brushes.</p>
+  <p class="sub">Natural colour from fruit, veg &amp; minerals. Hand-poured by our family in Kelowna, BC.</p>
 
   <div class="gal" aria-roledescription="carousel" aria-label="Product photos">
     <div class="track" id="track">
@@ -402,7 +538,7 @@ dialog .x{position:absolute;right:8px;top:8px;width:44px;height:44px;border-radi
     <div class="wyg">
       <p class="wyg-h">What you get</p>
       <div class="wyg-row">
-        <div class="wi"><div class="th tins"><img src="a/tin-hz-t.webp" alt="" width="33" height="61"><img src="a/tin-fl-t.webp" alt="" width="33" height="61"><img src="a/tin-rk-t.webp" alt="" width="33" height="61"></div><b id="wygN">3 full-size tins</b><small>7 g each</small></div>
+        <div class="wi"><div class="th tins"><img src="a/tin-hz-t.webp" alt="" width="33" height="61"><img src="a/tin-fl-t.webp" alt="" width="33" height="61"><img src="a/tin-rk-t.webp" alt="" width="33" height="61"><img src="a/tin-ts-t.webp" alt="" width="33" height="58" id="wygTs" hidden></div><b id="wygN">3 full-size tins</b><small>7 g each</small></div>
         <span class="plus" aria-hidden="true">+</span>
         <div class="wi"><div class="th balm"><img src="a/balm-label.webp" alt="" width="34" height="55"></div><b>Free lip balm</b><small>Holiday Spice · while they last</small></div>
         <span class="plus" aria-hidden="true">+</span>
@@ -412,14 +548,27 @@ dialog .x{position:absolute;right:8px;top:8px;width:44px;height:44px;border-radi
       <div class="wyg-p"><span>You pay</span><b id="wygP">$30</b><s id="wygS">$74.85</s><em id="wygSv">Save $44.85</em></div>
     </div>
 
+    <ul class="whyq" aria-label="Why it's different">
+      <li><svg class="ic" aria-hidden="true"><use href="#i-berry"/></svg>Colour from beet, berries &amp; minerals</li>
+      <li><svg class="ic" aria-hidden="true"><use href="#i-nodye"/></svg>No synthetic dyes. No added fragrance.</li>
+      <li><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>Hand-poured by our family in Kelowna</li>
+      <li><svg class="ic" aria-hidden="true"><use href="#i-tin"/></svg>Plastic-free metal tins</li>
+    </ul>
+
     <div class="offer">
-      <h3>How many packs?</h3>
+      <h3>Pick your set</h3>
       <label class="tier on" data-t="1"><input type="radio" name="tier" value="1" checked><span class="rb"></span>
         <span><b>1 pack · 3 tins</b><small>Hazelnut, Fallen Leaves, Raspberry Kiss</small><span class="inc">+ free lip balm · free shipping</span></span>
         <span class="pr"><b>$30</b><s>$74.85</s><em class="sv">Save $44.85</em></span></label>
+      <!-- OLD 2-PACK OPTION (hidden in round 7, Devon asked for the 4-tin instead). To bring it back, un-comment and keep T[2] in the script.
       <label class="tier" data-t="2"><span class="tag">Keep one, give one</span><input type="radio" name="tier" value="2"><span class="rb"></span>
         <span><b>2 packs · 6 tins</b><small>Just $25 a pack. One for you. One to give.</small><span class="inc">+ free lip balm · free shipping</span></span>
         <span class="pr"><b>$50</b><s>$149.70</s><em class="sv">Save $99.70</em></span></label>
+      -->
+      <!-- TODO-4TIN: no 4-tin variant or cart link in Shopify yet. Flag FOUR_TIN_LIVE=false in the script. Possible route to test (read-only check Nov 29): an UNLISTED Terracotta Sunset 7 g product at $10.00 exists (variant 49513723461889, SKU MCC835). Not wired in; needs Devon's OK and a test checkout. -->
+      <label class="tier" data-t="4"><span class="tag">Add Terracotta Sunset for $10</span><input type="radio" name="tier" value="4"><span class="rb"></span>
+        <span><b>4 tins</b><small>The 3 shades + Terracotta Sunset, a warm red-orange</small><span class="inc">+ free lip balm · free shipping</span></span>
+        <span class="pr"><b>$40</b><s>$99.80</s><em class="sv">Save $59.80</em></span></label>
       <!-- TODO-DEC8: holiday line (kept per Devon). Shipping policy page says "2-5 business days" to fulfil; recent orders show fulfilment records made within hours (Nov 27, busy day). Canada Post Regular Parcel national send-by is Dec 10. Confirm real handling + service, then hide this and the Christmas FAQ after the holidays (line hides itself after Dec 8). -->
       <p class="xmas" id="xmas"><svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg><span><b>Want it by Christmas?</b> Order by Dec 8.</span></p>
       <div class="tots" aria-live="polite">
@@ -431,7 +580,7 @@ dialog .x{position:absolute;right:8px;top:8px;width:44px;height:44px;border-radi
       </div>
       <a class="cta" id="cta" href="https://naturallywyld.ca/cart/46636732252417:1,51349960294657:1?checkout">Get my pack · $30 · Free shipping</a>
       <p class="plain" id="plain">Next: you check your order here. Then you pay on Shopify's secure checkout. There you may see $90 a pack with a $60 discount taken off. You pay $30 a pack.</p>
-      <p class="pv" id="pv" hidden><b>Preview note:</b> checkout still charges $60 for 2 packs. The $10-off discount is not set up yet.</p>
+      <p class="pv" id="pv" hidden><b>Preview note:</b> the 4-tin option is not set up in Shopify yet. This button does not go to checkout.</p>
       <ul class="badges">
         <li><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg><span><b>4.9 stars</b><a href="#reviews">1,000+ reviews</a></span><!-- TODO-RATING: Judge.me 4.55 / 1,031 --></li>
         <li><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg><span><b>Made in Canada</b>Kelowna, BC</span></li>
@@ -444,14 +593,44 @@ dialog .x{position:absolute;right:8px;top:8px;width:44px;height:44px;border-radi
   </div>
 </div></section>
 
-<!-- 2. VALUES BAND: job = quick reasons to trust, as icons -->
-<section class="band s-blush" aria-label="Why people choose it"><div class="wrap">
-  <ul>
-    <li><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>Made in Kelowna, BC</li>
-    <li><svg class="ic" aria-hidden="true"><use href="#i-leaf"/></svg>Vegan &amp; cruelty-free</li>
-    <li><svg class="ic" aria-hidden="true"><use href="#i-nodye"/></svg>No man-made dyes</li>
-    <li><svg class="ic" aria-hidden="true"><use href="#i-tin"/></svg>Plastic-free tins</li>
-  </ul>
+<!-- 2. WHY THIS, NOT REGULAR MAKEUP: job = give a reason to pick us over other makeup (clean angle, label facts only) -->
+<!-- TODO-INCI: facts below use only ingredients that appear on BOTH the page list and the draft tin label (beet root, bilberry, mica, iron oxides, shea, jojoba, castor, bayberry wax, candelilla). Dad's final INCI is still pending; raspberry powder / sunflower lecithin are on the page list but not on the draft label. -->
+<section class="why s-sand" id="why"><div class="wrap">
+  <div class="head">
+    <p class="eyebrow">Why it's different</p>
+    <h2>Why this, not <em>regular makeup?</em></h2>
+    <p class="lede">Turn the tin over and read the label. Here is what we use, and what you often find in other cream makeup.</p>
+  </div>
+
+  <div class="vs" role="table" aria-label="Our tin compared with other cream makeup">
+    <div class="vs-h" role="row"><span role="columnheader"></span><span class="o" role="columnheader">Our tin</span><span class="t" role="columnheader">Often in other cream makeup</span></div>
+    <div class="vs-r" role="row"><span class="l" role="rowheader">Colour</span><span class="o" role="cell">Beet root, bilberry &amp; mineral colours</span><span class="t" role="cell">Lab-made dyes, like Red 28 Lake</span></div>
+    <div class="vs-r" role="row"><span class="l" role="rowheader">Oils</span><span class="o" role="cell">Shea butter, jojoba &amp; castor oil</span><span class="t" role="cell">Petroleum-based oils, like hydrogenated polyisobutene</span></div>
+    <div class="vs-r" role="row"><span class="l" role="rowheader">Wax</span><span class="o" role="cell">Plant waxes: bayberry &amp; candelilla</span><span class="t" role="cell">Synthetic wax</span></div>
+    <div class="vs-r" role="row"><span class="l" role="rowheader">Pack</span><span class="o" role="cell">Metal tin. No plastic.</span><span class="t" role="cell">Plastic stick, tube or compact</span></div>
+    <div class="vs-r" role="row"><span class="l" role="rowheader">Uses</span><span class="o" role="cell">1 tin for lips, cheeks &amp; eyes</span><span class="t" role="cell">Lipstick, blush &amp; eyeshadow: 3 products</span></div>
+  </div>
+  <p class="fine">The right column shows examples from the ingredient lists of popular cream blushes (read Nov 29, 2026). Not every brand uses them.</p>
+
+  <h3 class="subh">From nature, into the tin</h3>
+  <div class="nat">
+    <div><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 15c-1.5-5.5-6-9-11-9 .8 5.2 5 9 11 9z" fill="#7f8c68"/><path d="M24 15c.8-6.5 4.8-10.5 10-11-.6 6-4.3 10-10 11z" fill="#93a07b"/><path d="M24 14c8.5 0 13.5 6 13.5 13 0 9-8 14.5-13.5 20-5.5-5.5-13.5-11-13.5-20 0-7 5-13 13.5-13z" fill="#8e2a43"/><path d="M18 24c1.5-2.5 4-3.8 6.5-4" stroke="#fff" stroke-opacity=".35" stroke-width="2" fill="none" stroke-linecap="round"/></svg><b>Beet root</b><small>A soft pink-red colour</small></div>
+    <div><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M27 10c3-4 8-5 12-3-2 4-7 6-12 3z" fill="#7f8c68"/><circle cx="17" cy="27" r="8" fill="#4d4470"/><circle cx="31" cy="24" r="8.5" fill="#5d5285"/><circle cx="25" cy="36" r="7.5" fill="#433b63"/><circle cx="31" cy="21" r="1.6" fill="#fff" fill-opacity=".4"/><circle cx="15" cy="24" r="1.4" fill="#fff" fill-opacity=".4"/></svg><b>Bilberry</b><small>A wild berry, for colour</small></div>
+    <div><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 30l7-12h10l5 12-11 9z" fill="#b5764f"/><path d="M27 18l9 2 4 11-8-1z" fill="#cf9f78"/><path d="M17 18l4 21-11-9z" fill="#9c5f3d"/><path d="M30 33l8-1-3 7-9 1z" fill="#e2c2a1"/></svg><b>Minerals</b><small>Iron oxides &amp; mica, for colour and soft shimmer</small></div>
+    <div><svg viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="24" cy="27" rx="13" ry="12" fill="#c9a37a"/><path d="M13 23c3-6 8-8 11-8s8 2 11 8c-4-2-7-3-11-3s-7 1-11 3z" fill="#e6cfb0"/><ellipse cx="19" cy="29" rx="3" ry="2" fill="#fff" fill-opacity=".25"/></svg><b>Shea butter</b><small>A rich, creamy plant butter</small></div>
+    <div><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6s11 13 11 22a11 11 0 0 1-22 0c0-9 11-22 11-22z" fill="#d8b56a"/><path d="M18.5 29a5.5 5.5 0 0 0 5.5 5.5" stroke="#fff" stroke-opacity=".5" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg><b>Jojoba &amp; castor</b><small>Plant oils that help it glide on</small></div>
+    <div><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M9 39C9 22 20 10 39 9c0 18-11 30-30 30z" fill="#7f8c68"/><path d="M9 39l18-18" stroke="#e9ecdf" stroke-width="2" stroke-linecap="round"/></svg><b>Plant waxes</b><small>Bayberry &amp; candelilla. No beeswax.</small></div>
+  </div>
+
+  <div class="left">
+    <h3>Left out on purpose</h3>
+    <div class="tags"><span>Parabens</span><span>PEGs</span><span>Synthetic dyes</span><span>Talc</span><span>Fragrance</span><span>Phthalates</span><span>Petroleum</span><span>Carmine</span></div>
+  </div>
+
+  <div class="fam">
+    <img src="a/carol.webp" alt="Carol Doherty, founder" width="64" height="64" loading="lazy">
+    <p><b>Family-made in Canada.</b> "Every tin is still hand-poured by us in Kelowna." <small>Carol Doherty · Founder, Naturally Wyld</small></p>
+  </div>
 </div></section>
 
 <!-- 3. PROOF: job = show real buyers fast (inside the first quarter of the page) -->
@@ -479,7 +658,7 @@ dialog .x{position:absolute;right:8px;top:8px;width:44px;height:44px;border-radi
 </div></section>
 
 <!-- 4. SHADES: job = show what is in the pack, shade by shade -->
-<section class="lazy s-alt"><div class="wrap">
+<section class="lazy s-blush"><div class="wrap">
   <div class="head">
     <p class="eyebrow">In your pack</p>
     <h2>Meet your 3 shades</h2>
@@ -502,7 +681,7 @@ dialog .x{position:absolute;right:8px;top:8px;width:44px;height:44px;border-radi
 </div></section>
 
 <!-- 5. HOW TO USE: job = show it is easy, in 3 steps -->
-<section class="lazy s-blush"><div class="wrap">
+<section class="lazy"><div class="wrap">
   <div class="head">
     <p class="eyebrow">How to use</p>
     <h2>One tin. Three ways.</h2>
@@ -533,7 +712,7 @@ dialog .x{position:absolute;right:8px;top:8px;width:44px;height:44px;border-radi
 </div></section>
 
 <!-- 6. REAL SIZE: job = set honest size expectations -->
-<section class="lazy"><div class="wrap">
+<section class="lazy s-sand"><div class="wrap">
   <div class="head">
     <p class="eyebrow">Real size</p>
     <h2>Full-size. Pocket-size.</h2>
@@ -552,7 +731,7 @@ dialog .x{position:absolute;right:8px;top:8px;width:44px;height:44px;border-radi
 </div></section>
 
 <!-- 7. REVIEWS: job = answer "will it work for me?" with real words -->
-<section class="lazy anchor s-alt" id="reviews"><div class="wrap">
+<section class="lazy anchor" id="reviews"><div class="wrap">
   <div class="head">
     <p class="eyebrow">Reviews</p>
     <h2>What our customers say</h2>
@@ -580,7 +759,8 @@ dialog .x{position:absolute;right:8px;top:8px;width:44px;height:44px;border-radi
 </div></section>
 
 <!-- 8. INGREDIENTS: job = show what is in it, as scannable chips -->
-<section class="lazy"><div class="wrap">
+<!-- TODO-INCI: this list came from the live page; the draft tin label differs (no raspberry powder or sunflower lecithin; adds coconut oil, cetearyl alcohol, retinyl palmitate, xanthan and acacia gum, isoamyl laurate). Confirm with Dad. -->
+<section class="lazy s-blush"><div class="wrap">
   <div class="head">
     <p class="eyebrow">What's inside</p>
     <h2>Colour from fruit, veg &amp; minerals</h2>
@@ -594,24 +774,10 @@ dialog .x{position:absolute;right:8px;top:8px;width:44px;height:44px;border-radi
   <p class="fine">The full ingredient list is on every tin.</p>
 </div></section>
 
-<!-- 9. COMPARE: job = why one tin beats three products -->
-<section class="lazy s-dark"><div class="wrap cmpw">
-  <div class="head">
-    <p class="eyebrow">Why one tin</p>
-    <h2>One tin vs. three products</h2>
-  </div>
-  <table class="cmp">
-    <tr><th></th><th class="us">Multi-Colour Cream</th><th>Usual routine</th></tr>
-    <tr><td>Blush, lip and lid colour</td><td class="us">1 tin</td><td class="th">3 products</td></tr>
-    <tr><td>Colour from</td><td class="us">Fruit, veg &amp; minerals</td><td class="th">It differs</td></tr>
-    <tr><td>Packaging</td><td class="us">Plastic-free metal tin</td><td class="th">Plastic compacts &amp; tubes</td></tr>
-    <tr><td>Applies with</td><td class="us">Your fingers</td><td class="th">Brushes &amp; sponges</td></tr>
-    <tr><td>Made</td><td class="us">Made by hand in Kelowna, BC</td><td class="th">It differs</td></tr>
-  </table>
-</div></section>
+<!-- 9. COMPARE: merged into the "Why this, not regular makeup" section in round 7 (old markup in index-r6.html) -->
 
 <!-- 10. PROMISE: job = who makes it + the guarantee (wording kept as-is) -->
-<section class="lazy s-alt"><div class="wrap promw">
+<section class="lazy"><div class="wrap promw">
   <div class="head">
     <p class="eyebrow">Our promise</p>
     <h2>Made by our family in Kelowna</h2>
@@ -623,7 +789,7 @@ dialog .x{position:absolute;right:8px;top:8px;width:44px;height:44px;border-radi
 </div></section>
 
 <!-- 11. FAQ: job = clear the last doubts -->
-<section class="lazy"><div class="wrap faqw">
+<section class="lazy s-sand"><div class="wrap faqw">
   <div class="head">
     <p class="eyebrow">FAQ</p>
     <h2>Questions, answered</h2>
@@ -637,12 +803,12 @@ dialog .x{position:absolute;right:8px;top:8px;width:44px;height:44px;border-radi
   <details id="faq-guarantee" class="anchor"><summary>What is the 30-day guarantee?</summary><p>You have 30 days. Not happy with your order? Email hello@naturallywyld.ca.<br>Our family will work to make it right.<br>We make small batches, so we do not take normal returns.<br>The guarantee covers up to 2 items on a first order.<br>If something has to go back, you pay the return shipping. The exception is an item that came damaged, faulty or wrong.<br>Shipping fees are not refunded.<br>Damaged order? Email photos to sos@naturallywyld.ca within 14 days of getting it.<br><a href="https://naturallywyld.ca/policies/refund-policy">Read the full terms</a>.</p></details>
   <details id="faq-gift" class="anchor"><summary>Is the lip balm really free?</summary><p>Yes. It is added to your cart at $0.<br>You get one Holiday Spice lip balm (6 g tin) with your order.<br>We only have a set amount. When they are gone, the gift ends.</p></details>
   <details id="faq-xmas" class="anchor"><summary>Will it come by Christmas?</summary><p>Order by Dec 8 to get it by Christmas in most of Canada.<br>This is based on Canada Post's holiday dates.<br>Rural and far-north towns can take longer.</p></details>
-  <details id="faq-cost" class="anchor"><summary>What will I pay at checkout?</summary><p>1 pack is $30. 2 packs are $50. That is $25 a pack.<br>Shipping in Canada is free.<br>Tax for your province is added at checkout.<br>At checkout you may see $90 a pack with a $60 discount taken off. You still pay $30 a pack.<br>Checkout is secure, with Shopify. You can use Shop Pay, Apple Pay, Google Pay or a card.</p></details>
+  <details id="faq-cost" class="anchor"><summary>What will I pay at checkout?</summary><p>1 pack (3 tins) is $30. 4 tins, with Terracotta Sunset added, are $40.<!-- old: 1 pack is $30. 2 packs are $50. That is $25 a pack. --><br>Shipping in Canada is free.<br>Tax for your province is added at checkout.<br>At checkout you may see $90 a pack with a $60 discount taken off. You still pay $30 a pack.<br>Checkout is secure, with Shopify. You can use Shop Pay, Apple Pay, Google Pay or a card.</p></details>
   </div>
 </div></section>
 
 <!-- 12. FINAL CTA: job = repeat the offer and close -->
-<section class="lazy s-dark"><div class="wrap">
+<section class="lazy"><div class="wrap">
   <div class="final">
     <h2>Try all three for $30</h2>
     <ul class="mini">
@@ -650,7 +816,7 @@ dialog .x{position:absolute;right:8px;top:8px;width:44px;height:44px;border-radi
       <li><svg class="ic" aria-hidden="true"><use href="#i-gift"/></svg>Free lip balm</li>
       <li><svg class="ic" aria-hidden="true"><use href="#i-truck"/></svg>Free shipping in Canada</li>
     </ul>
-    <p class="lede"><b>Free lip balm only while they last.</b><br>24,000+ orders sent from Kelowna, BC.</p>
+    <p class="lede">Hand-poured by our family in Kelowna, BC.<br>24,000+ orders sent. Free lip balm only while they last.</p>
     <a class="cta" id="cta2" href="https://naturallywyld.ca/cart/46636732252417:1,51349960294657:1?checkout">Get my pack · $30 · Free shipping</a>
     <p class="fine"><a href="#buy" style="text-decoration:underline">Change pack</a> · Tax added at checkout · 30-day guarantee</p>
   </div>
@@ -674,7 +840,7 @@ dialog .x{position:absolute;right:8px;top:8px;width:44px;height:44px;border-radi
   </ul>
   <p class="cfn">Plus tax, added at checkout.</p>
   <p class="cfn" id="cfPlain"></p>
-  <p class="pv" id="cfPv" hidden><b>Preview note:</b> checkout still charges $60 for 2 packs. The $10-off discount is not set up yet.</p>
+  <p class="pv" id="cfPv" hidden><b>Preview note:</b> the 4-tin option is not set up in Shopify yet. This button does not go to checkout.</p>
   <a class="cta" id="cfGo" href="https://naturallywyld.ca/cart/46636732252417:1,51349960294657:1?checkout">Go to secure checkout</a>
   <button class="ghost" type="button" id="cfBack">Change my order</button>
 </dialog>
@@ -686,19 +852,25 @@ dialog .x{position:absolute;right:8px;top:8px;width:44px;height:44px;border-radi
 var S="https://naturallywyld.ca/cart/",P="46636732252417",LB="51349960294657";
 // FLAG: set to true ONLY after the $10-off-at-2 automatic discount exists in Shopify. Until then checkout charges $60 for 2 packs.
 var TWO_PACK_DISCOUNT_LIVE=false;
+// FLAG: set to true ONLY after a real 4-tin variant/cart link exists and one test checkout shows $40 + free balm + free shipping. Then put the real link in FOUR_TIN_CART.
+var FOUR_TIN_LIVE=false;
+var FOUR_TIN_CART="#TODO-4TIN-cart-link";
 var T={1:{u:P+":1,"+LB+":1",p:30,n:"1 pack + free lip balm",c:"Get my pack · $30 · Free shipping",pk:"1 pack · 3 tins",s:"$74.85",sv:"Save $44.85",tn:"3 full-size tins",sub:"Hazelnut, Fallen Leaves, Raspberry Kiss",
         pl:"Next: you check your order here. Then you pay on Shopify's secure checkout. There you may see $90 a pack with a $60 discount taken off. You pay $30 a pack."},
        2:{u:P+":2,"+LB+":1",p:50,n:"2 packs + free lip balm",c:"Get 2 packs · $50 · Free shipping",pk:"2 packs · 6 tins",s:"$149.70",sv:"Save $99.70",tn:"6 full-size tins",sub:"Two of each: Hazelnut, Fallen Leaves, Raspberry Kiss",
-        pl:"Next: you check your order here. Then you pay on Shopify's secure checkout. There you may see $90 a pack with a $60 discount taken off."}};
+        pl:"Next: you check your order here. Then you pay on Shopify's secure checkout. There you may see $90 a pack with a $60 discount taken off."},
+       4:{u:null,p:40,n:"4 tins + free lip balm",c:"Get 4 tins · $40 · Free shipping",pk:"4 tins",s:"$99.80",sv:"Save $59.80",tn:"4 full-size tins",sub:"Hazelnut, Fallen Leaves, Raspberry Kiss + Terracotta Sunset",
+        pl:"Next: you check your order here. Then you pay on Shopify's secure checkout."}};
 // honest deadline: hide the Christmas line after Dec 8 (Pacific time)
 if(Date.now()>Date.parse("2026-12-09T08:00:00Z")){var xm=document.getElementById("xmas");if(xm)xm.hidden=true}
 function $(s){return document.querySelector(s)}function $$(s){return [].slice.call(document.querySelectorAll(s))}
 var cta=$("#cta"),cta2=$("#cta2"),cta3=$("#cta3");
-function set(t){var o=T[t],h=S+o.u+"?checkout";if(t==2&&TWO_PACK_DISCOUNT_LIVE)o.pl=o.pl.replace("taken off.","taken off, plus our $10 2-pack discount. You pay $50.");[cta,cta2,cta3].forEach(function(a){a.href=h});
+function set(t){var o=T[t],h=(t==4)?FOUR_TIN_CART:S+o.u+"?checkout";if(t==2&&TWO_PACK_DISCOUNT_LIVE)o.pl=o.pl.replace("taken off.","taken off, plus our $10 2-pack discount. You pay $50.");[cta,cta2,cta3].forEach(function(a){a.href=h});
  cta.textContent=o.c;cta2.textContent=o.c;cta3.textContent="$"+o.p+" · Get it →";$("#sName").textContent=o.n;$("#tot").textContent="$"+o.p;
  $("#pName").textContent=o.pk;$("#wygP").textContent="$"+o.p;$("#wygS").textContent=o.s;$("#wygSv").textContent=o.sv;$("#wygN").textContent=o.tn;$("#pp").textContent="$"+o.p;$("#plain").textContent=o.pl;
  $("#cfPack").innerHTML=o.pk+"<small>"+o.sub+"</small>";$("#cfP").textContent="$"+o.p;$("#cfTot").textContent="$"+o.p;$("#cfPlain").textContent=o.pl.replace(/^Next: you check your order here\. /,"");$("#cfGo").href=h;
- var warn=(t==2&&!TWO_PACK_DISCOUNT_LIVE);$("#pv").hidden=!warn;$("#cfPv").hidden=!warn;
+ var warn=(t==4&&!FOUR_TIN_LIVE)||(t==2&&!TWO_PACK_DISCOUNT_LIVE);var msg=t==2?"<b>Preview note:</b> checkout still charges $60 for 2 packs. The $10-off discount is not set up yet.":"<b>Preview note:</b> the 4-tin option is not set up in Shopify yet. This button does not go to checkout.";$("#pv").innerHTML=msg;$("#cfPv").innerHTML=msg;$("#pv").hidden=!warn;$("#cfPv").hidden=!warn;
+ var ts=$("#wygTs");ts.hidden=(t!=4);ts.parentNode.classList.toggle("four",t==4);
  $$(".tier").forEach(function(l){l.classList.toggle("on",l.dataset.t==t)});}
 $$(".tier input").forEach(function(i){i.addEventListener("change",function(){set(i.value)})});
 set(1);
