@@ -1078,5 +1078,34 @@ if("IntersectionObserver" in window&&!(window.matchMedia&&matchMedia("(prefers-r
 
 <!-- Round 12: exit popup (site/exit-popup.js/.css). Pick-3 lives only here. Fires on honest exit signals only, never in the first 10 s, never after a buy tap, once per session, 7-day quiet. Email catch inside is an unwired TODO. -->
 <script src="exit-popup.js" defer></script>
+<!-- Round 12b: Microsoft Clarity (Devon Nov 30: "we are definitely adding clarity").
+     Project xd8w4v25p5 = the project the live MCC landing pages already use (public tag id from the live page source).
+     Loads ONLY on naturallywyld.ca or *.myshopify.com, so the GitHub Pages preview never sends data into Devon's live project.
+     Meta pixel: not added here on purpose. It comes from the Shopify theme once this page is installed on the store. -->
+<script>
+(function(){
+ var h=location.hostname,live=/(^|\.)naturallywyld\.ca$/.test(h)||/\.myshopify\.com$/.test(h);
+ function ct(k,v){if(window.clarity)try{clarity("set",k,v)}catch(e){}}
+ function ce(n){if(window.clarity)try{clarity("event",n)}catch(e){}}
+ window.nwClarity={set:ct,event:ce,live:live};
+ if(!live)return;
+ (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,"clarity","script","xd8w4v25p5");
+ ct("lp_version","challenger-r12");
+ ct("pack","3tin");
+ function pk(){var o=document.querySelector(".tier.on");return o&&o.dataset.t=="4"?"4tin":"3tin"}
+ // pack picked
+ document.addEventListener("change",function(e){var t=e.target;if(t&&t.name=="tier"){ct("pack",t.value=="4"?"4tin":"3tin");ce("pack_"+(t.value=="4"?"4tin":"3tin"))}},true);
+ // buy taps (main, final, sticky) and the order-check "go to checkout"
+ document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&e.target.closest("a,button");if(!a)return;var id=a.id||"";
+  if(id=="cta"||id=="cta2"||id=="cta3"){ct("buy_tap",pk());ce("buy_tap_"+pk());try{clarity("upgrade","buy_tap")}catch(x){}}
+  else if(id=="cfGo"){ct("checkout_go",pk());ce("checkout_go_"+pk())}
+  else if(id=="nwex-cta"){ct("exit_popup","clicked_pick3");ce("exit_popup_click_pick3")}
+  else if(id=="nwex-aov"){ct("exit_popup","clicked_4tin");ce("exit_popup_click_4tin");ct("pack","4tin")}
+  else if(a.classList&&a.classList.contains("nwex-close")){ce("exit_popup_close")}
+ },true);
+ // exit popup shown (watches the popup's own is-open class; popup files are not edited)
+ var seen=false;new MutationObserver(function(){var o=document.getElementById("nwex-overlay");if(o&&o.classList.contains("is-open")&&!seen){seen=true;ct("exit_popup","shown");ce("exit_popup_shown")}if(o&&!o.classList.contains("is-open"))seen=false}).observe(document.body,{subtree:true,attributes:true,attributeFilter:["class"],childList:true});
+})();
+</script>
 </body>
 </html>
