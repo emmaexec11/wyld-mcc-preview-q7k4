@@ -9,6 +9,7 @@
   4. One real test checkout per button ($30 and $50). Confirm the checkout lines match the "At checkout you may see..." text.
   5. Meta pixel + events are added when the page is built on Shopify (this preview has none on purpose).
   6. TODO-4TIN: the $40 4-tin option has no Shopify variant/cart link yet (flag FOUR_TIN_LIVE=false). Its buttons do not go to checkout.
+  8. TODO-BALM: round 8 (Devon, Nov 29): the free balm now comes only with the $40 4-tin set. The $30 tester-pack link no longer adds the balm (old link kept in comments as variant B). Test checkout: confirm free shipping still applies to the $30 pack without the balm.
   7. TODO-INCI: confirm the final ingredient list with Dad before using the "why" comparison live.
 -->
 <html lang="en-CA">
@@ -487,6 +488,12 @@ dialog{border-radius:22px}
  .whyq{grid-template-columns:1fr 1fr}
  .final{padding:64px 48px}
 }
+.wyg-row.nobalm{grid-template-columns:1.25fr 14px 1fr}.wyg-row.nobalm .b{display:none}
+.wyg-up{display:flex;align-items:center;gap:10px;width:100%;margin-top:12px;padding:10px 12px;min-height:44px;border:1px dashed rgba(127,140,104,.7);border-radius:14px;background:rgba(255,255,255,.55);font:500 13px/1.35 Inter,sans-serif;color:var(--ink);text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.wyg-up[hidden]{display:none}.wyg-up .ic{width:20px;height:20px;color:var(--sage)}.wyg-up b{font-weight:600}.wyg-up i{margin-left:auto;font-style:normal;font-size:18px;color:var(--mute)}
+.tag.t4{text-transform:none;letter-spacing:0;font-size:11.5px;left:16px;white-space:nowrap;max-width:calc(100% - 32px);overflow:hidden;text-overflow:ellipsis}
+.bar .bs{display:none}@media (max-width:480px){.bar .bl{display:none}.bar .bs{display:inline;opacity:1}}
+.bar a span.bl,.bar a span.bs{opacity:1}
 </style>
 </head>
 <body>
@@ -509,7 +516,8 @@ dialog{border-radius:22px}
  <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3l1.8 5.4L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.6z"/><path d="M18.5 16l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/></symbol>
  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.8h.01"/></symbol>
 </svg>
-<div class="bar"><a href="#faq-gift" data-open="faq-gift">Free lip balm with every order · Free shipping <span>›</span></a></div>
+<!-- VARIANT B (balm on every order): <div class="bar"><a href="#faq-gift" data-open="faq-gift">Free lip balm with every order · Free shipping <span>›</span></a></div> -->
+<div class="bar"><a href="#faq-gift" data-open="faq-gift"><span class="bl">Free shipping on every tester pack</span><span class="bs">Free shipping</span> · Free lip balm with a 4th colour <span>›</span></a></div>
 
 <main>
 <!-- 1. HERO + OFFER: job = make the offer clear on the first screen and let people buy -->
@@ -537,15 +545,16 @@ dialog{border-radius:22px}
     <!-- WHAT YOU GET: the offer as a picture -->
     <div class="wyg">
       <p class="wyg-h">What you get</p>
-      <div class="wyg-row">
+      <div class="wyg-row nobalm" id="wygRow">
         <div class="wi"><div class="th tins"><img src="a/tin-hz-t.webp" alt="" width="33" height="61"><img src="a/tin-fl-t.webp" alt="" width="33" height="61"><img src="a/tin-rk-t.webp" alt="" width="33" height="61"><img src="a/tin-ts-t.webp" alt="" width="33" height="61" id="wygTs" hidden></div><b id="wygN">3 full-size tins</b><small>7 g each</small></div>
-        <span class="plus" aria-hidden="true">+</span>
-        <div class="wi"><div class="th balm"><img src="a/balm-label.webp" alt="" width="34" height="55"></div><b>Free lip balm</b><small>Holiday Spice · while they last</small></div>
+        <span class="plus b" aria-hidden="true">+</span>
+        <div class="wi b"><div class="th balm"><img src="a/balm-label.webp" alt="" width="34" height="55"></div><b>Free lip balm</b><small>Holiday Spice · while they last</small></div>
         <span class="plus" aria-hidden="true">+</span>
         <div class="wi"><div class="th"><span class="truck"><svg class="ic"><use href="#i-truck"/></svg></span></div><b>Free shipping</b><small>in Canada</small></div>
       </div>
       <!-- TODO-A3: crossed-out price needs price history proof before live -->
       <div class="wyg-p"><span>You pay</span><b id="wygP">$30</b><s id="wygS">$74.85</s><em id="wygSv">Save $44.85</em></div>
+      <button class="wyg-up" type="button" id="wygUp"><svg class="ic" aria-hidden="true"><use href="#i-gift"/></svg><span>Add a 4th colour for $10 and get a <b>free lip balm</b></span><i aria-hidden="true">›</i></button>
     </div>
 
     <ul class="whyq" aria-label="Why it's different">
@@ -558,7 +567,7 @@ dialog{border-radius:22px}
     <div class="offer">
       <h3>Pick your set</h3>
       <label class="tier on" data-t="1"><input type="radio" name="tier" value="1" checked><span class="rb"></span>
-        <span><b>1 pack · 3 tins</b><small>Hazelnut, Fallen Leaves, Raspberry Kiss</small><span class="inc">+ free lip balm · free shipping</span></span>
+        <span><b>1 pack · 3 tins</b><small>Hazelnut, Fallen Leaves, Raspberry Kiss</small><span class="inc">Free shipping</span><!-- VARIANT B: <span class="inc">+ free lip balm · free shipping</span> --></span>
         <span class="pr"><b>$30</b><s>$74.85</s><em class="sv">Save $44.85</em></span></label>
       <!-- OLD 2-PACK OPTION (hidden in round 7, Devon asked for the 4-tin instead). To bring it back, un-comment and keep T[2] in the script.
       <label class="tier" data-t="2"><span class="tag">Keep one, give one</span><input type="radio" name="tier" value="2"><span class="rb"></span>
@@ -566,19 +575,20 @@ dialog{border-radius:22px}
         <span class="pr"><b>$50</b><s>$149.70</s><em class="sv">Save $99.70</em></span></label>
       -->
       <!-- TODO-4TIN: no 4-tin variant or cart link in Shopify yet. Flag FOUR_TIN_LIVE=false in the script. Possible route to test (read-only check Nov 29): an UNLISTED Terracotta Sunset 7 g product at $10.00 exists (variant 49513723461889, SKU MCC835). Not wired in; needs Devon's OK and a test checkout. -->
-      <label class="tier" data-t="4"><span class="tag">Add Terracotta Sunset for $10</span><input type="radio" name="tier" value="4"><span class="rb"></span>
+      <label class="tier" data-t="4"><span class="tag t4">Add a 4th colour for $10 + get a free lip balm</span><input type="radio" name="tier" value="4"><span class="rb"></span>
         <span><b>4 tins</b><small>The 3 shades + Terracotta Sunset, a warm red-orange</small><span class="inc">+ free lip balm · free shipping</span></span>
         <span class="pr"><b>$40</b><s>$99.80</s><em class="sv">Save $59.80</em></span></label>
       <!-- TODO-DEC8: holiday line (kept per Devon). Shipping policy page says "2-5 business days" to fulfil; recent orders show fulfilment records made within hours (Nov 27, busy day). Canada Post Regular Parcel national send-by is Dec 10. Confirm real handling + service, then hide this and the Christmas FAQ after the holidays (line hides itself after Dec 8). -->
       <p class="xmas" id="xmas"><svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg><span><b>Want it by Christmas?</b> Order by Dec 8.</span></p>
       <div class="tots" aria-live="polite">
         <div><span id="pName">1 pack · 3 tins</span><b id="pp">$30</b></div>
-        <div><span>Free Holiday Spice lip balm</span><b>$0</b></div>
+        <div id="totBalm" hidden><span>Free Holiday Spice lip balm</span><b>$0</b></div>
         <div><span>Shipping</span><b>Free</b></div>
         <div class="t"><span>Total today</span><b id="tot">$30</b></div>
         <small>Plus tax, added at checkout.</small>
       </div>
-      <a class="cta" id="cta" href="https://naturallywyld.ca/cart/46636732252417:1,51349960294657:1?checkout">Get my pack · $30 · Free shipping</a>
+      <!-- VARIANT B cart link (balm on every order): https://naturallywyld.ca/cart/46636732252417:1,51349960294657:1?checkout -->
+      <a class="cta" id="cta" href="https://naturallywyld.ca/cart/46636732252417:1?checkout">Get my pack · $30 · Free shipping</a>
       <p class="plain" id="plain">Next: you check your order here. Then you pay on Shopify's secure checkout. There you may see $90 a pack with a $60 discount taken off. You pay $30 a pack.</p>
       <p class="pv" id="pv" hidden><b>Preview note:</b> the 4-tin option is not set up in Shopify yet. This button does not go to checkout.</p>
       <ul class="badges">
@@ -801,9 +811,10 @@ dialog{border-radius:22px}
   <details class="anchor"><summary>Is it matte or shiny?</summary><p>It has a soft shimmer from mineral micas.<br>It feels creamy, like a stain.</p></details>
   <details class="anchor"><summary>I have sensitive skin. What should I do?</summary><p>Please patch test first. Dab a little on your inner arm.<br>Every ingredient is listed on the tin. Check it for anything you avoid.<br>There is no added fragrance.</p></details>
   <details id="faq-guarantee" class="anchor"><summary>What is the 30-day guarantee?</summary><p>You have 30 days. Not happy with your order? Email hello@naturallywyld.ca.<br>Our family will work to make it right.<br>We make small batches, so we do not take normal returns.<br>The guarantee covers up to 2 items on a first order.<br>If something has to go back, you pay the return shipping. The exception is an item that came damaged, faulty or wrong.<br>Shipping fees are not refunded.<br>Damaged order? Email photos to sos@naturallywyld.ca within 14 days of getting it.<br><a href="https://naturallywyld.ca/policies/refund-policy">Read the full terms</a>.</p></details>
-  <details id="faq-gift" class="anchor"><summary>Is the lip balm really free?</summary><p>Yes. It is added to your cart at $0.<br>You get one Holiday Spice lip balm (6 g tin) with your order.<br>We only have a set amount. When they are gone, the gift ends.</p></details>
+  <details id="faq-gift" class="anchor"><summary>How do I get the free lip balm?</summary><!-- VARIANT B: Yes. It is added to your cart at $0.<br>You get one Holiday Spice lip balm (6 g tin) with your order.<br>We only have a set amount. When they are gone, the gift ends. -->
+<p>Yes. Add a 4th colour (the $40 set of 4 tins) and we add one Holiday Spice lip balm (6 g tin) to your cart at $0.<br>The $30 tester pack does not come with the balm.<br>We only have a set amount. When they are gone, the gift ends.</p></details>
   <details id="faq-xmas" class="anchor"><summary>Will it come by Christmas?</summary><p>Order by Dec 8 to get it by Christmas in most of Canada.<br>This is based on Canada Post's holiday dates.<br>Rural and far-north towns can take longer.</p></details>
-  <details id="faq-cost" class="anchor"><summary>What will I pay at checkout?</summary><p>1 pack (3 tins) is $30. 4 tins, with Terracotta Sunset added, are $40.<!-- old: 1 pack is $30. 2 packs are $50. That is $25 a pack. --><br>Shipping in Canada is free.<br>Tax for your province is added at checkout.<br>At checkout you may see $90 a pack with a $60 discount taken off. You still pay $30 a pack.<br>Checkout is secure, with Shopify. You can use Shop Pay, Apple Pay, Google Pay or a card.</p></details>
+  <details id="faq-cost" class="anchor"><summary>What will I pay at checkout?</summary><p>1 pack (3 tins) is $30. 4 tins, with Terracotta Sunset added, are $40 and come with a free lip balm.<!-- old: 1 pack is $30. 2 packs are $50. That is $25 a pack. --><br>Shipping in Canada is free.<br>Tax for your province is added at checkout.<br>At checkout you may see $90 a pack with a $60 discount taken off. You still pay $30 a pack.<br>Checkout is secure, with Shopify. You can use Shop Pay, Apple Pay, Google Pay or a card.</p></details>
   </div>
 </div></section>
 
@@ -813,11 +824,11 @@ dialog{border-radius:22px}
     <h2>Try all three for $30</h2>
     <ul class="mini">
       <li><svg class="ic" aria-hidden="true"><use href="#i-tin"/></svg>3 full-size tins</li>
-      <li><svg class="ic" aria-hidden="true"><use href="#i-gift"/></svg>Free lip balm</li>
+      <li><svg class="ic" aria-hidden="true"><use href="#i-gift"/></svg>Free lip balm with a 4th colour</li><!-- VARIANT B: Free lip balm -->
       <li><svg class="ic" aria-hidden="true"><use href="#i-truck"/></svg>Free shipping in Canada</li>
     </ul>
-    <p class="lede">Hand-poured by our family in Kelowna, BC.<br>24,000+ orders sent. Free lip balm only while they last.</p>
-    <a class="cta" id="cta2" href="https://naturallywyld.ca/cart/46636732252417:1,51349960294657:1?checkout">Get my pack · $30 · Free shipping</a>
+    <p class="lede">Hand-poured by our family in Kelowna, BC.<br>24,000+ orders sent.</p><!-- VARIANT B lede: ...24,000+ orders sent. Free lip balm only while they last. -->
+    <a class="cta" id="cta2" href="https://naturallywyld.ca/cart/46636732252417:1?checkout">Get my pack · $30 · Free shipping</a>
     <p class="fine"><a href="#buy" style="text-decoration:underline">Change pack</a> · Tax added at checkout · 30-day guarantee</p>
   </div>
 </div></section>
@@ -826,22 +837,22 @@ dialog{border-radius:22px}
 <footer>© Naturally Wyld · Kelowna, BC · This is a preview, not the live page</footer>
 
 <div class="sticky" id="sticky" aria-hidden="true"><div class="in">
-  <div><b id="sName">1 pack + free lip balm</b><!-- TODO-RATING --><small><span class="stars">★★★★★</span> 4.9 · free shipping</small></div>
-  <a class="cta" id="cta3" href="https://naturallywyld.ca/cart/46636732252417:1,51349960294657:1?checkout">$30 · Get it →</a>
+  <div><b id="sName">1 pack · 3 tins</b><!-- TODO-RATING --><small><span class="stars">★★★★★</span> 4.9 · free shipping</small></div>
+  <a class="cta" id="cta3" href="https://naturallywyld.ca/cart/46636732252417:1?checkout">$30 · Get it →</a>
 </div></div>
 
 <dialog id="cf" aria-labelledby="cfH"><button class="x" type="button" aria-label="Close">×</button>
   <h3 id="cfH">Check your order</h3>
   <ul class="cfl">
     <li><span id="cfPack">1 pack · 3 tins<small>Hazelnut, Fallen Leaves, Raspberry Kiss</small></span><b id="cfP">$30</b></li>
-    <li><span>Free Holiday Spice lip balm<small>A 6 g tin, with your order</small></span><b>$0</b></li>
+    <li id="cfBalm" hidden><span>Free Holiday Spice lip balm<small>A 6 g tin, with your 4-tin set</small></span><b>$0</b></li>
     <li><span>Shipping in Canada</span><b>Free</b></li>
     <li class="t"><span>Total</span><b id="cfTot">$30</b></li>
   </ul>
   <p class="cfn">Plus tax, added at checkout.</p>
   <p class="cfn" id="cfPlain"></p>
   <p class="pv" id="cfPv" hidden><b>Preview note:</b> the 4-tin option is not set up in Shopify yet. This button does not go to checkout.</p>
-  <a class="cta" id="cfGo" href="https://naturallywyld.ca/cart/46636732252417:1,51349960294657:1?checkout">Go to secure checkout</a>
+  <a class="cta" id="cfGo" href="https://naturallywyld.ca/cart/46636732252417:1?checkout">Go to secure checkout</a>
   <button class="ghost" type="button" id="cfBack">Change my order</button>
 </dialog>
 
@@ -854,8 +865,9 @@ var S="https://naturallywyld.ca/cart/",P="46636732252417",LB="51349960294657";
 var TWO_PACK_DISCOUNT_LIVE=false;
 // FLAG: set to true ONLY after a real 4-tin variant/cart link exists and one test checkout shows $40 + free balm + free shipping. Then put the real link in FOUR_TIN_CART.
 var FOUR_TIN_LIVE=false;
-var FOUR_TIN_CART="#TODO-4TIN-cart-link";
-var T={1:{u:P+":1,"+LB+":1",p:30,n:"1 pack + free lip balm",c:"Get my pack · $30 · Free shipping",pk:"1 pack · 3 tins",s:"$74.85",sv:"Save $44.85",tn:"3 full-size tins",sub:"Hazelnut, Fallen Leaves, Raspberry Kiss",
+var FOUR_TIN_CART="#TODO-4TIN-cart-link"; // the real 4-tin link must also add the free balm: ...,"+LB+":1
+// VARIANT B (balm on every order): T[1].u = P+":1,"+LB+":1" and n = "1 pack + free lip balm"
+var T={1:{u:P+":1",p:30,n:"1 pack · 3 tins",c:"Get my pack · $30 · Free shipping",pk:"1 pack · 3 tins",s:"$74.85",sv:"Save $44.85",tn:"3 full-size tins",sub:"Hazelnut, Fallen Leaves, Raspberry Kiss",
         pl:"Next: you check your order here. Then you pay on Shopify's secure checkout. There you may see $90 a pack with a $60 discount taken off. You pay $30 a pack."},
        2:{u:P+":2,"+LB+":1",p:50,n:"2 packs + free lip balm",c:"Get 2 packs · $50 · Free shipping",pk:"2 packs · 6 tins",s:"$149.70",sv:"Save $99.70",tn:"6 full-size tins",sub:"Two of each: Hazelnut, Fallen Leaves, Raspberry Kiss",
         pl:"Next: you check your order here. Then you pay on Shopify's secure checkout. There you may see $90 a pack with a $60 discount taken off."},
@@ -870,9 +882,11 @@ function set(t){var o=T[t],h=(t==4)?FOUR_TIN_CART:S+o.u+"?checkout";if(t==2&&TWO
  $("#pName").textContent=o.pk;$("#wygP").textContent="$"+o.p;$("#wygS").textContent=o.s;$("#wygSv").textContent=o.sv;$("#wygN").textContent=o.tn;$("#pp").textContent="$"+o.p;$("#plain").textContent=o.pl;
  $("#cfPack").innerHTML=o.pk+"<small>"+o.sub+"</small>";$("#cfP").textContent="$"+o.p;$("#cfTot").textContent="$"+o.p;$("#cfPlain").textContent=o.pl.replace(/^Next: you check your order here\. /,"");$("#cfGo").href=h;
  var warn=(t==4&&!FOUR_TIN_LIVE)||(t==2&&!TWO_PACK_DISCOUNT_LIVE);var msg=t==2?"<b>Preview note:</b> checkout still charges $60 for 2 packs. The $10-off discount is not set up yet.":"<b>Preview note:</b> the 4-tin option is not set up in Shopify yet. This button does not go to checkout.";$("#pv").innerHTML=msg;$("#cfPv").innerHTML=msg;$("#pv").hidden=!warn;$("#cfPv").hidden=!warn;
+ var gb=(t==4||t==2);$("#wygRow").classList.toggle("nobalm",!gb);$("#totBalm").hidden=!gb;$("#cfBalm").hidden=!gb;$("#wygUp").hidden=gb;
  var ts=$("#wygTs");ts.hidden=(t!=4);ts.parentNode.classList.toggle("four",t==4);
  $$(".tier").forEach(function(l){l.classList.toggle("on",l.dataset.t==t)});}
 $$(".tier input").forEach(function(i){i.addEventListener("change",function(){set(i.value)})});
+$("#wygUp").addEventListener("click",function(){var i=$(".tier[data-t=\"4\"] input");i.checked=true;set(4);var l=$(".tier[data-t=\"4\"]");l&&l.scrollIntoView({behavior:"smooth",block:"center"})});
 set(1);
 // gallery: swipe, tap image = next, arrows, dots as buttons
 var tr=$("#track"),sl=$$("#track .slide"),dw=$("#dots");
