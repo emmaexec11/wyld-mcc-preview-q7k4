@@ -1,0 +1,158 @@
+/* Naturally Wyld MCC exit-intent popup — preview only.
+   Matches the challenger page: Inter + DM Serif Display, ink CTAs, wine accent.
+   No libraries. Mobile = bottom sheet. Desktop = centred card. */
+.nwex-overlay{
+  position:fixed;inset:0;z-index:2147483000;
+  display:none;align-items:flex-end;justify-content:center;
+  padding:0;background:rgba(20,16,14,.55);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+.nwex-overlay.is-open{display:flex}
+.nwex-card:focus{outline:none}
+.nwex-card{
+  position:relative;width:100%;max-width:440px;max-height:min(92vh,720px);
+  overflow-y:auto;overflow-x:hidden;
+  background:#fff;color:#141414;
+  border-radius:20px 20px 0 0;
+  padding:12px 20px calc(20px + env(safe-area-inset-bottom,0px));
+  box-shadow:0 -8px 40px rgba(20,16,14,.22);
+}
+.nwex-handle{
+  display:block;width:40px;height:4px;border-radius:4px;
+  background:#e7e3de;margin:2px auto 10px;
+}
+.nwex-close{
+  position:absolute;top:10px;right:10px;z-index:2;
+  width:44px;height:44px;border:0;border-radius:50%;
+  background:transparent;color:#5a5a5a;cursor:pointer;
+  font:400 26px/1 Inter,system-ui,sans-serif;
+  display:flex;align-items:center;justify-content:center;
+  -webkit-tap-highlight-color:transparent;
+}
+.nwex-close:hover,.nwex-close:active{background:#f7f4f1;color:#141414}
+.nwex-close:focus-visible{outline:2px solid #8e2a43;outline-offset:2px}
+.nwex-eye{
+  margin:4px 0 6px;text-align:center;
+  font:500 12px/1.3 Inter,sans-serif;letter-spacing:.08em;
+  text-transform:uppercase;color:#5a5a5a;
+}
+.nwex-title{
+  margin:0 0 8px;text-align:center;text-wrap:balance;
+  font-family:"DM Serif Display",Georgia,serif;font-weight:400;
+  font-size:clamp(26px,7vw,32px);line-height:1.12;letter-spacing:-.01em;color:#141414;
+}
+.nwex-title em{font-style:italic;color:#8e2a43}
+.nwex-sub{
+  margin:0 0 14px;text-align:center;color:#5a5a5a;
+  font:15px/1.45 Inter,sans-serif;
+}
+.nwex-sub b{color:#141414;font-weight:650}
+.nwex-hint{
+  margin:0 0 10px;text-align:center;color:#5a5a5a;
+  font:13px/1.4 Inter,sans-serif;
+}
+.nwex-grid{
+  display:grid;grid-template-columns:repeat(5,1fr);
+  gap:8px 4px;margin:0 0 14px;
+}
+.nwex-shade{
+  appearance:none;border:0;background:transparent;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;gap:5px;
+  padding:4px 2px 2px;font:500 10px/1.2 Inter,sans-serif;color:#5a5a5a;
+  -webkit-tap-highlight-color:transparent;border-radius:8px;
+}
+.nwex-shade:focus-visible{outline:2px solid #8e2a43;outline-offset:2px}
+.nwex-shade[disabled]{opacity:.32;cursor:not-allowed}
+.nwex-tin{
+  position:relative;width:52px;height:52px;border-radius:50%;
+  background:#f7f4f1 center/cover no-repeat;
+  box-shadow:0 0 0 1px rgba(20,16,14,.08),0 2px 6px rgba(20,16,14,.1);
+}
+.nwex-shade.is-on .nwex-tin{
+  box-shadow:0 0 0 3px #8e2a43,0 2px 8px rgba(142,42,67,.25);
+}
+.nwex-shade.is-on .nwex-tin::after{
+  content:"";position:absolute;top:-5px;right:-5px;width:18px;height:18px;
+  border-radius:50%;background:#8e2a43;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><path d='M3.5 8.2l3 3 6-6.4'/></svg>");
+  background-size:11px;background-position:center;background-repeat:no-repeat;
+  box-shadow:0 1px 4px rgba(20,16,14,.25);
+}
+.nwex-shade.is-on .nwex-name{color:#8e2a43;font-weight:650}
+.nwex-name{max-width:66px;text-align:center}
+.nwex-cta{
+  display:flex;align-items:center;justify-content:center;
+  width:100%;min-height:56px;margin:0;padding:0 18px;border:0;border-radius:999px;
+  background:#141414;color:#fff;cursor:pointer;
+  font:650 16px/1.2 Inter,sans-serif;letter-spacing:.01em;
+  text-decoration:none;-webkit-tap-highlight-color:transparent;
+  transition:background .2s,transform .2s cubic-bezier(.2,.7,.2,1);
+}
+.nwex-cta:hover,.nwex-cta:active{background:#000}
+.nwex-cta:active{transform:scale(.985)}
+.nwex-cta:focus-visible{outline:2px solid #8e2a43;outline-offset:2px}
+.nwex-cta[disabled]{background:#e7e3de;color:#8a8a8a;cursor:not-allowed;transform:none}
+.nwex-note{
+  margin:10px 0 0;text-align:center;color:#5a5a5a;
+  font:12.5px/1.4 Inter,sans-serif;
+}
+.nwex-aov{
+  display:block;margin:12px 0 0;padding:10px 12px;border-radius:12px;
+  background:#f8eeee;color:#141414;text-align:center;text-decoration:none;
+  font:650 13.5px/1.35 Inter,sans-serif;
+}
+.nwex-aov:focus-visible{outline:2px solid #8e2a43;outline-offset:2px}
+.nwex-aov span{display:block;margin-top:2px;font-weight:500;color:#5a5a5a;font-size:12px}
+.nwex-mail-toggle{
+  display:block;width:100%;margin:10px 0 0;padding:0;border:0;background:none;
+  color:#5a5a5a;cursor:pointer;font:500 13px/1.4 Inter,sans-serif;
+  text-align:center;text-decoration:underline;text-underline-offset:3px;
+}
+.nwex-mail-toggle:focus-visible{outline:2px solid #8e2a43;outline-offset:2px}
+.nwex-mail{margin-top:10px}
+.nwex-mail[hidden]{display:none}
+.nwex-mail form{display:flex;gap:8px}
+.nwex-mail input[type=email]{
+  flex:1;min-width:0;height:44px;padding:0 12px;border:1px solid #e7e3de;border-radius:999px;
+  font:15px/1 Inter,sans-serif;color:#141414;background:#fff;
+}
+.nwex-mail input[type=email]:focus{outline:2px solid #8e2a43;border-color:#8e2a43}
+.nwex-mail button{
+  height:44px;padding:0 16px;border:0;border-radius:999px;
+  background:#141414;color:#fff;cursor:pointer;font:650 14px Inter,sans-serif;
+  white-space:nowrap;
+}
+.nwex-mail .nwex-todo{
+  margin:8px 0 0;font:11.5px/1.4 Inter,sans-serif;color:#8a7d6f;
+}
+.nwex-mail-done{margin:8px 0 0;text-align:center;font:14px/1.45 Inter,sans-serif;color:#141414}
+@media(min-width:640px){
+  .nwex-overlay{align-items:center;padding:24px}
+  .nwex-card{border-radius:20px;padding:28px 28px 24px;box-shadow:0 24px 64px rgba(20,16,14,.28)}
+  .nwex-handle{display:none}
+  .nwex-tin{width:56px;height:56px}
+}
+@media(max-width:380px){
+  .nwex-card{padding:10px 14px calc(16px + env(safe-area-inset-bottom,0px))}
+  .nwex-title{font-size:24px}
+  .nwex-tin{width:46px;height:46px}
+  .nwex-name{font-size:9.5px;max-width:60px}
+  .nwex-mail form{flex-direction:column}
+}
+@media(prefers-reduced-motion:reduce){
+  .nwex-overlay,.nwex-card,.nwex-cta{transition:none;animation:none}
+}
+/* Demo-only toolbar (injected on exit-popup-demo.html) */
+.nwex-demo-bar{
+  position:sticky;top:0;z-index:2147482990;
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 14px;
+  padding:8px 12px;background:#141414;color:#fff;
+  font:500 13px/1.3 Inter,system-ui,sans-serif;text-align:center;
+}
+.nwex-demo-bar button{
+  border:0;border-radius:999px;padding:6px 12px;cursor:pointer;
+  background:#fff;color:#141414;font:650 13px Inter,sans-serif;
+}
+.nwex-demo-bar a{color:#fff;text-underline-offset:2px}
