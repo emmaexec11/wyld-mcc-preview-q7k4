@@ -772,6 +772,76 @@ section{padding:40px 0}
 .founder{max-width:36em}
 .final .final-trust{margin:0 0 16px;color:var(--ink)}
 @media(min-width:900px){section{padding:64px 0}.sizeg.compact{grid-template-columns:160px 1fr}.sizeg.compact img{width:160px;height:200px}}
+
+/* r18: one warm natural palette, quiet savings, softer badge, cohesive radius */
+:root{
+  --bg:#F6F0E8;
+  --alt:#EEE5D8;
+  --sand:#E8DCCE;
+  --blush:#EFE6DA;
+  --clay:#E0D0BE;
+  --sage:#4F5D3E;
+  --ink:#2C241E;
+  --mute:#5E534B;
+  --line:#D6C8B8;
+  --accent:#4F5D3E;
+  --card:#FFFBF6;
+  --onink:#F6F0E8;
+  --rc:16px;
+  --r:16px;
+}
+body{background:var(--bg);color:var(--ink)}
+.card,.facts div,.ingc>div,.never,.badges li,.tots,.left,.rv,.vs,.founder{background:var(--card)}
+.gua{background:var(--clay)}
+.tier{background:var(--card)}
+.tier[data-t="4"]{background:var(--sand)}
+.tier.on{background:var(--card)}
+.tier[data-t="4"].on{background:var(--sand)}
+.tier .pr .sv{display:block;margin-top:4px;font-style:normal;font-size:11px;font-weight:650;color:var(--sage);background:none;border-radius:0;padding:0;line-height:1.3}
+.tier .pt{display:block;margin-top:2px;font-style:normal;font-size:11px;color:var(--mute);font-weight:500}
+.pop,.pop4{background:var(--card);color:var(--ink);font-weight:650;font-size:10.5px;letter-spacing:.08em;line-height:22px;padding:0 10px;top:-12px;box-shadow:0 0 0 1px var(--line);text-transform:uppercase}
+.stars{color:var(--ink)}
+h1 em,h2 em{color:var(--ink)}
+.eyebrow{color:var(--sage)}
+.uses .ico,.ingc h3 .ico{background:var(--sand);color:var(--sage)}
+.steps i{background:var(--sage)}
+.left h3{color:var(--sage)}
+.left .tags span:before{color:var(--sage)}
+.sticky{background:rgba(246,240,232,.97)}
+.cta{background:var(--ink);color:var(--onink)}
+.cta:active{background:#1C1713}
+.final .cta{color:var(--onink)}
+.bar{background:var(--clay);color:var(--ink)}
+.bar a{color:var(--ink)}
+.tier,.card,.vid,.pics button,.rv,.facts div,.attrs div,.ingc>div,.badges li,.q,details.sh,.founder,.gua,.tip,.size figure,.left,.tots,.vs{border-radius:var(--rc)}
+.nat div{border-radius:var(--rc)}
+.s-sand,.s-alt,.s-blush{border-radius:24px;background-image:var(--grain)}
+.final{border-radius:24px;background:var(--clay) var(--grain)}
+#cf{border-radius:24px 24px 0 0;background:var(--bg)}
+dialog{border-radius:var(--rc);background:var(--bg)}
+.pqs{gap:12px}
+.pqs figcaption{min-width:0;overflow-wrap:break-word;hyphens:manual}
+.pqs span{white-space:normal}
+.fam{background:var(--clay);border-radius:var(--rc)}
+.vs-h .o,.vs-r .o:before{background:var(--sage)}
+.vs-r .o{background:#eef0e6}
+.vs-r .t{background:var(--card)}
+.wyg{background:var(--sand) var(--grain)}
+.wyg-h,.attrs span,.xmas .ic,.tip .ic,.badges .ic,.mini .ic,.whyq .ic,.wi .truck,.gua .ico{color:var(--sage)}
+footer{background:transparent;color:var(--mute);border-top:1px solid var(--line)}
+/* r18 polish: size facts and tip must not clip; chips/reviews follow the palette */
+@media (max-width:899px){
+  .sizeg.compact{grid-template-columns:1fr;gap:12px;align-items:start}
+  .sizeg.compact figure{max-width:240px}
+  .sizeg.compact img{width:100%;height:auto}
+  .sizeg.compact .facts div{padding:12px 8px;overflow:visible}
+  .sizeg.compact .facts b{font-size:22px}
+  .sizeg.compact .fine{margin-top:10px;overflow:visible;white-space:normal}
+}
+.chips button{background:var(--card);color:var(--ink);border-color:var(--line)}
+.chips button.on{background:var(--ink);border-color:var(--ink);color:var(--onink)}
+.rv p{color:var(--ink)}
+.rv{background:var(--card)}
 </style>
 </head>
 <body>
@@ -845,7 +915,7 @@ section{padding:40px 0}
         <span class="tb"><b>3 colours</b>
           <span class="swatch" aria-hidden="true"><img src="a/tin-hz-t.webp" alt="" width="20" height="37" fetchpriority="low"><img src="a/tin-fl-t.webp" alt="" width="20" height="37" fetchpriority="low"><img src="a/tin-rk-t.webp" alt="" width="20" height="37" fetchpriority="low"></span>
           <small>Hazelnut, Fallen Leaves, Raspberry Kiss · 7 g</small></span>
-        <span class="pr"><b>$30</b><s>$74.85</s><em class="sv">Save $44.85</em><i class="pt">$10 a tin</i></span>
+        <span class="pr"><b>$30</b><s>$74.85</s><em class="sv">Save $44.85</em><i class="pt">+ $12 shipping</i></span>
         <!-- VARIANT B (balm on every order): add a free-gift row here too -->
       </label>
       <!-- OLD 2-PACK OPTION (hidden in round 7, Devon asked for the 4-tin instead). To bring it back, un-comment and keep T[2] in the script.
@@ -858,7 +928,7 @@ section{padding:40px 0}
         <span class="tb"><b>4 colours + free balm</b>
           <span class="swatch" aria-hidden="true"><img src="a/tin-hz-t.webp" alt="" width="20" height="37" fetchpriority="low"><img src="a/tin-fl-t.webp" alt="" width="20" height="37" fetchpriority="low"><img src="a/tin-rk-t.webp" alt="" width="20" height="37" fetchpriority="low"><img src="a/tin-ts-t.webp" alt="" width="20" height="37" fetchpriority="low"><img class="balm" src="a/balm-label.webp" alt="" width="22" height="37" fetchpriority="low"></span>
           <small>Adds Terracotta Sunset<span class="desk-dot"> · </span><br class="only-m">7 g · free balm</small></span>
-        <span class="pr"><b>$40</b><s>$99.80</s><em class="sv">Save $59.80</em><i class="pt">$10 a tin</i></span>
+        <span class="pr"><b>$40</b><s>$99.80</s><em class="sv">Save $59.80</em><i class="pt">+ $12 shipping</i></span>
         <!-- Holiday Spice balm has no selling price in Shopify (LIP500, $0, unlisted), so no "$X value" is shown. Gift lives in the title + quiet line. -->
       </label>
       <a class="cta" id="cta" href="https://naturallywyld.ca/cart/46636732252417:1?checkout">Get 3 colours · $30</a>
@@ -890,7 +960,7 @@ section{padding:40px 0}
       <p class="xmas" id="xmas"><svg class="ic" aria-hidden="true"><use href="#i-gift"/></svg><span><b>Free balm with 4 colours</b>, while holiday stock lasts.</span></p>
       <!-- r16: QA boxes and badge row were cut (they repeated the rating, the shades/size sections, the founder line and the FAQ). Checkout $90/$60 note now lives only in the check-order modal and the FAQ. -->
       <!-- TODO-A3: confirm price history before live (ordinary-price test) -->
-      <p class="fine">Usual price $24.95 a tin. Tax added at checkout.</p>
+      <p class="fine">A single 7 g tin is $24.95 on our site. That is $10 a tin in this pack. Tax is added at checkout.</p>
     </div>
   </div>
 </div></section>
@@ -960,7 +1030,7 @@ section{padding:40px 0}
   <details class="full">
     <summary>See the full list, and how it compares</summary>
 <div class="nat">
-    <div><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 15c-1.5-5.5-6-9-11-9 .8 5.2 5 9 11 9z" fill="#7f8c68"/><path d="M24 15c.8-6.5 4.8-10.5 10-11-.6 6-4.3 10-10 11z" fill="#93a07b"/><path d="M24 14c8.5 0 13.5 6 13.5 13 0 9-8 14.5-13.5 20-5.5-5.5-13.5-11-13.5-20 0-7 5-13 13.5-13z" fill="#8e2a43"/><path d="M18 24c1.5-2.5 4-3.8 6.5-4" stroke="#fff" stroke-opacity=".35" stroke-width="2" fill="none" stroke-linecap="round"/></svg><b>Beet root</b><small>A soft pink-red colour</small></div>
+    <div><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 15c-1.5-5.5-6-9-11-9 .8 5.2 5 9 11 9z" fill="#4F5D3E"/><path d="M24 15c.8-6.5 4.8-10.5 10-11-.6 6-4.3 10-10 11z" fill="#6A7A55"/><path d="M24 14c8.5 0 13.5 6 13.5 13 0 9-8 14.5-13.5 20-5.5-5.5-13.5-11-13.5-20 0-7 5-13 13.5-13z" fill="#7A4A4A"/><path d="M18 24c1.5-2.5 4-3.8 6.5-4" stroke="#fff" stroke-opacity=".35" stroke-width="2" fill="none" stroke-linecap="round"/></svg><b>Beet root</b><small>A soft pink-red colour</small></div>
     <div><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M27 10c3-4 8-5 12-3-2 4-7 6-12 3z" fill="#7f8c68"/><circle cx="17" cy="27" r="8" fill="#4d4470"/><circle cx="31" cy="24" r="8.5" fill="#5d5285"/><circle cx="25" cy="36" r="7.5" fill="#433b63"/><circle cx="31" cy="21" r="1.6" fill="#fff" fill-opacity=".4"/><circle cx="15" cy="24" r="1.4" fill="#fff" fill-opacity=".4"/></svg><b>Bilberry</b><small>A wild berry, for colour</small></div>
     <div><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 30l7-12h10l5 12-11 9z" fill="#b5764f"/><path d="M27 18l9 2 4 11-8-1z" fill="#cf9f78"/><path d="M17 18l4 21-11-9z" fill="#9c5f3d"/><path d="M30 33l8-1-3 7-9 1z" fill="#e2c2a1"/></svg><b>Minerals</b><small>Iron oxides &amp; mica, for colour and soft shimmer</small></div>
     <div><svg viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="24" cy="27" rx="13" ry="12" fill="#c9a37a"/><path d="M13 23c3-6 8-8 11-8s8 2 11 8c-4-2-7-3-11-3s-7 1-11 3z" fill="#e6cfb0"/><ellipse cx="19" cy="29" rx="3" ry="2" fill="#fff" fill-opacity=".25"/></svg><b>Shea butter</b><small>A rich, creamy plant butter</small></div>
@@ -1043,7 +1113,7 @@ section{padding:40px 0}
   <details id="faq-gift" class="anchor"><summary>How do I get the free lip balm?</summary><!-- VARIANT B: Yes. It is added to your cart at $0.<br>You get one Holiday Spice lip balm (6 g tin) with your order.<br>We only have a set amount. When they are gone, the gift ends. -->
 <p>Yes. Add a 4th colour (the $40 set of 4) and we add one Holiday Spice lip balm (6 g tin) to your cart at $0.<br>The $30 set of 3 colours does not come with the balm.<br>We only have a set amount. When they are gone, the gift ends.</p></details>
   <details id="faq-xmas" class="anchor"><summary>Will it come by Christmas?</summary><p>We have not posted a holiday cutoff date yet.<br>Far-north and rural towns can take longer.</p></details>
-  <details id="faq-cost" class="anchor"><summary>What will I pay at checkout?</summary><p>3 colours (7 g tins) are $30. That is $10 a tin, down from our usual $24.95 a tin ($74.85).<br>4 colours, with Terracotta Sunset added, are $40 and come with a free Holiday Spice lip balm, while holiday stock lasts. 4 tins are usually $99.80.<br>Shipping in Canada is free. Tax for your province is added at checkout.<br>At checkout the 3-colour pack may show as $90 with a $60 discount. You still pay $30 for 3 colours, or $40 for 4.<br>Checkout is secure, with Shopify. You can use Shop Pay, Apple Pay, Google Pay or a card.</p></details>
+  <details id="faq-cost" class="anchor"><summary>What will I pay at checkout?</summary><p>3 colours (7 g tins) are $30. That is $10 a tin.<br>A single tin is $24.95 on our site, so 3 tins would be $74.85.<br>4 colours, with Terracotta Sunset added, are $40 and come with a free Holiday Spice lip balm, while holiday stock lasts. 4 tins would be $99.80. We do not put a dollar value on the gift balm, because this Holiday Spice tin is not sold on its own.<br>Standard shipping in Canada is $12. On this order, shipping is free.<br>Tax for your province is added at checkout.<br>At checkout the 3-colour pack may show as $90 with a $60 discount. You still pay $30 for 3 colours, or $40 for 4.<br>Checkout is secure, with Shopify. You can use Shop Pay, Apple Pay, Google Pay or a card.</p></details>
   </div>
 </div></section>
 
@@ -1053,7 +1123,7 @@ section{padding:40px 0}
     <h2>Try 3 colours for $30</h2>
     <p class="trust final-trust">Plant colour · Free balm with 4 colours · Free shipping</p>
     <a class="cta" id="cta2" href="https://naturallywyld.ca/cart/46636732252417:1?checkout">Get 3 colours · $30</a>
-    <p class="fine"><a href="#buy" style="text-decoration:underline">Change pack</a> · Tax added at checkout · 30-day guarantee</p>
+    <p class="fine"><a href="#buy" style="text-decoration:underline">Change pack</a> · Tax at checkout · <span class="nw">30-day guarantee</span></p>
   </div>
 </div></section>
 </main>
@@ -1070,7 +1140,7 @@ section{padding:40px 0}
   <ul class="cfl">
     <li><span id="cfPack">3 colours<small>Hazelnut, Fallen Leaves, Raspberry Kiss · 7 g each</small></span><b id="cfP">$30</b></li>
     <li id="cfBalm" hidden><span>Free Holiday Spice balm, while holiday stock lasts<small>A 6 g tin, with your 4-colour set</small></span><b>$0</b></li>
-    <li><span>Shipping in Canada</span><b>Free</b></li>
+    <li><span>Shipping in Canada<small>Usually $12</small></span><b>Free</b></li>
     <li class="t"><span>Total</span><b id="cfTot">$30</b></li>
   </ul>
   <p class="cfn">Plus tax, added at checkout.</p>
@@ -1092,11 +1162,11 @@ var FOUR_TIN_LIVE=true; // Devon OK Nov 30; checkout verified read-only Nov 30
 // (was staged in round 11; now live) // needed Devon's OK + one test checkout (does MCC60 still take $60 off? is free shipping applied?) before FOUR_TIN_LIVE=true
 var FOUR_TIN_CART=S+P+":1,49513723461889:1,"+LB+":1?checkout"; // tester + $10 Terracotta Sunset + free balm
 // VARIANT B (balm on every order): T[1].u = P+":1,"+LB+":1" and n = "1 pack + free lip balm"
-var T={1:{u:P+":1",p:30,n:"3 colours",c:"Get 3 colours · $30",pk:"3 colours",s:"$74.85",sv:"Save $44.85",tn:"3 full-size tins, 7 g each",sub:"Hazelnut, Fallen Leaves, Raspberry Kiss · 7 g each",
+var T={1:{u:P+":1",p:30,n:"3 colours",c:"Get 3 colours · $30",pk:"3 colours",s:"$74.85",sv:"Save $44.85 + $12 shipping",tn:"3 full-size tins, 7 g each",sub:"Hazelnut, Fallen Leaves, Raspberry Kiss · 7 g each",
         pl:"At checkout the pack may show as $90 with a $60 discount. You pay $30."},
        2:{u:P+":2,"+LB+":1",p:50,n:"2 packs + free lip balm",c:"Get 2 packs · $50 · Free shipping",pk:"2 packs · 6 tins",s:"$149.70",sv:"Save $99.70",tn:"6 full-size tins",sub:"Two of each: Hazelnut, Fallen Leaves, Raspberry Kiss",
         pl:"Next: you check your order here. Then you pay on Shopify's secure checkout. There you may see $90 a pack with a $60 discount taken off."},
-       4:{u:null,p:40,n:"4 colours + free balm",c:"Get 4 colours · $40",pk:"4 colours + free balm",s:"$99.80",sv:"Save $59.80",tn:"4 full-size tins, 7 g each",sub:"Hazelnut, Fallen Leaves, Raspberry Kiss + Terracotta Sunset · 7 g each",
+       4:{u:null,p:40,n:"4 colours + free balm",c:"Get 4 colours · $40",pk:"4 colours + free balm",s:"$99.80",sv:"Save $59.80 + $12 shipping",tn:"4 full-size tins, 7 g each",sub:"Hazelnut, Fallen Leaves, Raspberry Kiss + Terracotta Sunset · 7 g each",
         pl:"At checkout the pack may show as $90 with a $60 discount, plus Terracotta Sunset at $10. You pay $40."}};
 // Round 14: the Christmas date line was replaced with an honest balm-stock line (no cutoff date to hide).
 function $(s){return document.querySelector(s)}function $$(s){return [].slice.call(document.querySelectorAll(s))}
@@ -1188,7 +1258,7 @@ addEventListener("load",function(){setTimeout(function(){var s=document.createEl
  window.nwClarity={set:ct,event:ce,live:live};
  if(!live)return;
  (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,"clarity","script","xd8w4v25p5");
- ct("lp_version","challenger-r17b");
+ ct("lp_version","challenger-r18");
  ct("lp_angle",(window.__NW&&window.__NW.k)||"default");
  ct("pack","3tin");
  function pk(){var o=document.querySelector(".tier.on");return o&&o.dataset.t=="4"?"4tin":"3tin"}
