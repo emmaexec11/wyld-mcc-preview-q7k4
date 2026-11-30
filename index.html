@@ -21,7 +21,7 @@
 <link rel="icon" href="data:,">
 <meta name="description" content="3 full-size Multi-Colour Creams for lips, cheeks and eyes. Coloured with fruit, vegetables and minerals. Made by hand in Kelowna, BC.">
 <link rel="preload" as="image" href="a/pack-800.webp" imagesrcset="a/pack-500.webp 500w, a/pack-800.webp 800w" imagesizes="(max-width:560px) 100vw, 560px" fetchpriority="high">
-<link rel="preload" as="font" type="font/woff2" href="f/inter-latin.woff2" crossorigin>
+<!-- round 12: Inter is no longer preloaded so the hero photo gets the bandwidth first (font-display:swap) -->
 <link rel="preload" as="font" type="font/woff2" href="f/dmserif.woff2" crossorigin>
 <link rel="stylesheet" href="exit-popup.css" media="print" onload="this.media='all'">
 <style>
@@ -819,12 +819,12 @@ dialog{border-radius:22px}
   <h3 class="subh">See it on real skin</h3>
   <p class="subl">Clips from customers and creators. Tap a clip to play or pause.</p>
   <div class="vids">
-    <div class="vid"><video muted loop playsinline preload="none" poster="a/v05.webp" data-src="a/v05.mp4"></video><button type="button" aria-label="Play or pause"></button><span class="pl" data-s="p"></span></div>
-    <div class="vid"><video muted loop playsinline preload="none" poster="a/v01.webp" data-src="a/v01.mp4"></video><button type="button" aria-label="Play or pause"></button><span class="pl" data-s="p"></span><span>@simaranjeetkaurmavi</span></div>
-    <div class="vid"><video muted loop playsinline preload="none" poster="a/v06.webp" data-src="a/v06.mp4"></video><button type="button" aria-label="Play or pause"></button><span class="pl" data-s="p"></span></div>
-    <div class="vid"><video muted loop playsinline preload="none" poster="a/v07.webp" data-src="a/v07.mp4"></video><button type="button" aria-label="Play or pause"></button><span class="pl" data-s="p"></span><span>@ossum_inthecity</span></div>
-    <div class="vid"><video muted loop playsinline preload="none" poster="a/v03.webp" data-src="a/v03.mp4"></video><button type="button" aria-label="Play or pause"></button><span class="pl" data-s="p"></span><span>@mommycristinaknows</span></div>
-    <div class="vid"><video muted loop playsinline preload="none" poster="a/v08.webp" data-src="a/v08.mp4"></video><button type="button" aria-label="Play or pause"></button><span class="pl" data-s="p"></span></div>
+    <div class="vid"><video muted loop playsinline preload="none" data-poster="a/v05.webp" data-src="a/v05.mp4"></video><button type="button" aria-label="Play or pause"></button><span class="pl" data-s="p"></span></div>
+    <div class="vid"><video muted loop playsinline preload="none" data-poster="a/v01.webp" data-src="a/v01.mp4"></video><button type="button" aria-label="Play or pause"></button><span class="pl" data-s="p"></span><span>@simaranjeetkaurmavi</span></div>
+    <div class="vid"><video muted loop playsinline preload="none" data-poster="a/v06.webp" data-src="a/v06.mp4"></video><button type="button" aria-label="Play or pause"></button><span class="pl" data-s="p"></span></div>
+    <div class="vid"><video muted loop playsinline preload="none" data-poster="a/v07.webp" data-src="a/v07.mp4"></video><button type="button" aria-label="Play or pause"></button><span class="pl" data-s="p"></span><span>@ossum_inthecity</span></div>
+    <div class="vid"><video muted loop playsinline preload="none" data-poster="a/v03.webp" data-src="a/v03.mp4"></video><button type="button" aria-label="Play or pause"></button><span class="pl" data-s="p"></span><span>@mommycristinaknows</span></div>
+    <div class="vid"><video muted loop playsinline preload="none" data-poster="a/v08.webp" data-src="a/v08.mp4"></video><button type="button" aria-label="Play or pause"></button><span class="pl" data-s="p"></span></div>
   </div>
 </div></section>
 
@@ -1035,9 +1035,9 @@ $$(".navb").forEach(function(b){b.onclick=function(){go(cur()+ +b.dataset.step)}
 var st=$("#sticky");
 if("IntersectionObserver" in window){
  var vis={};var so=new IntersectionObserver(function(es){es.forEach(function(e){vis[e.target.id]=e.isIntersecting});var hide=vis.cta||vis.buy;st.classList.toggle("show",!hide);st.setAttribute("aria-hidden",hide)});so.observe(cta);so.observe($("#buy"));
- var vo=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){if(!v.src&&v.dataset.src){v.src=v.dataset.src}if(!v.dataset.user){var p=v.play();p&&p.catch&&p.catch(function(){})}}else{v.pause()}})},{rootMargin:"200px"});
+ var vo=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){if(v.dataset.poster){v.poster=v.dataset.poster;v.removeAttribute("data-poster")}if(!v.src&&v.dataset.src){v.src=v.dataset.src}if(!v.dataset.user){var p=v.play();p&&p.catch&&p.catch(function(){})}}else{v.pause()}})},{rootMargin:"300px"});
  $$("video[data-src]:not([data-tap])").forEach(function(v){vo.observe(v)});
-}else{st.classList.add("show");$$("video[data-src]").forEach(function(v){v.src=v.dataset.src})}
+}else{st.classList.add("show");$$("video[data-src]").forEach(function(v){if(v.dataset.poster)v.poster=v.dataset.poster;v.src=v.dataset.src})}
 $$(".vid button").forEach(function(b){var v=b.parentNode.querySelector("video"),pl=b.parentNode.querySelector(".pl");
  function ui(){pl.dataset.s=v.paused?"s":"p"}v.addEventListener("play",ui);v.addEventListener("pause",ui);ui();
  b.onclick=function(){if(!v.src)v.src=v.dataset.src;if(v.paused){v.dataset.user="";v.play()}else{v.dataset.user="1";v.pause()}}});
