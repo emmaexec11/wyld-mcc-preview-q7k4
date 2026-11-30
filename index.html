@@ -56,7 +56,7 @@
     // Hook 3 — belonging + one simple $30 offer (no “women switched” claim)
     proof:Object.assign({h:'4.9 stars from 436+ reviews.',s:'One tin. Lips, cheeks, eyes. Done in 60 seconds.'},HAND),
     trio:Object.assign({h:'3 shades. One price.',s:'One tin. Lips, cheeks, eyes. Done in 60 seconds.'},{img:PACK,srcset:PACKSS,alt:DEFALT,chip:DEFCHIP}),
-    bf:Object.assign({h:'A $30 set she\u2019ll actually use.',s:'Done in 60 seconds. Free balm with a 4th colour, while holiday stock lasts.'},{img:PACK,srcset:PACKSS,alt:DEFALT,chip:DEFCHIP})
+    bf:Object.assign({h:'A $30 set she\u2019ll actually use.',s:'One tin for lips, cheeks and eyes. Free balm with a 4th colour, while holiday stock lasts.'},{img:PACK,srcset:PACKSS,alt:DEFALT,chip:DEFCHIP})
   };
   var ALIAS={'hook1':'pain','hook-1':'pain',
              '223':'notes','stopped-buying':'notes','stopped-buying-notes':'notes','120253204666520134':'notes',
@@ -72,7 +72,7 @@
     raw=(p.get('angle')||p.get('utm_content')||'').toLowerCase().replace(/\s+/g,'-');
   }catch(e){}
   var key=A[raw]?raw:(ALIAS[raw]||'');
-  var def={h:'Try 3 colours for $30',s:'Look like you, only better. Done in 60 seconds.',img:PACK,srcset:PACKSS,alt:DEFALT,chip:DEFCHIP,k:'default'};
+  var def={h:'Try 3 colours for $30',s:'One tin for lips, cheeks and eyes.<br>Done in 60 seconds.',img:PACK,srcset:PACKSS,alt:DEFALT,chip:DEFCHIP,k:'default'};
   var c=key?Object.assign({k:key},A[key]):def;
   window.__NW=c;
   var sizes='(max-width:560px) 100vw, 560px';
@@ -814,11 +814,11 @@ section{padding:40px 0}
 (function(){
   var c=window.__NW||{};
   document.write('<h1 id="heroH">'+(c.h||'Try 3 colours for $30')+'</h1>');
-  document.write('<p class="sub" id="heroS">'+(c.s||'Look like you, only better. Done in 60 seconds.')+'</p>');
+  document.write('<p class="sub" id="heroS">'+(c.s||'One tin for lips, cheeks and eyes.<br>Done in 60 seconds.')+'</p>');
 })();
 </script>
   <noscript><h1>Try 3 colours for $30</h1>
-  <p class="sub">Look like you, only better. Done in 60 seconds.</p></noscript>
+  <p class="sub">One tin for lips, cheeks and eyes.<br>Done in 60 seconds.</p></noscript>
   <a class="rate" href="#reviews"><span class="stars" aria-hidden="true">★★★★★</span><span><b>4.9</b> · <u>436+ reviews</u></span></a>
 
 
@@ -1172,7 +1172,7 @@ addEventListener("load",function(){setTimeout(function(){var s=document.createEl
  window.nwClarity={set:ct,event:ce,live:live};
  if(!live)return;
  (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,"clarity","script","xd8w4v25p5");
- ct("lp_version","challenger-r16b");
+ ct("lp_version","challenger-r16c");
  ct("lp_angle",(window.__NW&&window.__NW.k)||"default");
  ct("pack","3tin");
  function pk(){var o=document.querySelector(".tier.on");return o&&o.dataset.t=="4"?"4tin":"3tin"}
