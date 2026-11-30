@@ -8,7 +8,7 @@
   3. The crossed-out "$74.85 / $149.70" and "usual $24.95 per tin" lines have price history proof (Competition Act "ordinary price" test).
   4. One real test checkout per button ($30 and $50). Confirm the checkout lines match the "At checkout you may see..." text.
   5. Meta pixel + events are added when the page is built on Shopify (this preview has none on purpose).
-  6. TODO-4TIN: the $40 4-tin option has no Shopify variant/cart link yet (flag FOUR_TIN_LIVE=false). Its buttons do not go to checkout.
+  6. TODO-4TIN resolved: Devon OK'd the $10 Terracotta Sunset variant 49513723461889 for the 4-tin (Nov 30). Read-only checkout check Nov 30 (no order placed): tester $90 - $60 "Tester Pack LP Intro" = $30, Terracotta $10, Holiday Spice balm FREE, shipping $12 -> FREE (MMC FREESHIP), subtotal $40, + tax (AB GST $2) = $42. FOUR_TIN_LIVE=true.
   8. TODO-BALM: round 8 (Devon, Nov 29): the free balm now comes only with the $40 4-tin set. The $30 tester-pack link no longer adds the balm (old link kept in comments as variant B). Test checkout: confirm free shipping still applies to the $30 pack without the balm.
   7. TODO-INCI: confirm the final ingredient list with Dad before using the "why" comparison live.
 -->
@@ -623,7 +623,7 @@ dialog{border-radius:22px}
         <span><b>2 packs · 6 tins</b><small>Just $25 a pack. One for you. One to give.</small><span class="inc">+ free lip balm · free shipping</span></span>
         <span class="pr"><b>$50</b><s>$149.70</s><em class="sv">Save $99.70</em></span></label>
       -->
-      <!-- TODO-4TIN: no 4-tin variant or cart link in Shopify yet. Flag FOUR_TIN_LIVE=false in the script. Possible route to test (read-only check Nov 29): an UNLISTED Terracotta Sunset 7 g product at $10.00 exists (variant 49513723461889, SKU MCC835). Not wired in; needs Devon's OK and a test checkout. -->
+      <!-- TODO-4TIN resolved: Devon OK'd the $10 Terracotta Sunset variant 49513723461889 for the 4-tin (Nov 30). Read-only checkout check Nov 30 (no order placed): tester $90 - $60 "Tester Pack LP Intro" = $30, Terracotta $10, Holiday Spice balm FREE, shipping $12 -> FREE (MMC FREESHIP), subtotal $40, + tax (AB GST $2) = $42. -->
       <label class="tier" data-t="4"><span class="tag t4">Add a 4th colour for $10 + get a free lip balm</span><input type="radio" name="tier" value="4"><span class="rb"></span>
         <span class="tb"><b>4 tins</b>
           <span class="mt"><img src="a/tin-hz-t.webp" alt="" width="15" height="28"><img src="a/tin-fl-t.webp" alt="" width="15" height="28"><img src="a/tin-rk-t.webp" alt="" width="15" height="28"><img src="a/tin-ts-t.webp" alt="" width="15" height="28"><small>The 3 shades + Terracotta Sunset</small></span>
@@ -636,7 +636,6 @@ dialog{border-radius:22px}
       <a class="cta" id="cta" href="https://naturallywyld.ca/cart/46636732252417:1?checkout">Get my pack · $30 · Free shipping</a>
       <!-- VARIANT B cart link (balm on every order): https://naturallywyld.ca/cart/46636732252417:1,51349960294657:1?checkout -->
       <p class="risk"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg><span><b>30-day guarantee.</b> Not happy with your order? Email us. We will work to make it right. <button class="linkbtn" type="button" data-open="faq-guarantee">See terms</button></span></p>
-      <p class="pv" id="pv" hidden><b>Preview note:</b> the 4-tin link is ready but not tested yet. This button does not go to checkout.</p>
       <!-- TODO-DEC8: holiday line (kept per Devon). Shipping policy page says "2-5 business days" to fulfil; recent orders show fulfilment records made within hours (Nov 27, busy day). Canada Post Regular Parcel national send-by is Dec 10. Confirm real handling + service, then hide this and the Christmas FAQ after the holidays (line hides itself after Dec 8). -->
       <p class="xmas" id="xmas"><svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg><span><b>Want it by Christmas?</b> Order by Dec 8.</span></p>
       <div class="tots" aria-live="polite">
@@ -907,7 +906,6 @@ dialog{border-radius:22px}
   </ul>
   <p class="cfn">Plus tax, added at checkout.</p>
   <p class="cfn" id="cfPlain"></p>
-  <p class="pv" id="cfPv" hidden><b>Preview note:</b> the 4-tin link is ready but not tested yet. This button does not go to checkout.</p>
   <a class="cta" id="cfGo" href="https://naturallywyld.ca/cart/46636732252417:1?checkout">Go to secure checkout</a>
   <button class="ghost" type="button" id="cfBack">Change my order</button>
 </dialog>
@@ -920,17 +918,17 @@ var S="https://naturallywyld.ca/cart/",P="46636732252417",LB="51349960294657";
 // FLAG: set to true ONLY after the $10-off-at-2 automatic discount exists in Shopify. Until then checkout charges $60 for 2 packs.
 var TWO_PACK_DISCOUNT_LIVE=false;
 // FLAG: set to true ONLY after a real 4-tin variant/cart link exists and one test checkout shows $40 + free balm + free shipping. Then put the real link in FOUR_TIN_CART.
-var FOUR_TIN_LIVE=false;
+var FOUR_TIN_LIVE=true; // Devon OK Nov 30; checkout verified read-only Nov 30
 // TODO-4TIN candidate (round 11): the live original page already sells the $10 Terracotta Sunset variant 49513723461889 (UNLISTED, MCC835, $10, 982 in stock Nov 30) through a cart permalink. Candidate 4-tin link = tester + Terracotta $10 + free balm:
-// var FOUR_TIN_CART=S+P+":1,49513723461889:1,"+LB+":1?checkout";  // needs Devon's OK + one test checkout (does MCC60 still take $60 off? is free shipping applied?) before FOUR_TIN_LIVE=true
-var FOUR_TIN_CART="#TODO-4TIN-cart-link"; // the real 4-tin link must also add the free balm: ...,"+LB+":1
+// (was staged in round 11; now live) // needed Devon's OK + one test checkout (does MCC60 still take $60 off? is free shipping applied?) before FOUR_TIN_LIVE=true
+var FOUR_TIN_CART=S+P+":1,49513723461889:1,"+LB+":1?checkout"; // tester + $10 Terracotta Sunset + free balm
 // VARIANT B (balm on every order): T[1].u = P+":1,"+LB+":1" and n = "1 pack + free lip balm"
 var T={1:{u:P+":1",p:30,n:"Tester pack · 3 tins",c:"Get my pack · $30 · Free shipping",pk:"Tester pack · 3 tins",s:"$74.85",sv:"Save $44.85",tn:"3 full-size tins",sub:"Hazelnut, Fallen Leaves, Raspberry Kiss",
         pl:"Next: you check your order here. Then you pay on Shopify's secure checkout. There you may see $90 a pack with a $60 discount taken off. You pay $30 a pack."},
        2:{u:P+":2,"+LB+":1",p:50,n:"2 packs + free lip balm",c:"Get 2 packs · $50 · Free shipping",pk:"2 packs · 6 tins",s:"$149.70",sv:"Save $99.70",tn:"6 full-size tins",sub:"Two of each: Hazelnut, Fallen Leaves, Raspberry Kiss",
         pl:"Next: you check your order here. Then you pay on Shopify's secure checkout. There you may see $90 a pack with a $60 discount taken off."},
        4:{u:null,p:40,n:"4 tins + free lip balm",c:"Get 4 tins + free gift · $40",pk:"4 tins",s:"$99.80",sv:"Save $59.80",tn:"4 full-size tins",sub:"Hazelnut, Fallen Leaves, Raspberry Kiss + Terracotta Sunset",
-        pl:"Next: you check your order here. Then you pay on Shopify's secure checkout."}};
+        pl:"Next: you check your order here. Then you pay on Shopify's secure checkout. There you may see $90 for the pack with a $60 discount taken off, plus Terracotta Sunset at $10. You pay $40."}};
 // honest deadline: hide the Christmas line after Dec 8 (Pacific time)
 if(Date.now()>Date.parse("2026-12-09T08:00:00Z")){var xm=document.getElementById("xmas");if(xm)xm.hidden=true}
 function $(s){return document.querySelector(s)}function $$(s){return [].slice.call(document.querySelectorAll(s))}
@@ -939,7 +937,7 @@ function set(t){var o=T[t],h=(t==4)?FOUR_TIN_CART:S+o.u+"?checkout";if(t==2&&TWO
  cta.textContent=o.c;cta2.textContent=o.c;cta3.textContent="$"+o.p+" · Get it →";$("#sName").textContent=o.n;$("#tot").textContent="$"+o.p;
  $("#pName").textContent=o.pk;$("#pp").textContent="$"+o.p;$("#plain").textContent=o.pl;
  $("#cfPack").innerHTML=o.pk+"<small>"+o.sub+"</small>";$("#cfP").textContent="$"+o.p;$("#cfTot").textContent="$"+o.p;$("#cfPlain").textContent=o.pl.replace(/^Next: you check your order here\. /,"");$("#cfGo").href=h;
- var warn=(t==4&&!FOUR_TIN_LIVE)||(t==2&&!TWO_PACK_DISCOUNT_LIVE);var msg=t==2?"<b>Preview note:</b> checkout still charges $60 for 2 packs. The $10-off discount is not set up yet.":"<b>Preview note:</b> the 4-tin link is ready but not tested yet. This button does not go to checkout.";$("#pv").innerHTML=msg;$("#cfPv").innerHTML=msg;$("#pv").hidden=!warn;$("#cfPv").hidden=!warn;
+ var warn=(t==4&&!FOUR_TIN_LIVE)||(t==2&&!TWO_PACK_DISCOUNT_LIVE);var msg=t==2?"<b>Preview note:</b> checkout still charges $60 for 2 packs. The $10-off discount is not set up yet.":"<b>Preview note:</b> the 4-tin link is ready but not tested yet. This button does not go to checkout.";["#pv","#cfPv"].forEach(function(id){var e=$(id);if(e){e.innerHTML=msg;e.hidden=!warn}});
  var gb=(t==4||t==2);$("#totBalm").hidden=!gb;$("#cfBalm").hidden=!gb;
 
  $$(".tier").forEach(function(l){l.classList.toggle("on",l.dataset.t==t)});}
