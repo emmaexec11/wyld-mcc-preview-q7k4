@@ -752,6 +752,8 @@ dialog{border-radius:22px}
 .desk-dot{display:none}
 @media (min-width:900px){br.only-m{display:none}.desk-dot{display:inline}}
 @media (min-width:900px){.hero h1{margin-top:0}}
+/* r17b: shorten the mobile hero ~30px so the trust row fits on a 390x844 first screen. Cards and spacing stay as r17. Desktop stays 1/1. */
+@media (max-width:899px){.hero .slide{aspect-ratio:390/214}}
 /* r16 layout (kept in head so section padding cannot shift after first paint) */
 section{padding:40px 0}
 .head{margin-bottom:16px}
@@ -1186,7 +1188,7 @@ addEventListener("load",function(){setTimeout(function(){var s=document.createEl
  window.nwClarity={set:ct,event:ce,live:live};
  if(!live)return;
  (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,"clarity","script","xd8w4v25p5");
- ct("lp_version","challenger-r17");
+ ct("lp_version","challenger-r17b");
  ct("lp_angle",(window.__NW&&window.__NW.k)||"default");
  ct("pack","3tin");
  function pk(){var o=document.querySelector(".tier.on");return o&&o.dataset.t=="4"?"4tin":"3tin"}
