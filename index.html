@@ -523,6 +523,29 @@ dialog{border-radius:22px}
 .plain{margin-top:8px;font-size:12px}
 .whyq{margin-top:14px}
 .tots div[hidden],.cfl li[hidden]{display:none}
+/* round 10: one job per section, spacing scale 8/16/24/40 */
+.head{margin-bottom:24px}
+.head .lede{margin-top:8px}
+.eyebrow{margin-bottom:8px}
+.howgrid.one{display:block}
+.nat{margin:0 0 16px}
+.full{background:#fff;border-radius:22px;padding:0 18px}
+.full summary{cursor:pointer;list-style:none;padding:16px 0;font-weight:600;font-size:15px;display:flex;justify-content:space-between;align-items:center}
+.full summary::-webkit-details-marker{display:none}
+.full summary:after{content:"+";font-size:22px;color:var(--accent);font-weight:400}
+.full[open] summary:after{content:"–"}
+.full .ingc{padding-bottom:18px}
+.full .ingc>div{background:var(--alt);padding:14px}
+.recap-s{padding:16px 0}
+.recap{background:var(--sand) var(--grain);border-radius:32px;padding:24px 20px;display:grid;gap:16px}
+.core{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.core li{display:flex;align-items:center;gap:12px;font-size:16px;font-weight:600;line-height:1.3}
+.core .ic{width:36px;height:36px;padding:8px;border-radius:50%;background:#fff;color:var(--accent);flex:none}
+.recap .cta{margin:0}
+.mini{grid-template-columns:repeat(2,1fr)}
+.mini li{font-size:12.5px;padding:14px 8px}
+@media(min-width:900px){.recap{grid-template-columns:1fr auto;align-items:center;padding:32px 40px}.core{grid-template-columns:repeat(3,auto);gap:24px}.mini{grid-template-columns:repeat(4,1fr)}}
+.nw{white-space:nowrap}
 </style>
 </head>
 <body>
@@ -554,7 +577,7 @@ dialog{border-radius:22px}
   <!-- TODO-RATING: shows 4.9 / 1,000+ (Devon). Judge.me shows 4.55 from 1,031 reviews. Decide before live. -->
   <a class="rate" href="#reviews"><span class="stars" aria-hidden="true">★★★★★</span><span><b>4.9</b> · <u>1,000+ reviews</u></span></a>
   <h1>One tin for lips, cheeks <em>&amp;</em> eyes.</h1>
-  <p class="sub">Natural colour from fruit, veg &amp; minerals. Hand-poured by our family in Kelowna, BC.</p>
+  <p class="sub">Natural colour from fruit, veg &amp; minerals.</p>
 
   <div class="gal" aria-roledescription="carousel" aria-label="Product photos">
     <div class="track" id="track">
@@ -617,12 +640,7 @@ dialog{border-radius:22px}
         <li><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg><span><b>30-day guarantee</b><button class="linkbtn" type="button" data-open="faq-guarantee">Read the terms</button></span></li>
         <li><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg><span><b>Secure checkout</b>Shop Pay, Apple Pay, Google Pay or card</span></li>
       </ul>
-      <ul class="whyq" aria-label="Why it's different">
-        <li><svg class="ic" aria-hidden="true"><use href="#i-berry"/></svg>Colour from beet, berries &amp; minerals</li>
-        <li><svg class="ic" aria-hidden="true"><use href="#i-nodye"/></svg>No synthetic dyes. No added fragrance.</li>
-        <li><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>Hand-poured by our family in Kelowna</li>
-        <li><svg class="ic" aria-hidden="true"><use href="#i-tin"/></svg>Plastic-free metal tins</li>
-      </ul>
+      <!-- Round 10: 4-point "why" strip removed (same points as the Why section just below). Markup in index-r9.html. -->
       <!-- TODO-A3: confirm price history before live (ordinary-price test) -->
       <p class="fine">The crossed-out prices are our usual $24.95 per tin.</p>
     </div>
@@ -635,7 +653,7 @@ dialog{border-radius:22px}
   <div class="head">
     <p class="eyebrow">Why it's different</p>
     <h2>Why this, not <em>regular makeup?</em></h2>
-    <p class="lede">Turn the tin over and read the label. Here is what we use, and what you often find in other cream makeup.</p>
+    <p class="lede">Read the label. Here is ours next to what is often in other cream makeup.</p>
   </div>
 
   <div class="vs" role="table" aria-label="Our tin compared with other cream makeup">
@@ -648,25 +666,11 @@ dialog{border-radius:22px}
   </div>
   <p class="fine">The right column shows examples from the ingredient lists of popular cream blushes (read Nov 29, 2026). Not every brand uses them.</p>
 
-  <h3 class="subh">From nature, into the tin</h3>
-  <div class="nat">
-    <div><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 15c-1.5-5.5-6-9-11-9 .8 5.2 5 9 11 9z" fill="#7f8c68"/><path d="M24 15c.8-6.5 4.8-10.5 10-11-.6 6-4.3 10-10 11z" fill="#93a07b"/><path d="M24 14c8.5 0 13.5 6 13.5 13 0 9-8 14.5-13.5 20-5.5-5.5-13.5-11-13.5-20 0-7 5-13 13.5-13z" fill="#8e2a43"/><path d="M18 24c1.5-2.5 4-3.8 6.5-4" stroke="#fff" stroke-opacity=".35" stroke-width="2" fill="none" stroke-linecap="round"/></svg><b>Beet root</b><small>A soft pink-red colour</small></div>
-    <div><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M27 10c3-4 8-5 12-3-2 4-7 6-12 3z" fill="#7f8c68"/><circle cx="17" cy="27" r="8" fill="#4d4470"/><circle cx="31" cy="24" r="8.5" fill="#5d5285"/><circle cx="25" cy="36" r="7.5" fill="#433b63"/><circle cx="31" cy="21" r="1.6" fill="#fff" fill-opacity=".4"/><circle cx="15" cy="24" r="1.4" fill="#fff" fill-opacity=".4"/></svg><b>Bilberry</b><small>A wild berry, for colour</small></div>
-    <div><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 30l7-12h10l5 12-11 9z" fill="#b5764f"/><path d="M27 18l9 2 4 11-8-1z" fill="#cf9f78"/><path d="M17 18l4 21-11-9z" fill="#9c5f3d"/><path d="M30 33l8-1-3 7-9 1z" fill="#e2c2a1"/></svg><b>Minerals</b><small>Iron oxides &amp; mica, for colour and soft shimmer</small></div>
-    <div><svg viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="24" cy="27" rx="13" ry="12" fill="#c9a37a"/><path d="M13 23c3-6 8-8 11-8s8 2 11 8c-4-2-7-3-11-3s-7 1-11 3z" fill="#e6cfb0"/><ellipse cx="19" cy="29" rx="3" ry="2" fill="#fff" fill-opacity=".25"/></svg><b>Shea butter</b><small>A rich, creamy plant butter</small></div>
-    <div><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6s11 13 11 22a11 11 0 0 1-22 0c0-9 11-22 11-22z" fill="#d8b56a"/><path d="M18.5 29a5.5 5.5 0 0 0 5.5 5.5" stroke="#fff" stroke-opacity=".5" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg><b>Jojoba &amp; castor</b><small>Plant oils that help it glide on</small></div>
-    <div><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M9 39C9 22 20 10 39 9c0 18-11 30-30 30z" fill="#7f8c68"/><path d="M9 39l18-18" stroke="#e9ecdf" stroke-width="2" stroke-linecap="round"/></svg><b>Plant waxes</b><small>Bayberry &amp; candelilla. No beeswax.</small></div>
-  </div>
-
   <div class="left">
     <h3>Left out on purpose</h3>
     <div class="tags"><span>Parabens</span><span>PEGs</span><span>Synthetic dyes</span><span>Talc</span><span>Fragrance</span><span>Phthalates</span><span>Petroleum</span><span>Carmine</span></div>
   </div>
 
-  <div class="fam">
-    <img src="a/carol.webp" alt="Carol Doherty, founder" width="64" height="64" loading="lazy">
-    <p><b>Family-made in Canada.</b> "Every tin is still hand-poured by us in Kelowna." <small>Carol Doherty · Founder, Naturally Wyld</small></p>
-  </div>
 </div></section>
 
 <!-- 3. PROOF: job = show real buyers fast (inside the first quarter of the page) -->
@@ -674,7 +678,7 @@ dialog{border-radius:22px}
 <section id="proof"><div class="wrap">
   <div class="head">
     <p class="eyebrow">Real buyers</p>
-    <h2>What buyers say</h2>
+    <h2>Real photos from buyers</h2>
   </div>
   <div class="score"><div class="big">4.9</div><div><span class="stars" aria-hidden="true">★★★★★</span><small>From 1,000+ reviews. Tap a photo to read one.</small></div></div>
   <div class="pics">
@@ -685,11 +689,7 @@ dialog{border-radius:22px}
       <button type="button" data-img="a/rv-kelsey.webp" data-who="Kelsey E. · Verified buyer · Nov 2026" data-q="Color is subtle yet such a beautiful addition to a natural look."><img src="a/rv-kelsey.webp" alt="Customer photo from Kelsey E." width="480" height="600" loading="lazy"></button>
       <button type="button" data-img="a/rv-aliciawu.webp" data-who="Alicia Wu · Verified buyer · Sep 2026" data-q="I want the most simple get ready routine possible. These handy little tins make it so easy. One colour and I can put it on my lips, my cheeks and my eyes. This three pack has shades that flatter pretty much anyone highly recommend."><img src="a/rv-aliciawu.webp" alt="Open tin, photo from Alicia Wu" width="480" height="600" loading="lazy"></button>
   </div>
-  <div class="qc">
-    <figure class="q card"><span class="stars" aria-hidden="true">★★★★★</span><p>"So easy to use, lasts all day on my eyes, subtle but beautiful."</p><figcaption class="who">Peggy · <span class="vb">Verified buyer</span></figcaption></figure>
-    <figure class="q card"><span class="stars" aria-hidden="true">★★★★★</span><p>"Great starter set! The browns are awesome for eye shadow layers and I love the Raspberry for lips!"</p><figcaption class="who">Kim H. · <span class="vb">Verified buyer</span></figcaption></figure>
-    <figure class="q card"><span class="stars" aria-hidden="true">★★★★★</span><p>"Color is subtle yet such a beautiful addition to a natural look."</p><figcaption class="who">Kelsey E. · <span class="vb">Verified buyer</span></figcaption></figure>
-  </div>
+  <!-- Round 10: 3 quote cards removed (same quotes are in the photos and the Reviews section). -->
   <a class="more" href="#reviews">Read all the reviews</a>
 </div></section>
 
@@ -698,7 +698,7 @@ dialog{border-radius:22px}
   <div class="head">
     <p class="eyebrow">In your pack</p>
     <h2>Meet your 3 shades</h2>
-    <p class="lede">Light on the first swipe. Deeper with a second layer. Tap a shade to see how customers wear it.</p>
+    <p class="lede">Tap a shade to see how customers wear it.</p>
   </div>
   <div class="sg">
     <details class="sh"><summary><span class="sw" style="background:#f1e6dc"><img src="a/tin-hz-t.webp" alt="Hazelnut tin" width="30" height="56" loading="lazy"></span><div><b>Hazelnut</b><span class="dot" style="background:var(--hz)"></span><p>Warm tan-brown. Soft on lids or lips.</p><div class="use"><span>Lids</span><span>Lips</span></div></div></summary>
@@ -720,19 +720,14 @@ dialog{border-radius:22px}
 <section class="lazy"><div class="wrap">
   <div class="head">
     <p class="eyebrow">How to use</p>
-    <h2>One tin. Three ways.</h2>
+    <h2>One tin for lips, cheeks <em>&amp;</em> eyes.</h2>
     <p class="lede">Use your finger. No brushes needed.</p>
   </div>
-  <div class="howgrid">
+  <div class="howgrid one">
     <div class="uses">
       <div><span class="ico"><svg class="ic" aria-hidden="true"><use href="#i-lips"/></svg></span><b>Lips</b><small>Swipe it on</small></div>
-      <div><span class="ico"><svg class="ic" aria-hidden="true"><use href="#i-cheek"/></svg></span><b>Cheeks</b><small>Dab it on</small></div>
+      <div><span class="ico"><svg class="ic" aria-hidden="true"><use href="#i-cheek"/></svg></span><b>Cheeks</b><small>Dab and blend</small></div>
       <div><span class="ico"><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg></span><b>Eyes</b><small>Tap it on lids</small></div>
-    </div>
-    <div class="steps">
-      <div><i>1</i><span><b>Swipe</b><small>Take a little colour on your finger.</small></span></div>
-      <div><i>2</i><span><b>Tap</b><small>On cheeks, lids or lips.</small></span></div>
-      <div><i>3</i><span><b>Blend</b><small>Add layers for more colour.</small></span></div>
     </div>
   </div>
   <h3 class="subh">See it on real skin</h3>
@@ -752,11 +747,11 @@ dialog{border-radius:22px}
   <div class="head">
     <p class="eyebrow">Real size</p>
     <h2>Full-size. Pocket-size.</h2>
-    <p class="lede">Each slide tin holds 7 g of cream. It fits in a pocket or small bag.</p>
+    <p class="lede">Each tin fits in a pocket or small bag.</p>
   </div>
   <div class="sizeg">
     <div class="size">
-      <figure data-img="a/rv-victoria.webp" data-who="Victoria L. · Verified buyer · Sep 2026" data-q="I love the size of these little tins (they fit into small handbags, pockets, or purses easily), and I love the fact that they are not in plastic..."><img src="a/rv-victoria.webp" alt="Customer holding three tins" width="399" height="499" loading="lazy"><figcaption>Victoria L. · "They fit into small handbags, pockets, or purses easily"</figcaption></figure>
+      <figure data-img="a/rv-victoria.webp" data-who="Victoria L. · Verified buyer · Sep 2026" data-q="I love the size of these little tins (they fit into small handbags, pockets, or purses easily), and I love the fact that they are not in plastic..."><img src="a/rv-victoria.webp" alt="Customer holding three tins" width="399" height="499" loading="lazy"><figcaption>Victoria L. · tap to read</figcaption></figure>
       <figure data-img="a/v07.webp" data-who="@ossum_inthecity · creator clip" data-q=""><img src="a/v07.webp" alt="Creator holding three tins" width="360" height="640" loading="lazy"><figcaption>@ossum_inthecity</figcaption></figure>
     </div>
     <div>
@@ -794,6 +789,18 @@ dialog{border-radius:22px}
   <p class="fine">These are real reviews from Judge.me. The words are as written.<br>Some are cut short with "...". "Verified buyer" is Judge.me's label.</p>
 </div></section>
 
+<!-- MID RECAP (round 10): job = repeat the 3 core promises, same words as top and bottom -->
+<section class="lazy recap-s"><div class="wrap">
+  <div class="recap">
+    <ul class="core">
+      <li><svg class="ic" aria-hidden="true"><use href="#i-sparkle"/></svg>One tin for lips, cheeks &amp; eyes</li>
+      <li><svg class="ic" aria-hidden="true"><use href="#i-berry"/></svg>Natural colour from fruit, veg &amp; minerals</li>
+      <li><svg class="ic" aria-hidden="true"><use href="#i-tin"/></svg>Tester pack · 3 tins · $30</li>
+    </ul>
+    <a class="cta" href="#buy">Pick your set</a>
+  </div>
+</div></section>
+
 <!-- 8. INGREDIENTS: job = show what is in it, as scannable chips -->
 <!-- TODO-INCI: this list came from the live page; the draft tin label differs (no raspberry powder or sunflower lecithin; adds coconut oil, cetearyl alcohol, retinyl palmitate, xanthan and acacia gum, isoamyl laurate). Confirm with Dad. -->
 <section class="lazy s-blush"><div class="wrap">
@@ -801,12 +808,22 @@ dialog{border-radius:22px}
     <p class="eyebrow">What's inside</p>
     <h2>Colour from fruit, veg &amp; minerals</h2>
   </div>
+  <div class="nat">
+    <div><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 15c-1.5-5.5-6-9-11-9 .8 5.2 5 9 11 9z" fill="#7f8c68"/><path d="M24 15c.8-6.5 4.8-10.5 10-11-.6 6-4.3 10-10 11z" fill="#93a07b"/><path d="M24 14c8.5 0 13.5 6 13.5 13 0 9-8 14.5-13.5 20-5.5-5.5-13.5-11-13.5-20 0-7 5-13 13.5-13z" fill="#8e2a43"/><path d="M18 24c1.5-2.5 4-3.8 6.5-4" stroke="#fff" stroke-opacity=".35" stroke-width="2" fill="none" stroke-linecap="round"/></svg><b>Beet root</b><small>A soft pink-red colour</small></div>
+    <div><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M27 10c3-4 8-5 12-3-2 4-7 6-12 3z" fill="#7f8c68"/><circle cx="17" cy="27" r="8" fill="#4d4470"/><circle cx="31" cy="24" r="8.5" fill="#5d5285"/><circle cx="25" cy="36" r="7.5" fill="#433b63"/><circle cx="31" cy="21" r="1.6" fill="#fff" fill-opacity=".4"/><circle cx="15" cy="24" r="1.4" fill="#fff" fill-opacity=".4"/></svg><b>Bilberry</b><small>A wild berry, for colour</small></div>
+    <div><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 30l7-12h10l5 12-11 9z" fill="#b5764f"/><path d="M27 18l9 2 4 11-8-1z" fill="#cf9f78"/><path d="M17 18l4 21-11-9z" fill="#9c5f3d"/><path d="M30 33l8-1-3 7-9 1z" fill="#e2c2a1"/></svg><b>Minerals</b><small>Iron oxides &amp; mica, for colour and soft shimmer</small></div>
+    <div><svg viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="24" cy="27" rx="13" ry="12" fill="#c9a37a"/><path d="M13 23c3-6 8-8 11-8s8 2 11 8c-4-2-7-3-11-3s-7 1-11 3z" fill="#e6cfb0"/><ellipse cx="19" cy="29" rx="3" ry="2" fill="#fff" fill-opacity=".25"/></svg><b>Shea butter</b><small>A rich, creamy plant butter</small></div>
+    <div><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6s11 13 11 22a11 11 0 0 1-22 0c0-9 11-22 11-22z" fill="#d8b56a"/><path d="M18.5 29a5.5 5.5 0 0 0 5.5 5.5" stroke="#fff" stroke-opacity=".5" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg><b>Jojoba &amp; castor</b><small>Plant oils that help it glide on</small></div>
+    <div><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M9 39C9 22 20 10 39 9c0 18-11 30-30 30z" fill="#7f8c68"/><path d="M9 39l18-18" stroke="#e9ecdf" stroke-width="2" stroke-linecap="round"/></svg><b>Plant waxes</b><small>Bayberry &amp; candelilla. No beeswax.</small></div>
+  </div>
+
+  <details class="full"><summary>See the full ingredient list</summary>
   <div class="ingc">
     <div><h3><span class="ico"><svg class="ic" aria-hidden="true"><use href="#i-berry"/></svg></span>The colour</h3><div class="tags"><span>Raspberry powder</span><span>Beet root powder</span><span>Bilberry extract</span><span>Iron oxides (mineral colours)</span><span>Micas (shiny minerals)</span></div></div>
     <div><h3><span class="ico"><svg class="ic" aria-hidden="true"><use href="#i-drop"/></svg></span>The cream</h3><div class="tags"><span>Shea butter</span><span>Jojoba oil</span><span>Olive squalane (plant oil)</span><span>Castor oil</span><span>Green tea extract</span><span>Vitamin E</span><span>Hyaluronic acid</span></div></div>
     <div><h3><span class="ico"><svg class="ic" aria-hidden="true"><use href="#i-leaf"/></svg></span>The texture</h3><div class="tags"><span>Myrica berry wax</span><span>Candelilla wax</span><span>Bamboo silica</span><span>Sunflower lecithin</span><span>No beeswax</span></div></div>
   </div>
-  <div class="never"><h3>Never in our tins</h3><div class="tags"><span>Parabens</span><span>PEGs</span><span>Synthetic dyes</span><span>Talc</span><span>Fragrance</span><span>Phthalates</span><span>Petroleum</span><span>Carmine</span></div></div>
+  </details>
   <p class="fine">The full ingredient list is on every tin.</p>
 </div></section>
 
@@ -832,9 +849,6 @@ dialog{border-radius:22px}
   </div>
   <div class="faq">
   <details id="faq-tone" class="anchor"><summary>Will these shades suit my skin tone?</summary><p>There are three shades. One is warm tan. One is deep red. One is berry pink.<br>The colour starts light and builds with layers.<br>Customers with fair, medium and deep skin tones wear them.<br>Use the "Skin tone &amp; shade" filter in the reviews above.</p></details>
-  <details id="faq-size" class="anchor"><summary>How big is each tin?</summary><p>Each tin is full size and holds 7 g.<br>It fits in a pocket or purse.<br>A little goes a long way. You only need a small dab.</p></details>
-  <details class="anchor"><summary>Can I use it on my eyes, cheeks and lips?</summary><p>Yes. That's what it's made for.<br>Tap it on lids. Dab it on cheeks. Swipe it on lips.<br>Many reviewers use one shade in all three places.</p></details>
-  <details class="anchor"><summary>Is it matte or shiny?</summary><p>It has a soft shimmer from mineral micas.<br>It feels creamy, like a stain.</p></details>
   <details class="anchor"><summary>I have sensitive skin. What should I do?</summary><p>Please patch test first. Dab a little on your inner arm.<br>Every ingredient is listed on the tin. Check it for anything you avoid.<br>There is no added fragrance.</p></details>
   <details id="faq-guarantee" class="anchor"><summary>What is the 30-day guarantee?</summary><p>You have 30 days. Not happy with your order? Email hello@naturallywyld.ca.<br>Our family will work to make it right.<br>We make small batches, so we do not take normal returns.<br>The guarantee covers up to 2 items on a first order.<br>If something has to go back, you pay the return shipping. The exception is an item that came damaged, faulty or wrong.<br>Shipping fees are not refunded.<br>Damaged order? Email photos to sos@naturallywyld.ca within 14 days of getting it.<br><a href="https://naturallywyld.ca/policies/refund-policy">Read the full terms</a>.</p></details>
   <details id="faq-gift" class="anchor"><summary>How do I get the free lip balm?</summary><!-- VARIANT B: Yes. It is added to your cart at $0.<br>You get one Holiday Spice lip balm (6 g tin) with your order.<br>We only have a set amount. When they are gone, the gift ends. -->
@@ -847,15 +861,16 @@ dialog{border-radius:22px}
 <!-- 12. FINAL CTA: job = repeat the offer and close -->
 <section class="lazy"><div class="wrap">
   <div class="final">
-    <h2>Try all three for $30</h2>
+    <h2>One tin for lips, cheeks <em>&amp;</em> eyes.</h2>
     <ul class="mini">
-      <li><svg class="ic" aria-hidden="true"><use href="#i-tin"/></svg>3 full-size tins</li>
+      <li><svg class="ic" aria-hidden="true"><use href="#i-berry"/></svg>Natural colour from fruit, veg &amp; minerals</li>
+      <li><svg class="ic" aria-hidden="true"><use href="#i-tin"/></svg>Tester pack<br><span class="nw">3 tins · $30</span></li>
       <li><svg class="ic" aria-hidden="true"><use href="#i-gift"/></svg>Free lip balm with a 4th colour</li><!-- VARIANT B: Free lip balm -->
-      <li><svg class="ic" aria-hidden="true"><use href="#i-truck"/></svg>Free shipping in Canada</li>
+      <li><svg class="ic" aria-hidden="true"><use href="#i-truck"/></svg>Free shipping</li>
     </ul>
-    <p class="lede">Hand-poured by our family in Kelowna, BC.<br>24,000+ orders sent.</p><!-- VARIANT B lede: ...24,000+ orders sent. Free lip balm only while they last. -->
+    <p class="lede">24,000+ orders sent.</p><!-- VARIANT B lede: ...24,000+ orders sent. Free lip balm only while they last. -->
     <a class="cta" id="cta2" href="https://naturallywyld.ca/cart/46636732252417:1?checkout">Get my pack · $30 · Free shipping</a>
-    <p class="fine"><a href="#buy" style="text-decoration:underline">Change pack</a> · Tax added at checkout · 30-day guarantee</p>
+    <p class="fine"><a href="#buy" style="text-decoration:underline">Change pack</a> · <span class="nw">Tax added at checkout</span> · <span class="nw">30-day guarantee</span></p>
   </div>
 </div></section>
 </main>
