@@ -842,6 +842,15 @@ footer{background:transparent;color:var(--mute);border-top:1px solid var(--line)
 .chips button.on{background:var(--ink);border-color:var(--ink);color:var(--onink)}
 .rv p{color:var(--ink)}
 .rv{background:var(--card)}
+.tier .pr .sv{white-space:normal;text-align:right}
+.tier[data-t="4"] .pr .sv{letter-spacing:-.02em;line-height:1.3}
+@media (max-width:370px){
+  .tier .pt{font-size:10px;letter-spacing:-.03em}
+  .tier[data-t="4"] .pr .sv{font-size:10px;letter-spacing:-.03em}
+  .tier[data-t="4"] .tb b{font-size:14px;letter-spacing:-.04em;white-space:nowrap}
+}
+#cf .cfs{display:block;border:0;padding:4px 0 8px;color:var(--mute);font-size:13px;line-height:1.45;font-weight:500}
+#cf .cfs span{display:block}
 </style>
 </head>
 <body>
@@ -915,7 +924,7 @@ footer{background:transparent;color:var(--mute);border-top:1px solid var(--line)
         <span class="tb"><b>3 colours</b>
           <span class="swatch" aria-hidden="true"><img src="a/tin-hz-t.webp" alt="" width="20" height="37" fetchpriority="low"><img src="a/tin-fl-t.webp" alt="" width="20" height="37" fetchpriority="low"><img src="a/tin-rk-t.webp" alt="" width="20" height="37" fetchpriority="low"></span>
           <small>Hazelnut, Fallen Leaves, Raspberry Kiss · 7 g</small></span>
-        <span class="pr"><b>$30</b><s>$74.85</s><em class="sv">Save $44.85</em><i class="pt">+ $12 shipping</i></span>
+        <span class="pr"><b>$30</b><s>$74.85</s><em class="sv">Save $56.85</em><i class="pt">incl. free shipping</i></span>
         <!-- VARIANT B (balm on every order): add a free-gift row here too -->
       </label>
       <!-- OLD 2-PACK OPTION (hidden in round 7, Devon asked for the 4-tin instead). To bring it back, un-comment and keep T[2] in the script.
@@ -928,7 +937,7 @@ footer{background:transparent;color:var(--mute);border-top:1px solid var(--line)
         <span class="tb"><b>4 colours + free balm</b>
           <span class="swatch" aria-hidden="true"><img src="a/tin-hz-t.webp" alt="" width="20" height="37" fetchpriority="low"><img src="a/tin-fl-t.webp" alt="" width="20" height="37" fetchpriority="low"><img src="a/tin-rk-t.webp" alt="" width="20" height="37" fetchpriority="low"><img src="a/tin-ts-t.webp" alt="" width="20" height="37" fetchpriority="low"><img class="balm" src="a/balm-label.webp" alt="" width="22" height="37" fetchpriority="low"></span>
           <small>Adds Terracotta Sunset<span class="desk-dot"> · </span><br class="only-m">7 g · free balm</small></span>
-        <span class="pr"><b>$40</b><s>$99.80</s><em class="sv">Save $59.80</em><i class="pt">+ $12 shipping</i></span>
+        <span class="pr"><b>$40</b><s>$99.80</s><em class="sv">Save $59.80 + $12<br>= Save $71.80</em><i class="pt">incl. free shipping</i></span>
         <!-- Holiday Spice balm has no selling price in Shopify (LIP500, $0, unlisted), so no "$X value" is shown. Gift lives in the title + quiet line. -->
       </label>
       <a class="cta" id="cta" href="https://naturallywyld.ca/cart/46636732252417:1?checkout">Get 3 colours · $30</a>
@@ -960,7 +969,7 @@ footer{background:transparent;color:var(--mute);border-top:1px solid var(--line)
       <p class="xmas" id="xmas"><svg class="ic" aria-hidden="true"><use href="#i-gift"/></svg><span><b>Free balm with 4 colours</b>, while holiday stock lasts.</span></p>
       <!-- r16: QA boxes and badge row were cut (they repeated the rating, the shades/size sections, the founder line and the FAQ). Checkout $90/$60 note now lives only in the check-order modal and the FAQ. -->
       <!-- TODO-A3: confirm price history before live (ordinary-price test) -->
-      <p class="fine">A single 7 g tin is $24.95 on our site. That is $10 a tin in this pack. Tax is added at checkout.</p>
+      <p class="fine">A single 7 g tin is $24.95 on our site. That is $10 a tin in this pack. You save $44.85 on the tins plus $12 shipping, or $59.80 plus $12 with 4 colours. Tax is added at checkout.</p>
     </div>
   </div>
 </div></section>
@@ -1113,7 +1122,7 @@ footer{background:transparent;color:var(--mute);border-top:1px solid var(--line)
   <details id="faq-gift" class="anchor"><summary>How do I get the free lip balm?</summary><!-- VARIANT B: Yes. It is added to your cart at $0.<br>You get one Holiday Spice lip balm (6 g tin) with your order.<br>We only have a set amount. When they are gone, the gift ends. -->
 <p>Yes. Add a 4th colour (the $40 set of 4) and we add one Holiday Spice lip balm (6 g tin) to your cart at $0.<br>The $30 set of 3 colours does not come with the balm.<br>We only have a set amount. When they are gone, the gift ends.</p></details>
   <details id="faq-xmas" class="anchor"><summary>Will it come by Christmas?</summary><p>We have not posted a holiday cutoff date yet.<br>Far-north and rural towns can take longer.</p></details>
-  <details id="faq-cost" class="anchor"><summary>What will I pay at checkout?</summary><p>3 colours (7 g tins) are $30. That is $10 a tin.<br>A single tin is $24.95 on our site, so 3 tins would be $74.85.<br>4 colours, with Terracotta Sunset added, are $40 and come with a free Holiday Spice lip balm, while holiday stock lasts. 4 tins would be $99.80. We do not put a dollar value on the gift balm, because this Holiday Spice tin is not sold on its own.<br>Standard shipping in Canada is $12. On this order, shipping is free.<br>Tax for your province is added at checkout.<br>At checkout the 3-colour pack may show as $90 with a $60 discount. You still pay $30 for 3 colours, or $40 for 4.<br>Checkout is secure, with Shopify. You can use Shop Pay, Apple Pay, Google Pay or a card.</p></details>
+  <details id="faq-cost" class="anchor"><summary>What will I pay at checkout?</summary><p>3 colours (7 g tins) are $30. That is $10 a tin.<br>A single tin is $24.95 on our site, so 3 tins would be $74.85. You save $44.85 on the tins plus $12 shipping.<br>4 colours, with Terracotta Sunset added, are $40 and come with a free Holiday Spice lip balm, while holiday stock lasts. 4 tins would be $99.80. You save $59.80 on the tins plus $12 shipping. We do not put a dollar value on the gift balm, because this Holiday Spice tin is not sold on its own.<br>Standard shipping in Canada is $12. On this order, shipping is free.<br>Tax for your province is added at checkout.<br>At checkout the 3-colour pack may show as $90 with a $60 discount. You still pay $30 for 3 colours, or $40 for 4.<br>Checkout is secure, with Shopify. You can use Shop Pay, Apple Pay, Google Pay or a card.</p></details>
   </div>
 </div></section>
 
@@ -1141,6 +1150,7 @@ footer{background:transparent;color:var(--mute);border-top:1px solid var(--line)
     <li><span id="cfPack">3 colours<small>Hazelnut, Fallen Leaves, Raspberry Kiss · 7 g each</small></span><b id="cfP">$30</b></li>
     <li id="cfBalm" hidden><span>Free Holiday Spice balm, while holiday stock lasts<small>A 6 g tin, with your 4-colour set</small></span><b>$0</b></li>
     <li><span>Shipping in Canada<small>Usually $12</small></span><b>Free</b></li>
+    <li class="cfs"><span id="cfSave">You save $44.85 on the tins plus $12 shipping.</span></li>
     <li class="t"><span>Total</span><b id="cfTot">$30</b></li>
   </ul>
   <p class="cfn">Plus tax, added at checkout.</p>
@@ -1162,11 +1172,11 @@ var FOUR_TIN_LIVE=true; // Devon OK Nov 30; checkout verified read-only Nov 30
 // (was staged in round 11; now live) // needed Devon's OK + one test checkout (does MCC60 still take $60 off? is free shipping applied?) before FOUR_TIN_LIVE=true
 var FOUR_TIN_CART=S+P+":1,49513723461889:1,"+LB+":1?checkout"; // tester + $10 Terracotta Sunset + free balm
 // VARIANT B (balm on every order): T[1].u = P+":1,"+LB+":1" and n = "1 pack + free lip balm"
-var T={1:{u:P+":1",p:30,n:"3 colours",c:"Get 3 colours · $30",pk:"3 colours",s:"$74.85",sv:"Save $44.85 + $12 shipping",tn:"3 full-size tins, 7 g each",sub:"Hazelnut, Fallen Leaves, Raspberry Kiss · 7 g each",
+var T={1:{u:P+":1",p:30,n:"3 colours",c:"Get 3 colours · $30",pk:"3 colours",s:"$74.85",sv:"Save $56.85",tn:"3 full-size tins, 7 g each",sub:"Hazelnut, Fallen Leaves, Raspberry Kiss · 7 g each",
         pl:"At checkout the pack may show as $90 with a $60 discount. You pay $30."},
        2:{u:P+":2,"+LB+":1",p:50,n:"2 packs + free lip balm",c:"Get 2 packs · $50 · Free shipping",pk:"2 packs · 6 tins",s:"$149.70",sv:"Save $99.70",tn:"6 full-size tins",sub:"Two of each: Hazelnut, Fallen Leaves, Raspberry Kiss",
         pl:"Next: you check your order here. Then you pay on Shopify's secure checkout. There you may see $90 a pack with a $60 discount taken off."},
-       4:{u:null,p:40,n:"4 colours + free balm",c:"Get 4 colours · $40",pk:"4 colours + free balm",s:"$99.80",sv:"Save $59.80 + $12 shipping",tn:"4 full-size tins, 7 g each",sub:"Hazelnut, Fallen Leaves, Raspberry Kiss + Terracotta Sunset · 7 g each",
+       4:{u:null,p:40,n:"4 colours + free balm",c:"Get 4 colours · $40",pk:"4 colours + free balm",s:"$99.80",sv:"Save $71.80",tn:"4 full-size tins, 7 g each",sub:"Hazelnut, Fallen Leaves, Raspberry Kiss + Terracotta Sunset · 7 g each",
         pl:"At checkout the pack may show as $90 with a $60 discount, plus Terracotta Sunset at $10. You pay $40."}};
 // Round 14: the Christmas date line was replaced with an honest balm-stock line (no cutoff date to hide).
 function $(s){return document.querySelector(s)}function $$(s){return [].slice.call(document.querySelectorAll(s))}
@@ -1175,7 +1185,7 @@ function set(t){var o=T[t],h=(t==4)?FOUR_TIN_CART:S+o.u+"?checkout";if(t==2&&TWO
  cta.textContent=o.c;cta2.textContent=o.c;cta3.textContent="$"+o.p+" · Get it →";$("#sName").textContent=o.n;
  var _pName=$("#pName"),_pp=$("#pp"),_plain=$("#plain"),_tot=$("#tot");
  if(_pName)_pName.textContent=o.pk;if(_pp)_pp.textContent="$"+o.p;if(_plain)_plain.textContent=o.pl;if(_tot)_tot.textContent="$"+o.p;
- $("#cfPack").innerHTML=o.pk+"<small>"+o.sub+"</small>";$("#cfP").textContent="$"+o.p;$("#cfTot").textContent="$"+o.p;$("#cfPlain").textContent=o.pl.replace(/^Next: you check your order here\. /,"");$("#cfGo").href=h;
+ $("#cfPack").innerHTML=o.pk+"<small>"+o.sub+"</small>";$("#cfP").textContent="$"+o.p;$("#cfTot").textContent="$"+o.p;$("#cfPlain").textContent=o.pl.replace(/^Next: you check your order here\. /,"");var _cs=$("#cfSave");if(_cs)_cs.textContent=(t==4)?"You save $59.80 on the tins plus $12 shipping.":"You save $44.85 on the tins plus $12 shipping.";$("#cfGo").href=h;
  var warn=(t==4&&!FOUR_TIN_LIVE)||(t==2&&!TWO_PACK_DISCOUNT_LIVE);var msg=t==2?"<b>Preview note:</b> checkout still charges $60 for 2 packs. The $10-off discount is not set up yet.":"<b>Preview note:</b> the 4-tin link is ready but not tested yet. This button does not go to checkout.";["#pv","#cfPv"].forEach(function(id){var e=$(id);if(e){e.innerHTML=msg;e.hidden=!warn}});
  var gb=(t==4||t==2);var _tb=$("#totBalm");if(_tb)_tb.hidden=!gb;$("#cfBalm").hidden=!gb;
 
@@ -1258,7 +1268,7 @@ addEventListener("load",function(){setTimeout(function(){var s=document.createEl
  window.nwClarity={set:ct,event:ce,live:live};
  if(!live)return;
  (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,"clarity","script","xd8w4v25p5");
- ct("lp_version","challenger-r18");
+ ct("lp_version","challenger-r18b");
  ct("lp_angle",(window.__NW&&window.__NW.k)||"default");
  ct("pack","3tin");
  function pk(){var o=document.querySelector(".tier.on");return o&&o.dataset.t=="4"?"4tin":"3tin"}
