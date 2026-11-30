@@ -23,6 +23,7 @@
 <link rel="preload" as="image" href="a/pack-800.webp" imagesrcset="a/pack-500.webp 500w, a/pack-800.webp 800w" imagesizes="(max-width:560px) 100vw, 560px" fetchpriority="high">
 <link rel="preload" as="font" type="font/woff2" href="f/inter-latin.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="f/dmserif.woff2" crossorigin>
+<link rel="stylesheet" href="exit-popup.css" media="print" onload="this.media='all'">
 <style>
 @font-face{font-family:Inter;src:url(f/inter-latin.woff2) format("woff2");font-display:swap;font-weight:100 900}
 :root{--bg:#fff;--alt:#f7f4f1;--blush:#f8eeee;--ink:#141414;--mute:#5a5a5a;--line:#e7e3de;--accent:#8e2a43;--hz:#a57d5a;--fl:#6b2e2e;--rk:#c42a52;--g:20px;--r:8px;--rc:16px;--ease:cubic-bezier(.2,.7,.2,1)}
@@ -571,6 +572,64 @@ dialog{border-radius:22px}
 .tier[data-t="4"].on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
 .tier[data-t="4"] .gift{border-top-color:#e2c8bf}
 .tier[data-t="4"] .gift .gi{background:#fff}
+/* ===== round 12: first screen sells in 3 seconds ===== */
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:0!important}
+.bar a{padding:9px 16px}
+.hero{padding:0 0 40px}
+.hgrid>.gal{margin:0 calc(var(--g)*-1)}
+.gal .track{border-radius:0}
+.slide{aspect-ratio:16/10}
+.slide .chip{display:none}
+.navb{bottom:12px}
+.dots{position:absolute;left:0;right:0;bottom:2px;margin:0;z-index:2}
+.dots button{height:28px;width:22px}
+.dots button i{background:rgba(255,255,255,.7);box-shadow:0 0 0 1px rgba(0,0,0,.08)}
+.dots button.on i{background:#fff}
+.rate{min-height:0;margin-top:12px;font-size:12.5px}
+.hero h1{font-size:clamp(28px,7.6vw,46px);margin-top:4px}
+.hero .sub{margin-top:6px;font-size:15px}
+.offer{margin-top:14px}
+.tier{padding:11px 12px;margin-bottom:8px;align-items:center}
+.tier .tb b{font-size:15px}
+.mt{margin-top:5px}
+.mt img{width:12px;height:22px}
+.mt small{font-size:12px!important}
+.sw{display:inline-block!important;width:12px!important;height:12px!important;border-radius:50%;vertical-align:-1px;margin-right:4px;box-shadow:0 0 0 1px rgba(0,0,0,.1);filter:none!important}
+.pr{text-align:right;line-height:1.15}
+.pr>span{display:flex;align-items:baseline;gap:6px;justify-content:flex-end}
+.pr s{font-size:12.5px}
+.tier .pr b{font-size:22px}
+.pr .sv{display:block;font-size:11.5px}
+.pr .pt{display:block;font-style:normal;font-size:11px;color:var(--mute)}
+.tier[data-t="4"]{margin-top:14px}
+.tier .gift{margin-top:8px;padding-top:8px;font-size:12.5px}
+.tier .gift .gi{width:22px;height:22px}
+.ship{margin:4px 0 10px;font-size:12.5px}
+/* proof under the button */
+.proof{margin:14px 0 0}
+.pscore{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mute);text-decoration:none;margin-bottom:8px}
+.pscore .stars{font-size:13px}
+.pscore b{color:var(--ink)}
+.pscore u{margin-left:auto;color:var(--ink);text-underline-offset:3px}
+.prow{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 calc(var(--g)*-1);padding:0 var(--g);scroll-snap-type:x mandatory}
+.prow::-webkit-scrollbar{display:none}
+.prow>button,.prow>.vid{flex:0 0 76px;aspect-ratio:4/5;scroll-snap-align:start;border-radius:12px}
+.prow>.vid{flex-basis:76px}
+.prow .vid button:after{content:none}
+.prow .vid .pl{width:24px;height:24px;right:6px;top:6px;background-size:9px}
+.pq{margin:10px 0 0;font-size:13.5px;line-height:1.45;color:var(--ink)}
+.pq span{display:block;font-size:12px;color:var(--mute);margin-top:2px}
+/* quick answers */
+.qa{list-style:none;margin:14px 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.qa li{background:#fff;border:1px solid var(--line);border-radius:18px;padding:12px;font-size:12.5px;line-height:1.4;color:var(--mute)}
+.qa b{display:block;color:var(--ink);font-weight:600;font-size:13px;margin-bottom:3px}
+.qa a{color:var(--ink);text-underline-offset:3px;white-space:nowrap}
+/* dead clicks: things that open a lightbox say so; plain cards never look pressable */
+[data-img]{cursor:zoom-in}
+.size figure{position:relative}
+.size figure:after{content:"";position:absolute;right:8px;top:8px;width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.92) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111' stroke-width='2'%3E%3Ccircle cx='11' cy='11' r='6'/%3E%3Cpath d='M20 20l-4.5-4.5M11 8v6M8 11h6'/%3E%3C/svg%3E") no-repeat center/14px;pointer-events:none}
+.nat div,.uses div,.attrs div,.facts div{cursor:default}
+@media(min-width:900px){.hgrid>.gal{margin:0}.slide{aspect-ratio:1/1}.qa{grid-template-columns:repeat(4,1fr)}}
 </style>
 </head>
 <body>
@@ -600,36 +659,34 @@ dialog{border-radius:22px}
 <!-- 1. HERO + OFFER: job = make the offer clear on the first screen and let people buy -->
 <section class="hero"><div class="wrap hgrid">
   <!-- TODO-RATING resolved: Devon chose 4.9 on Nov 30, 2026, shown with 436+ reviews (the count the original page pairs with 4.9). Judge.me widget shows 4.55 / 1,031. Verify before launch. -->
-  <a class="rate" href="#reviews"><span class="stars" aria-hidden="true">★★★★★</span><span><b>4.9</b> · <u>436+ reviews</u></span></a>
-  <h1>One tin for lips, cheeks <em>&amp;</em> eyes.</h1>
-  <p class="sub">Natural colour from fruit, veg &amp; minerals.</p>
-  <!-- Round 11: ported from the original page (quote under the headline). Real Judge.me review (Kim H., Sep 2026) instead of the unsourced "It's the best deal ever". -->
-  <p class="hquote">"Great starter set!" <span>Kim H., verified buyer</span></p>
-
+  <!-- Round 12: photo first (Jones Road Mini pattern), then rating, the core promise, picker and button, all on the first 390x844 screen -->
   <div class="gal" aria-roledescription="carousel" aria-label="Product photos">
     <div class="track" id="track">
       <div class="slide"><img src="a/pack-800.webp" srcset="a/pack-500.webp 500w, a/pack-800.webp 800w" sizes="(max-width:560px) 100vw, 560px" width="800" height="800" alt="The 3 open tins: Hazelnut, Fallen Leaves and Raspberry Kiss" fetchpriority="high"><span class="chip">3 full-size tins · 7 g each</span></div>
-      <div class="slide"><img src="a/guarantee-gallery.webp" srcset="a/guarantee-gallery-800.webp 800w, a/guarantee-gallery.webp 1200w" sizes="(max-width:560px) 100vw, 560px" width="1200" height="900" loading="lazy" alt="30-day guarantee. Not happy with your order? Email us. We will work to make it right. Email hello@naturallywyld.ca. Covers up to 2 items on a first order." style="object-fit:contain;background:#fff"></div>
-      <div class="slide"><img src="a/face-blonde.webp" width="800" height="800" loading="lazy" alt="Soft colour on cheeks, lids and lips"><span class="chip">One tin · cheeks, lids, lips</span></div>
-      <div class="slide"><img src="a/swatch-arm-800.webp" width="800" height="800" loading="lazy" alt="Arm swatches of the cream shades"><span class="chip">Light colour you can build up</span></div>
-      <div class="slide"><img src="a/rv-sixmonths.webp" width="480" height="600" loading="lazy" alt="Customer photo: three tins in a hand"><span class="chip">Real size, in a hand</span></div>
-      <div class="slide"><img src="a/face-latina.webp" width="500" height="625" loading="lazy" alt="Customer wearing Multi-Colour Cream"><span class="chip">Real customers, real shades</span></div>
+      <div class="slide"><img data-lsrc="a/guarantee-gallery.webp" data-lsrcset="a/guarantee-gallery-800.webp 800w, a/guarantee-gallery.webp 1200w" sizes="(max-width:560px) 100vw, 560px" width="1200" height="900" loading="lazy" alt="30-day guarantee. Not happy with your order? Email us. We will work to make it right. Email hello@naturallywyld.ca. Covers up to 2 items on a first order." style="object-fit:contain;background:#fff"></div>
+      <div class="slide"><img data-lsrc="a/face-blonde.webp" width="800" height="800" loading="lazy" alt="Soft colour on cheeks, lids and lips"><span class="chip">One tin · cheeks, lids, lips</span></div>
+      <div class="slide"><img data-lsrc="a/swatch-arm-800.webp" width="800" height="800" loading="lazy" alt="Arm swatches of the cream shades"><span class="chip">Light colour you can build up</span></div>
+      <div class="slide"><img data-lsrc="a/rv-sixmonths.webp" width="480" height="600" loading="lazy" alt="Customer photo: three tins in a hand"><span class="chip">Real size, in a hand</span></div>
+      <div class="slide"><img data-lsrc="a/face-latina.webp" width="500" height="625" loading="lazy" alt="Customer wearing Multi-Colour Cream"><span class="chip">Real customers, real shades</span></div>
     </div>
     <button class="navb p" type="button" data-step="-1" aria-label="Previous photo">‹</button>
     <button class="navb n" type="button" data-step="1" aria-label="Next photo">›</button>
     <div class="dots" id="dots"></div>
   </div>
+  <a class="rate" href="#reviews"><span class="stars" aria-hidden="true">★★★★★</span><span><b>4.9</b> · <u>436+ reviews</u></span></a>
+  <h1>One tin for lips, cheeks <em>&amp;</em> eyes.</h1>
+  <p class="sub">Natural colour from fruit, veg &amp; minerals.</p>
+
 
   <div id="buy">
     <!-- Round 9: the big "What you get" card was removed (Devon: bulky). Old markup in index-r8.html. -->
     <!-- TODO-A3: crossed-out prices need price history proof before live -->
     <div class="offer">
-      <h3>Pick your set</h3>
+      <h3 class="vh">Pick your set</h3>
       <label class="tier on" data-t="1"><!-- Round 11c: no badge on the 3-tin card (Devon Nov 30: make the upsell the stand-out) --><input type="radio" name="tier" value="1" checked><span class="rb"></span>
         <span class="tb"><b>Tester pack · 3 tins</b>
-          <span class="mt"><img src="a/tin-hz-t.webp" alt="" width="15" height="28"><img src="a/tin-fl-t.webp" alt="" width="15" height="28"><img src="a/tin-rk-t.webp" alt="" width="15" height="28"><small>Hazelnut, Fallen Leaves, Raspberry Kiss</small></span>
-          <span class="ut">$10 a tin</span></span>
-        <span class="pr"><b>$30</b><s>$74.85</s><em class="sv">Save $44.85</em></span>
+          <span class="mt"><img src="a/tin-hz-t.webp" alt="" width="15" height="28"><img src="a/tin-fl-t.webp" alt="" width="15" height="28"><img src="a/tin-rk-t.webp" alt="" width="15" height="28"><small>Hazelnut, Fallen Leaves, Raspberry Kiss</small></span></span>
+        <span class="pr"><span><s>$74.85</s><b>$30</b></span><em class="sv">Save $44.85</em><i class="pt">$10 a tin</i></span>
         <!-- VARIANT B (balm on every order): add a free-gift row here too -->
       </label>
       <!-- OLD 2-PACK OPTION (hidden in round 7, Devon asked for the 4-tin instead). To bring it back, un-comment and keep T[2] in the script.
@@ -640,18 +697,39 @@ dialog{border-radius:22px}
       <!-- TODO-4TIN resolved: Devon OK'd the $10 Terracotta Sunset variant 49513723461889 for the 4-tin (Nov 30). Read-only checkout check Nov 30 (no order placed): tester $90 - $60 "Tester Pack LP Intro" = $30, Terracotta $10, Holiday Spice balm FREE, shipping $12 -> FREE (MMC FREESHIP), subtotal $40, + tax (AB GST $2) = $42. -->
       <label class="tier" data-t="4"><!-- Round 11c: old tag "Add a 4th colour for $10 + get a free lip balm" replaced by "Best value" (balm stays in the FREE GIFT row) --><span class="pop pop4">★ Best value</span><input type="radio" name="tier" value="4"><span class="rb"></span>
         <span class="tb"><b>4 tins</b>
-          <span class="mt"><img src="a/tin-hz-t.webp" alt="" width="15" height="28"><img src="a/tin-fl-t.webp" alt="" width="15" height="28"><img src="a/tin-rk-t.webp" alt="" width="15" height="28"><img src="a/tin-ts-t.webp" alt="" width="15" height="28"><small>The 3 shades + Terracotta Sunset</small></span>
-          <span class="ut">Just $10 more for a 4th colour</span></span>
-        <span class="pr"><b>$40</b><s>$99.80</s><em class="sv">Save $59.80</em></span>
+          <span class="mt"><img src="a/tin-hz-t.webp" alt="" width="15" height="28"><img src="a/tin-fl-t.webp" alt="" width="15" height="28"><img src="a/tin-rk-t.webp" alt="" width="15" height="28"><img src="a/tin-ts-t.webp" alt="" width="15" height="28"><small><img class="sw" src="a/ts-swatch.webp" alt="" width="14" height="14">+ Terracotta Sunset, just $10 more</small></span></span>
+        <span class="pr"><span><s>$99.80</s><b>$40</b></span><em class="sv">Save $59.80</em><i class="pt">$10 a tin</i></span>
         <!-- Holiday Spice balm has no selling price in Shopify (LIP500, $0, unlisted), so no "$X value" is shown. -->
-        <span class="gift"><span class="gi"><svg class="ic" aria-hidden="true"><use href="#i-gift"/></svg></span><em>FREE GIFT</em><span>Holiday Spice lip balm, 6 g</span></span>
+        <span class="gift"><span class="gi"><svg class="ic" aria-hidden="true"><use href="#i-gift"/></svg></span><em>FREE GIFT</em><span>Holiday Spice lip balm</span></span>
       </label>
       <p class="ship"><svg class="ic" aria-hidden="true"><use href="#i-truck"/></svg><span><b>Free shipping</b> on both · Ships in 2-5 business days</span></p>
       <a class="cta" id="cta" href="https://naturallywyld.ca/cart/46636732252417:1?checkout">Get my pack · $30 · Free shipping</a>
       <!-- VARIANT B cart link (balm on every order): https://naturallywyld.ca/cart/46636732252417:1,51349960294657:1?checkout -->
       <p class="risk"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg><span><b>30-day guarantee.</b> Not happy with your order? Email us. We will work to make it right. <button class="linkbtn" type="button" data-open="faq-guarantee">See terms</button></span></p>
+      <!-- Round 12: real proof right under the button (moved up from the old "Real photos from buyers" section). Real Judge.me photos + quotes only. -->
+      <div class="proof">
+        <a class="pscore" href="#reviews"><b>Real buyers, real photos</b> <u>Read reviews</u></a>
+  <div class="pics prow" aria-label="Photos from buyers. Tap to read their review.">
+        <div class="vid pclip"><video muted loop playsinline preload="none" poster="a/v05-t.webp" data-src="a/v05.mp4" data-tap="1"></video><button type="button" aria-label="Play a short customer clip"></button><span class="pl" data-s="s"></span></div>
+      <button type="button" data-img="a/rv-glo.webp" data-who="Glo P. · Verified buyer · May 2026" data-q="I have mature skin, tried literally hundreds of products over the years, this one not only comes beautifully packaged ideal for travel, but also surpassed my expectations... it leaves a sun kissed effect that lasts throughout the day."><img src="a/rv-glo-t.webp" loading="lazy" alt="Customer photo from Glo P." width="480" height="600" loading="lazy"></button>
+      <button type="button" data-img="a/rv-sig.webp" data-who="Sig · Verified buyer · Nov 2026" data-q="I love to use the product on cheeks and lips. It feels good and lasts a long while. I think hazelnut and fallen leaves are the ones I would buy in a large size once I finish the samples."><img src="a/rv-sig-t.webp" loading="lazy" alt="Customer photo from Sig" width="480" height="600" loading="lazy"></button>
+      <button type="button" data-img="a/rv-kimh.webp" data-who="Kim H. · Verified buyer · Sep 2026" data-q="Great starter set! The browns are awesome for eye shadow layers and I love the Raspberry for lips!"><img src="a/rv-kimh-t.webp" loading="lazy" alt="Swatches on a hand, photo from Kim H." width="480" height="600" loading="lazy"></button>
+      <button type="button" data-img="a/rv-peggy.webp" data-who="Peggy · Verified buyer · Sep 2026" data-q="So easy to use, lasts all day on my eyes, subtle but beautiful."><img src="a/rv-peggy-t.webp" loading="lazy" alt="Customer photo from Peggy" width="480" height="600" loading="lazy"></button>
+      <button type="button" data-img="a/rv-kelsey.webp" data-who="Kelsey E. · Verified buyer · Nov 2026" data-q="Color is subtle yet such a beautiful addition to a natural look."><img src="a/rv-kelsey-t.webp" loading="lazy" alt="Customer photo from Kelsey E." width="480" height="600" loading="lazy"></button>
+      <button type="button" data-img="a/rv-aliciawu.webp" data-who="Alicia Wu · Verified buyer · Sep 2026" data-q="I want the most simple get ready routine possible. These handy little tins make it so easy. One colour and I can put it on my lips, my cheeks and my eyes. This three pack has shades that flatter pretty much anyone highly recommend."><img src="a/rv-aliciawu-t.webp" loading="lazy" alt="Open tin, photo from Alicia Wu" width="480" height="600" loading="lazy"></button>
+  </div>
+      </div>
+        <p class="pq">"Great starter set! The browns are awesome for eye shadow layers and I love the Raspberry for lips!" <span>Kim H., verified buyer</span></p>
+      </div>
       <!-- TODO-DEC8: holiday line (kept per Devon). Shipping policy page says "2-5 business days" to fulfil; recent orders show fulfilment records made within hours (Nov 27, busy day). Canada Post Regular Parcel national send-by is Dec 10. Confirm real handling + service, then hide this and the Christmas FAQ after the holidays (line hides itself after Dec 8). -->
       <p class="xmas" id="xmas"><svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg><span><b>Want it by Christmas?</b> Order by Dec 8.</span></p>
+      <!-- Round 12: quick answers to the 4 top doubts (these replace the FAQ items on skin tone and dry lips). Honest wording only: no wear-time promise. -->
+      <ul class="qa" aria-label="Quick answers">
+        <li><b>Dry lips?</b><span>No. It is a soft cream, not a wax stick. Made with shea, jojoba &amp; castor oil.</span></li>
+        <li><b>Will the shades suit me?</b><span>Warm nude, deep cranberry, berry pink. Dab a little for a sheer look. <a href="#shades">See shades</a></span></li>
+        <li><b>How big?</b><span>Full size, 7 g a tin. Fits in a pocket. <a href="#size">See it in a hand</a></span></li>
+        <li><b>How long does it last?</b><span>A little goes a long way. Many buyers say it stays on all day.</span></li>
+      </ul>
       <div class="tots" aria-live="polite">
         <div><span id="pName">Tester pack · 3 tins</span><b id="pp">$30</b></div>
         <div id="totBalm" hidden><span>Free gift: Holiday Spice lip balm</span><b>$0</b></div>
@@ -699,28 +777,10 @@ dialog{border-radius:22px}
 
 </div></section>
 
-<!-- 3. PROOF: job = show real buyers fast (inside the first quarter of the page) -->
-<!-- TODO-RATING resolved (see hero) -->
-<section id="proof"><div class="wrap">
-  <div class="head">
-    <p class="eyebrow">Real buyers</p>
-    <h2>Real photos from buyers</h2>
-  </div>
-  <div class="score"><div class="big">4.9</div><div><span class="stars" aria-hidden="true">★★★★★</span><small>From 436+ reviews. Tap a photo to read one.</small></div></div>
-  <div class="pics">
-      <button type="button" data-img="a/rv-glo.webp" data-who="Glo P. · Verified buyer · May 2026" data-q="I have mature skin, tried literally hundreds of products over the years, this one not only comes beautifully packaged ideal for travel, but also surpassed my expectations... it leaves a sun kissed effect that lasts throughout the day."><img src="a/rv-glo.webp" alt="Customer photo from Glo P." width="480" height="600" loading="lazy"></button>
-      <button type="button" data-img="a/rv-sig.webp" data-who="Sig · Verified buyer · Nov 2026" data-q="I love to use the product on cheeks and lips. It feels good and lasts a long while. I think hazelnut and fallen leaves are the ones I would buy in a large size once I finish the samples."><img src="a/rv-sig.webp" alt="Customer photo from Sig" width="480" height="600" loading="lazy"></button>
-      <button type="button" data-img="a/rv-kimh.webp" data-who="Kim H. · Verified buyer · Sep 2026" data-q="Great starter set! The browns are awesome for eye shadow layers and I love the Raspberry for lips!"><img src="a/rv-kimh.webp" alt="Swatches on a hand, photo from Kim H." width="480" height="600" loading="lazy"></button>
-      <button type="button" data-img="a/rv-peggy.webp" data-who="Peggy · Verified buyer · Sep 2026" data-q="So easy to use, lasts all day on my eyes, subtle but beautiful."><img src="a/rv-peggy.webp" alt="Customer photo from Peggy" width="480" height="600" loading="lazy"></button>
-      <button type="button" data-img="a/rv-kelsey.webp" data-who="Kelsey E. · Verified buyer · Nov 2026" data-q="Color is subtle yet such a beautiful addition to a natural look."><img src="a/rv-kelsey.webp" alt="Customer photo from Kelsey E." width="480" height="600" loading="lazy"></button>
-      <button type="button" data-img="a/rv-aliciawu.webp" data-who="Alicia Wu · Verified buyer · Sep 2026" data-q="I want the most simple get ready routine possible. These handy little tins make it so easy. One colour and I can put it on my lips, my cheeks and my eyes. This three pack has shades that flatter pretty much anyone highly recommend."><img src="a/rv-aliciawu.webp" alt="Open tin, photo from Alicia Wu" width="480" height="600" loading="lazy"></button>
-  </div>
-  <!-- Round 10: 3 quote cards removed (same quotes are in the photos and the Reviews section). -->
-  <a class="more" href="#reviews">Read all the reviews</a>
-</div></section>
+<!-- 3. PROOF: moved into the buy box in round 12 (photos + clip + quote under the button). Old markup in index-r11c.html. -->
 
 <!-- 4. SHADES: job = show what is in the pack, shade by shade -->
-<section class="lazy s-blush"><div class="wrap">
+<section class="lazy s-blush anchor" id="shades"><div class="wrap">
   <div class="head">
     <p class="eyebrow">In your pack</p>
     <h2>Meet your 3 shades</h2>
@@ -769,7 +829,7 @@ dialog{border-radius:22px}
 </div></section>
 
 <!-- 6. REAL SIZE: job = set honest size expectations -->
-<section class="lazy s-sand"><div class="wrap">
+<section class="lazy s-sand anchor" id="size"><div class="wrap">
   <div class="head">
     <p class="eyebrow">Real size</p>
     <h2>Full-size. Pocket-size.</h2>
@@ -793,6 +853,7 @@ dialog{border-radius:22px}
     <p class="eyebrow">Reviews</p>
     <h2>What our customers say</h2>
   </div>
+  <div class="score"><div class="big">4.9</div><div><span class="stars" aria-hidden="true">★★★★★</span><small>From 436+ reviews.</small></div></div><!-- TODO-RATING resolved (see hero) -->
   <div class="chips" id="chips">
     <button class="on" data-f="all">All</button><button data-f="tone">Skin tone &amp; shade</button><button data-f="mature">Mature skin</button><button data-f="wear">Wear time</button><button data-f="gift">Gifts</button><button data-f="size">Size &amp; travel</button>
   </div>
@@ -874,9 +935,8 @@ dialog{border-radius:22px}
     <h2>Questions, answered</h2>
   </div>
   <div class="faq">
-  <details id="faq-tone" class="anchor"><summary>Will these shades suit my skin tone?</summary><p>There are three shades. One is warm nude. One is deep cranberry. One is berry pink.<br>The colour starts light and builds with layers.<br>Customers with fair, medium and deep skin tones wear them.<br>Use the "Skin tone &amp; shade" filter in the reviews above.</p></details>
-  <!-- Round 11: adapted from the original FAQ "Will it feel dry or patchy on my lips?" (ingredient facts only; no wear-time claims) -->
-  <details class="anchor"><summary>Will it feel dry on my lips?</summary><p>It is a soft cream, not a dry wax stick.<br>It is made with shea butter, jojoba oil and castor oil.<br>Go thin for a light tint. Add layers for more colour.</p></details>
+  <!-- Round 12: skin-tone FAQ moved to the quick answers by the button -->
+  <!-- Round 12: dry-lips FAQ moved to the quick answers by the button -->
   <details class="anchor"><summary>I have sensitive skin. What should I do?</summary><p>Please patch test first. Dab a little on your inner arm.<br>Every ingredient is listed on the tin. Check it for anything you avoid.<br>There is no added fragrance.</p></details>
   <details id="faq-guarantee" class="anchor"><summary>What is the 30-day guarantee?</summary><p>You have 30 days. Not happy with your order? Email hello@naturallywyld.ca.<br>Our family will work to make it right.<br>We make small batches, so we do not take normal returns.<br>The guarantee covers up to 2 items on a first order.<br>If something has to go back, you pay the return shipping. The exception is an item that came damaged, faulty or wrong.<br>Shipping fees are not refunded.<br>Damaged order? Email photos to sos@naturallywyld.ca within 14 days of getting it.<br><a href="https://naturallywyld.ca/policies/refund-policy">Read the full terms</a>.</p></details>
   <details id="faq-gift" class="anchor"><summary>How do I get the free lip balm?</summary><!-- VARIANT B: Yes. It is added to your cart at $0.<br>You get one Holiday Spice lip balm (6 g tin) with your order.<br>We only have a set amount. When they are gone, the gift ends. -->
@@ -956,9 +1016,14 @@ function set(t){var o=T[t],h=(t==4)?FOUR_TIN_CART:S+o.u+"?checkout";if(t==2&&TWO
 
  $$(".tier").forEach(function(l){l.classList.toggle("on",l.dataset.t==t)});}
 $$(".tier input").forEach(function(i){i.addEventListener("change",function(){set(i.value)})});
+// for the exit popup's "add a 4th colour" link (it calls set(4))
+window.set=function(t){var i=document.querySelector('.tier input[value="'+t+'"]');if(i)i.checked=true;set(t)};
 set(1);
 // gallery: swipe, tap image = next, arrows, dots as buttons
 var tr=$("#track"),sl=$$("#track .slide"),dw=$("#dots");
+// speed (round 12): gallery photos 2-6 load after the page is ready, or on the first swipe
+function lg(){$$("#track img[data-lsrc]").forEach(function(im){if(im.dataset.lsrcset){im.srcset=im.dataset.lsrcset}im.src=im.dataset.lsrc;im.removeAttribute("data-lsrc")})}
+tr.addEventListener("scroll",lg,{once:true,passive:true});addEventListener("load",function(){setTimeout(lg,2500)});
 sl.forEach(function(_,j){var b=document.createElement("button");b.type="button";b.setAttribute("aria-label","Photo "+(j+1));b.innerHTML="<i></i>";b.onclick=function(){go(j)};dw.appendChild(b)});
 var ds=$$("#dots button");ds[0].classList.add("on");
 function cur(){return Math.round(tr.scrollLeft/tr.clientWidth)}
@@ -971,7 +1036,7 @@ var st=$("#sticky");
 if("IntersectionObserver" in window){
  var vis={};var so=new IntersectionObserver(function(es){es.forEach(function(e){vis[e.target.id]=e.isIntersecting});var hide=vis.cta||vis.buy;st.classList.toggle("show",!hide);st.setAttribute("aria-hidden",hide)});so.observe(cta);so.observe($("#buy"));
  var vo=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){if(!v.src&&v.dataset.src){v.src=v.dataset.src}if(!v.dataset.user){var p=v.play();p&&p.catch&&p.catch(function(){})}}else{v.pause()}})},{rootMargin:"200px"});
- $$("video[data-src]").forEach(function(v){vo.observe(v)});
+ $$("video[data-src]:not([data-tap])").forEach(function(v){vo.observe(v)});
 }else{st.classList.add("show");$$("video[data-src]").forEach(function(v){v.src=v.dataset.src})}
 $$(".vid button").forEach(function(b){var v=b.parentNode.querySelector("video"),pl=b.parentNode.querySelector(".pl");
  function ui(){pl.dataset.s=v.paused?"s":"p"}v.addEventListener("play",ui);v.addEventListener("pause",ui);ui();
@@ -1006,10 +1071,12 @@ $("#chips").addEventListener("click",function(e){var b=e.target.closest("button"
 // gentle fade-up for section headings (never hero; content stays visible if JS/IO fails)
 if("IntersectionObserver" in window&&!(window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches)){
  var ho=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");ho.unobserve(e.target)}})},{rootMargin:"0px 0px -8% 0px"});
- $$("main section:not(.hero) .eyebrow, main section:not(.hero) h2").forEach(function(h){var r=h.getBoundingClientRect();if(r.top<innerHeight)return;h.classList.add("fu");ho.observe(h)});
+ var hs=$$("main section:not(.hero) .eyebrow, main section:not(.hero) h2"),ih=innerHeight,tops=hs.map(function(h){return h.getBoundingClientRect().top});hs.forEach(function(h,i){if(tops[i]<ih)return;h.classList.add("fu");ho.observe(h)});
 }
 })();
 </script>
 
+<!-- Round 12: exit popup (site/exit-popup.js/.css). Pick-3 lives only here. Fires on honest exit signals only, never in the first 10 s, never after a buy tap, once per session, 7-day quiet. Email catch inside is an unwired TODO. -->
+<script src="exit-popup.js" defer></script>
 </body>
 </html>
