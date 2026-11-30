@@ -19,6 +19,7 @@
 <title>Multi-Colour Cream Tester Pack · Naturally Wyld (preview)</title>
 <meta name="robots" content="noindex,nofollow">
 <link rel="icon" href="data:,">
+<link rel="preload" as="font" href="f/instrument-serif.woff2" type="font/woff2" crossorigin>
 <meta name="description" content="3 full-size Multi-Colour Creams for lips, cheeks and eyes. Coloured with fruit, vegetables and minerals. Made in small batches in Kelowna, BC.">
 <!-- Round 14: ad-matched first screen. Reads ?angle= or utm_content before first paint.
      Default (no param) uses the 3 open-tin pack photo and the plain-words headline “Try 3 colours for $30.” Angle swaps still change the hero for ad landings.
@@ -72,7 +73,7 @@
     raw=(p.get('angle')||p.get('utm_content')||'').toLowerCase().replace(/\s+/g,'-');
   }catch(e){}
   var key=A[raw]?raw:(ALIAS[raw]||'');
-  var def={h:'Tired of a bag of half-used makeup?',s:'One tin for lips, cheeks and eyes.',img:PACK,srcset:PACKSS,alt:DEFALT,chip:DEFCHIP,k:'default'};
+  var def={h:'Tired of a bag of half-used makeup?',s:'One tin for lips, cheeks and eyes.',img:FACE.img,srcset:FACE.srcset,alt:FACE.alt,chip:FACE.chip,k:'default'};
   var c=key?Object.assign({k:key},A[key]):def;
   window.__NW=c;
   var sizes='(max-width:560px) 100vw, 560px';
@@ -86,6 +87,8 @@
 <link rel="stylesheet" href="exit-popup.css" media="print" onload="this.media='all'">
 <style>
 @font-face{font-family:Inter;src:url(f/inter-latin.woff2) format("woff2");font-display:swap;font-weight:100 900}
+@font-face{font-family:"Instrument Serif";src:url(f/instrument-serif.woff2) format("woff2");font-display:swap;font-weight:400;font-style:normal}
+@font-face{font-family:"Instrument Serif";src:url(f/instrument-serif-italic.woff2) format("woff2");font-display:swap;font-weight:400;font-style:italic}
 :root{--bg:#fff;--alt:#f7f4f1;--blush:#f8eeee;--ink:#141414;--mute:#5a5a5a;--line:#e7e3de;--accent:#8e2a43;--hz:#a57d5a;--fl:#6b2e2e;--rk:#c42a52;--g:20px;--r:8px;--rc:16px;--ease:cubic-bezier(.2,.7,.2,1)}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
@@ -648,7 +651,7 @@ dialog{border-radius:22px}
 .rate{min-height:0;margin-top:12px;font-size:12.5px}
 .hero h1{font-size:clamp(28px,7.6vw,46px);margin-top:4px}
 .hero .sub{margin-top:6px;font-size:15px}
-.offer{margin-top:14px}
+.offer{margin-top:10px}
 .tier{padding:11px 12px;margin-bottom:8px;align-items:center}
 .tier .tb b{font-size:15px}
 .mt{margin-top:5px}
@@ -878,7 +881,7 @@ h1 em,h2 em{color:var(--ink);font-style:normal}
 .deal b{font-weight:700}
 .clean{margin:6px 0 0;font-size:13px;line-height:1.4;color:var(--mute)}
  .hero .rate{margin-top:10px;min-height:32px}
-.offer{margin-top:20px}
+.offer{margin-top:14px}
  #buy .cta,.offer .cta{margin-top:12px}
 .urgent{margin:8px 0 0;font-size:12px;line-height:1.35;color:var(--mute);text-align:center}
 .trust{margin:12px 0 0}
@@ -933,6 +936,318 @@ footer{background:transparent;color:var(--mute);border-top:1px solid var(--line)
 @media (max-width:370px){
   .swap li{grid-template-columns:1fr;gap:4px;padding:12px 0}
 }
+
+/* r20: design-quality pass. Match the restraint of Glossier Cloud Paint, Jones Miracle Balm, Merit Flush Balm.
+   Keep r19 copy, numbers, cart links and angle swaps. */
+@font-face{font-family:"Instrument Serif";src:url(f/instrument-serif.woff2) format("woff2");font-display:swap;font-weight:400;font-style:normal}
+@font-face{font-family:"Instrument Serif";src:url(f/instrument-serif-italic.woff2) format("woff2");font-display:swap;font-weight:400;font-style:italic}
+
+h1,h2,.swap h2,.final h2,.big,.subh{
+  font-family:"Instrument Serif",Georgia,serif;
+  font-weight:400;
+  font-style:normal;
+  letter-spacing:-.02em;
+  line-height:1.14;
+  color:var(--ink);
+}
+h1 em,h2 em{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;color:var(--ink)}
+.hquote{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.01em;color:var(--ink)}
+h3,.deal,.tier .tb b,.cta,.bar,body{font-family:Inter,system-ui,sans-serif}
+
+/* Thin, quiet top bar */
+.bar{background:#fff;color:var(--ink);border-bottom:1px solid var(--line);font-size:11px;font-weight:500;letter-spacing:.06em}
+.bar a{min-height:32px;padding:6px 20px;color:var(--ink);letter-spacing:.04em}
+
+/* Full-bleed, square, edge-to-edge hero on mobile. No arrows over the photo. */
+@media (max-width:899px){
+  .hero{padding:0}
+  .hero .wrap.hgrid{padding-left:0;padding-right:0;display:block}
+  .hero .gal{width:100%;margin:0;border-radius:0;overflow:hidden}
+  .hero .track{border-radius:0}
+  .hero .slide{aspect-ratio:390/370;border-radius:0;background:#f3f3f1}
+  .hero .slide img:not(.hero-inset){width:100%;height:100%;object-fit:cover;object-position:center 28%;border-radius:0}
+  .hero .slide img.hero-inset{width:88px;height:88px;object-fit:cover;object-position:center;left:16px;bottom:16px;top:auto;right:auto}
+  .hero .navb{display:none}
+  .hero .dots{display:none}
+  .hero .dots button{width:12px;height:12px;padding:0}
+  .hero .dots button i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.7);box-shadow:0 0 0 1px rgba(0,0,0,.15)}
+  .hero .dots button.on i{width:6px;background:#fff}
+  .hero h1,.hero .sub,.hero .deal,.hero .clean,.hero .rate,#buy{padding-left:20px;padding-right:20px}
+  .hero h1{margin:16px 20px 0;padding:0}
+  .hero .sub{margin:10px 20px 0;padding:0}
+  .hero .deal{margin:8px 20px 0;padding:0}
+  .hero .clean{margin:6px 20px 0;padding:0}
+  .hero .rate{margin:8px 20px 0;padding:0;min-height:22px}
+  #buy{padding-left:20px;padding-right:20px}
+  .offer{margin-top:20px}
+}
+.hero-inset{
+  position:absolute;left:16px;bottom:16px;z-index:3;
+  width:88px;height:88px;object-fit:cover;object-position:center;
+  background:#fff;border:0;border-radius:0;
+  box-shadow:0 0 0 1px rgba(0,0,0,.06);
+}
+.slide .chip{display:none}
+
+/* Editorial type on the first screen */
+.hero h1{font-size:clamp(32px,8.6vw,48px);line-height:1.12;letter-spacing:-.025em;max-width:14em;font-weight:400}
+.hero .sub{font-size:16px;line-height:1.4;font-weight:400;color:var(--ink);letter-spacing:0}
+.deal{font-size:22px;line-height:1.2;letter-spacing:-.03em;font-weight:500;color:var(--ink)}
+.deal b{font-weight:500}
+.clean{font-size:13px;line-height:1.4;font-weight:400;color:var(--mute);letter-spacing:0}
+.hero .rate{font-size:13px;font-weight:400;color:var(--mute)}
+.hero .rate b{font-weight:500;color:var(--ink)}
+
+/* Offer as typographic rows, not kit cards */
+.tier,
+.tier[data-t="4"],
+.tier.on,
+.tier[data-t="4"].on{
+  background:#fff;
+  min-height:0;
+  margin:0 0 4px;
+  padding:8px 10px;
+  border:1px solid transparent;
+  border-radius:4px;
+  box-shadow:none;
+  border-color:transparent;
+}
+.tier{border-color:transparent}
+.tier[data-t="4"]{border-color:transparent;margin-top:0}
+.tier.on,
+.tier[data-t="4"].on{
+  border-color:var(--ink);
+  box-shadow:none;
+  background:#fff;
+}
+.tier .tb{gap:4px}
+.tier .tb b{font-size:15px;font-weight:500;letter-spacing:-.01em;line-height:1.25}
+.tier .tb small{font-size:12px;line-height:1.35;color:var(--mute);font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.tier .swatch{display:none}
+.tier .swatch img{width:14px;height:26px}
+.tier .swatch img.balm{width:16px;height:26px;border-radius:0;box-shadow:0 0 0 1px var(--line)}
+.tier .pr{gap:0 6px;flex-direction:row;flex-wrap:wrap;justify-content:flex-end;align-items:baseline;width:auto;max-width:108px}
+.tier .pr s{display:inline;margin:0}
+.tier br.only-m{display:none}.tier .desk-dot{display:inline}
+.tier .pr b{font-size:22px;font-weight:500;letter-spacing:-.03em;line-height:1}
+.tier .pr s{font-size:12px;font-weight:400}
+.tier .pr .sv{display:block;width:100%;text-align:right;margin:2px 0 0;font-size:11px;font-weight:500;color:var(--accent);background:none;padding:0;border-radius:0}
+.tier .pt{display:block;width:100%;text-align:right;margin:0;font-size:11px;font-weight:400}
+.tier .rb{width:16px;height:16px}
+.pop,.pop4{position:absolute;
+  top:10px;right:12px;left:auto;
+  display:block;
+  margin:0;
+  background:none;
+  color:var(--mute);
+  box-shadow:none;
+  border:0;
+  padding:0;
+  font-size:10px;
+  font-weight:500;
+  letter-spacing:.12em;
+  line-height:1;
+  text-transform:uppercase;
+  white-space:nowrap;
+}
+
+/* Rectangular CTA, price-friendly, not a candy pill */
+.cta,.sticky .cta,.final .cta,#cf .cta{
+  border-radius:4px;
+  background:#1A1A1A;
+  color:#fff;
+  font-weight:550;
+  font-size:15px;
+  letter-spacing:.02em;
+  min-height:52px;
+}
+#buy .cta,.offer .cta{margin-top:12px}
+.cta:active{background:#111}
+.urgent{margin:10px 0 0;font-size:12px;line-height:1.4;color:var(--mute);text-align:left;letter-spacing:0}
+.trust{margin:12px 0 0;justify-content:flex-start;text-align:left}
+
+/* Proof: film strip without ★ pills */
+.proof{margin:20px 0 0}
+.pics button{border-radius:0}
+.pics button:after{display:none}
+.pscore{font-weight:500}
+
+/* A simpler morning — typographic, more air */
+.swap{padding:48px 0;background:#fff}
+.swap h2{font-size:clamp(28px,7.5vw,40px);margin:0 0 24px;letter-spacing:-.02em}
+.swap ul{border-top:1px solid var(--line)}
+.swap li{padding:18px 0;gap:20px}
+.swap li span{font-size:15px;font-weight:400}
+.swap li b{font-size:15px;font-weight:500;letter-spacing:-.01em;font-family:Inter,system-ui,sans-serif}
+
+/* Flatten boxed icon kits into type */
+.uses .ico,.whyuses .ico{display:none}
+.uses,.whyuses{gap:0 24px}
+.uses div,.whyuses div{
+  background:none!important;
+  border:0!important;
+  border-radius:0!important;
+  text-align:left!important;
+  padding:12px 0!important;
+  border-bottom:1px solid var(--line)!important;
+}
+.nat svg{display:none}
+.nat div,.nat > div{
+  background:none!important;
+  border:0!important;
+  border-radius:0!important;
+  padding:12px 0!important;
+  border-bottom:1px solid var(--line)!important;
+  text-align:left!important;
+}
+.facts div,.attrs div,.steps div,.qa li,.ingc>div,.never,.gua,.fam,.recap,.wyg,.left,.tots,.badges li{
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:4px;
+  background-image:none;
+}
+.steps i{border-radius:4px}
+.rv{background:#fff;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:22px 0}
+.chips button{border-radius:4px}
+.chips button.on{border-radius:4px}
+
+/* Section heads in the display face; drop the template eyebrow colour shout */
+.eyebrow{font-family:Inter,system-ui,sans-serif;font-weight:500;letter-spacing:.14em;font-size:11px;color:var(--mute);text-transform:uppercase}
+section h2{font-size:clamp(28px,7.2vw,40px)}
+#shades,section.s-sand,#why{background:#fff;background-image:none;margin:0;border-radius:0}
+#why{background:var(--tint)}
+.final{background:#fff;border-radius:0;background-image:none;padding:48px 20px}
+.sticky{background:rgba(255,255,255,.97)}
+.sticky .cta{border-radius:4px}
+
+@media (min-width:900px){
+  .hero-inset{left:24px;bottom:24px;width:112px;height:112px}
+  .hero h1{margin-top:0;font-size:52px}
+}
+
+/* r20 final offer typography */
+.pop,.pop4,.pop1{display:none!important}
+.offer .tier,.tier[data-t="1"],.tier[data-t="4"]{
+  margin-top:0;margin-bottom:4px;background:transparent;box-shadow:none;
+}
+.offer .tier.on{background:transparent;box-shadow:none}
+.tier .tb small{
+  white-space:normal;
+  overflow:visible;
+  text-overflow:unset;
+  display:block;
+  max-width:100%;
+  line-height:1.3;
+}
+.hero .slide{aspect-ratio:390/354}
+
+@media (max-width:360px){
+  .hero .slide{aspect-ratio:360/308}
+  .hero h1{margin-top:12px}
+}
+
+/* r20 flatten leftover DIY chrome */
+.xmas{border:0;background:none;box-shadow:none;padding:12px 0 4px;margin:16px 0 0;border-radius:0;gap:0;align-items:flex-start}
+.xmas .ic,.xmas svg{display:none!important}
+.xmas span{font-size:14px;line-height:1.4;color:var(--ink);font-weight:400}
+.xmas b{font-weight:550}
+
+details.sh,.sg .sh{border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;box-shadow:none;padding:0;margin:0}
+.sg{gap:0}
+.sh summary{padding:16px 0;align-items:center;border-radius:0}
+.sh .sw{border-radius:0;background:transparent!important;width:40px;height:auto}
+.sh .sw img{width:40px;height:auto}
+.sh .use{margin-top:4px}
+.sh .use span{display:inline;background:none;border:0;border-radius:0;padding:0;margin:0;font-size:11px;font-weight:500;letter-spacing:.04em;text-transform:none;color:var(--mute);line-height:1.3}
+.sh .use span+span::before{content:" · ";color:var(--mute)}
+.sh summary::after,.sh summary::-webkit-details-marker{background:none;border:0;box-shadow:none;width:auto;height:auto;border-radius:0;color:var(--mute);font-weight:400}
+
+.attrs{gap:0;background:none;border:0;margin-top:8px}
+.attrs>div{border:0;border-top:1px solid var(--line);border-radius:0;background:none;box-shadow:none;padding:16px 16px 16px 0}
+.attrs>div:nth-child(odd){padding-right:16px}
+.attrs>div:nth-child(1),.attrs>div:nth-child(2){border-top:0}
+
+.sizeg .facts,.facts{gap:0;background:none;border:0}
+.facts>div{border:0;border-right:1px solid var(--line);border-radius:0;background:none;box-shadow:none;padding:4px 16px 4px 0;text-align:left}
+.facts>div:last-child{border-right:0;padding-right:0}
+
+details.full summary,button.more,.more,#moreRv{
+  border-radius:4px!important;
+  background:#fff;
+  box-shadow:none;
+}
+.chips{gap:0;border-bottom:1px solid var(--line);padding:0}
+.chips button{
+  border:0!important;
+  background:none!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  padding:10px 12px 10px 0;
+  margin:0 16px 0 0;
+  font-weight:500;
+  font-size:13px;
+  color:var(--mute);
+}
+.chips button.on{
+  background:none!important;
+  color:var(--ink)!important;
+  box-shadow:inset 0 -1px 0 var(--ink)!important;
+}
+
+.hwfeat .vid, .vid{
+  border-radius:4px;
+  overflow:hidden;
+}
+.hwfeat .vid video,.vid video{border-radius:4px}
+
+.sizeg figure,.sizeg img{border-radius:0}
+#reviews .rv img, .rv img{border-radius:4px}
+
+.final .cta,.sticky .cta{border-radius:4px}
+
+/* r20 leftover chrome 2 */
+.founder.card,.promg .card,.promg .founder{
+  border:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  border-radius:0!important;
+  padding-left:0!important;
+  padding-right:0!important;
+}
+.sizeg figure,.sizeg img,#size img,#size figure{
+  border-radius:0!important;
+}
+.hwfeat .vid,.hwfeat .vid video,.vid, .vid video{
+  border-radius:4px!important;
+}
+details.full{
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  border:0!important;
+  border-top:1px solid var(--line)!important;
+  padding:0!important;
+}
+details.full>summary{
+  border-radius:0!important;
+  box-shadow:none!important;
+  background:transparent!important;
+  padding:16px 0!important;
+}
+details.full>summary::after{
+  background:none!important;
+  border:0!important;
+  box-shadow:none!important;
+  border-radius:0!important;
+  width:auto!important;
+  height:auto!important;
+  line-height:1!important;
+  font-size:22px!important;
+  font-weight:400!important;
+  color:var(--ink)!important;
+}
+.chips{padding-left:0;margin-left:0;overflow:visible}
+.chips button:first-child{margin-left:0;padding-left:0}
 </style>
 </head>
 <body>
@@ -972,9 +1287,13 @@ footer{background:transparent;color:var(--mute);border-top:1px solid var(--line)
   var ss=c.srcset?' srcset="'+c.srcset+'" sizes="(max-width:560px) 100vw, 560px"':'';
   var alt=(c.alt||'The 3 open tins: Hazelnut, Fallen Leaves and Raspberry Kiss').replace(/"/g,'&quot;');
   var chip=c.chip||'3 full-size tins · 7 g each';
-  document.write('<img id="heroImg" src="'+src+'"'+ss+' width="800" height="800" alt="'+alt+'" fetchpriority="high"><span class="chip" id="heroChip">'+chip+'</span>');
+  var inset='';
+  if(!/pack-|hero-hand|hero-tins/.test(src)){
+    inset='<img class="hero-inset" id="heroInset" src="a/pack-800.webp" srcset="a/pack-500.webp 500w, a/pack-800.webp 800w" sizes="88px" width="88" height="88" alt="The 3 open tins: Hazelnut, Fallen Leaves and Raspberry Kiss">';
+  }
+  document.write('<img id="heroImg" src="'+src+'"'+ss+' width="800" height="800" alt="'+alt+'" fetchpriority="high">'+inset+'<span class="chip" id="heroChip">'+chip+'</span>');
 })();
-</script><noscript><img src="a/pack-800.webp" srcset="a/pack-500.webp 500w, a/pack-800.webp 800w" sizes="(max-width:560px) 100vw, 560px" width="800" height="800" alt="The 3 open tins: Hazelnut, Fallen Leaves and Raspberry Kiss" fetchpriority="high"><span class="chip">3 full-size tins · 7 g each</span></noscript></div>
+</script><noscript><img src="a/face-blonde.webp" width="800" height="800" alt="Soft colour on cheeks, lids and lips" fetchpriority="high"><img class="hero-inset" src="a/pack-800.webp" width="88" height="88" alt="The 3 open tins: Hazelnut, Fallen Leaves and Raspberry Kiss"></noscript></div>
       <div class="slide"><img data-lsrc="a/guarantee-gallery.webp" data-lsrcset="a/guarantee-gallery-800.webp 800w, a/guarantee-gallery.webp 1200w" sizes="(max-width:560px) 100vw, 560px" width="1200" height="900" loading="lazy" alt="30-day guarantee. Not happy with your order? Email us. We will work to make it right. Email hello@naturallywyld.ca. Covers up to 2 items on a first order." style="object-fit:contain;background:#fff" fetchpriority="low"></div>
       <div class="slide"><img data-lsrc="a/pack-800.webp" data-lsrcset="a/pack-500.webp 500w, a/pack-800.webp 800w" sizes="(max-width:560px) 100vw, 560px" width="800" height="800" loading="lazy" alt="The 3 open tins: Hazelnut, Fallen Leaves and Raspberry Kiss" fetchpriority="low"><span class="chip">3 full-size tins · 7 g each</span></div>
       <div class="slide"><img data-lsrc="a/swatch-arm-800.webp" width="800" height="800" loading="lazy" alt="Arm swatches of the cream shades" fetchpriority="low"><span class="chip">Light colour you can build up</span></div>
@@ -1017,7 +1336,7 @@ footer{background:transparent;color:var(--mute);border-top:1px solid var(--line)
         <span class="pr"><b>$50</b><s>$149.70</s><em class="sv">Save $99.70</em></span></label>
       -->
       <!-- TODO-4TIN resolved: Devon OK'd the $10 Terracotta Sunset variant 49513723461889 for the 4-tin (Nov 30). Read-only checkout check Nov 30 (no order placed): tester $90 - $60 "Tester Pack LP Intro" = $30, Terracotta $10, Holiday Spice balm FREE, shipping $12 -> FREE (MMC FREESHIP), subtotal $40, + tax (AB GST $2) = $42. -->
-      <label class="tier" data-t="4"><!-- Round 11c: old tag "Add a 4th colour for $10 + get a free lip balm" replaced by "Best value" (balm stays in the FREE GIFT row) --><span class="pop pop4">★ Best value</span><input type="radio" name="tier" value="4"><span class="rb"></span>
+      <label class="tier" data-t="4"><!-- Round 11c: old tag "Add a 4th colour for $10 + get a free lip balm" replaced by "Best value" (balm stays in the FREE GIFT row) --><input type="radio" name="tier" value="4"><span class="rb"></span>
         <span class="tb"><b>4 colours + free balm</b>
           <span class="swatch" aria-hidden="true"><img src="a/tin-hz-t.webp" alt="" width="20" height="37" fetchpriority="low"><img src="a/tin-fl-t.webp" alt="" width="20" height="37" fetchpriority="low"><img src="a/tin-rk-t.webp" alt="" width="20" height="37" fetchpriority="low"><img src="a/tin-ts-t.webp" alt="" width="20" height="37" fetchpriority="low"><img class="balm" src="a/balm-label.webp" alt="" width="22" height="37" fetchpriority="low"></span>
           <small>Adds Terracotta Sunset<span class="desk-dot"> · </span><br class="only-m">7 g · free balm</small></span>
@@ -1236,7 +1555,7 @@ footer{background:transparent;color:var(--mute);border-top:1px solid var(--line)
 
 <div class="sticky" id="sticky" aria-hidden="true"><div class="in">
   <div><b id="sName">3 colours</b><!-- TODO-RATING resolved (see hero) --><small><span class="stars">★★★★★</span> 4.9 · 436+ reviews</small></div>
-  <a class="cta" id="cta3" href="https://naturallywyld.ca/cart/46636732252417:1?checkout">$30 · Get it →</a>
+  <a class="cta" id="cta3" href="https://naturallywyld.ca/cart/46636732252417:1?checkout" tabindex="-1">$30 · Get it →</a>
 </div></div>
 
 <dialog id="cf" aria-labelledby="cfH"><button class="x" type="button" aria-label="Close">×</button>
@@ -1304,7 +1623,7 @@ $$(".navb").forEach(function(b){b.onclick=function(){go(cur()+ +b.dataset.step)}
 // sticky CTA whenever the main CTA is off screen
 var st=$("#sticky");
 if("IntersectionObserver" in window){
- var vis={};var so=new IntersectionObserver(function(es){es.forEach(function(e){vis[e.target.id]=e.isIntersecting});var hide=vis.cta||vis.buy;st.classList.toggle("show",!hide);st.setAttribute("aria-hidden",hide)});so.observe(cta);so.observe($("#buy"));
+ var vis={};var so=new IntersectionObserver(function(es){es.forEach(function(e){vis[e.target.id]=e.isIntersecting});var hide=vis.cta||vis.buy;st.classList.toggle("show",!hide);st.setAttribute("aria-hidden",hide);var sc=$("#cta3");if(sc){if(hide)sc.setAttribute("tabindex","-1");else sc.removeAttribute("tabindex")}});so.observe(cta);so.observe($("#buy"));
  var vo=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){if(v.dataset.poster){v.poster=v.dataset.poster;v.removeAttribute("data-poster")}if(!v.src&&v.dataset.src){v.src=v.dataset.src}if(!v.dataset.user){var p=v.play();p&&p.catch&&p.catch(function(){})}}else{v.pause()}})},{rootMargin:"300px"});
  $$("video[data-src]:not([data-tap])").forEach(function(v){vo.observe(v)});
 }else{st.classList.add("show");$$("video[data-src]").forEach(function(v){if(v.dataset.poster)v.poster=v.dataset.poster;v.src=v.dataset.src})}
@@ -1363,7 +1682,7 @@ addEventListener("load",function(){setTimeout(function(){var s=document.createEl
  window.nwClarity={set:ct,event:ce,live:live};
  if(!live)return;
  (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,"clarity","script","xd8w4v25p5");
- ct("lp_version","challenger-r19");
+ ct("lp_version","challenger-r20");
  ct("lp_angle",(window.__NW&&window.__NW.k)||"default");
  ct("pack","3tin");
  function pk(){var o=document.querySelector(".tier.on");return o&&o.dataset.t=="4"?"4tin":"3tin"}
