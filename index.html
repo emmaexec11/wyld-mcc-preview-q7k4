@@ -564,6 +564,13 @@ dialog{border-radius:22px}
 .pop4{background:var(--sage);color:#fff}
 .tier[data-t="1"]{margin-top:14px}
 .tier[data-t="4"]{margin-top:16px}
+/* round 11c-2: 4-tin card is the stronger card */
+.pop4{background:var(--accent);color:#fff;font-weight:700;font-size:11px;line-height:22px;padding:0 12px;top:-12px;box-shadow:0 2px 6px rgba(138,58,63,.25)}
+.tier[data-t="1"]{margin-top:0}
+.tier[data-t="4"]{background:var(--blush);border-color:#d9b9ae;margin-top:18px}
+.tier[data-t="4"].on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.tier[data-t="4"] .gift{border-top-color:#e2c8bf}
+.tier[data-t="4"] .gift .gi{background:#fff}
 </style>
 </head>
 <body>
@@ -618,7 +625,7 @@ dialog{border-radius:22px}
     <!-- TODO-A3: crossed-out prices need price history proof before live -->
     <div class="offer">
       <h3>Pick your set</h3>
-      <label class="tier on" data-t="1"><!-- Round 11c: "Most popular" is true: tester pack is the top seller (~2,760 orders in 30 days, Devon Nov 30) --><span class="pop pop1">Most popular</span><input type="radio" name="tier" value="1" checked><span class="rb"></span>
+      <label class="tier on" data-t="1"><!-- Round 11c: no badge on the 3-tin card (Devon Nov 30: make the upsell the stand-out) --><input type="radio" name="tier" value="1" checked><span class="rb"></span>
         <span class="tb"><b>Tester pack · 3 tins</b>
           <span class="mt"><img src="a/tin-hz-t.webp" alt="" width="15" height="28"><img src="a/tin-fl-t.webp" alt="" width="15" height="28"><img src="a/tin-rk-t.webp" alt="" width="15" height="28"><small>Hazelnut, Fallen Leaves, Raspberry Kiss</small></span>
           <span class="ut">$10 a tin</span></span>
@@ -631,7 +638,7 @@ dialog{border-radius:22px}
         <span class="pr"><b>$50</b><s>$149.70</s><em class="sv">Save $99.70</em></span></label>
       -->
       <!-- TODO-4TIN resolved: Devon OK'd the $10 Terracotta Sunset variant 49513723461889 for the 4-tin (Nov 30). Read-only checkout check Nov 30 (no order placed): tester $90 - $60 "Tester Pack LP Intro" = $30, Terracotta $10, Holiday Spice balm FREE, shipping $12 -> FREE (MMC FREESHIP), subtotal $40, + tax (AB GST $2) = $42. -->
-      <label class="tier" data-t="4"><!-- Round 11c: old tag "Add a 4th colour for $10 + get a free lip balm" replaced by "Best value" (balm stays in the FREE GIFT row) --><span class="pop pop4">Best value</span><input type="radio" name="tier" value="4"><span class="rb"></span>
+      <label class="tier" data-t="4"><!-- Round 11c: old tag "Add a 4th colour for $10 + get a free lip balm" replaced by "Best value" (balm stays in the FREE GIFT row) --><span class="pop pop4">★ Best value</span><input type="radio" name="tier" value="4"><span class="rb"></span>
         <span class="tb"><b>4 tins</b>
           <span class="mt"><img src="a/tin-hz-t.webp" alt="" width="15" height="28"><img src="a/tin-fl-t.webp" alt="" width="15" height="28"><img src="a/tin-rk-t.webp" alt="" width="15" height="28"><img src="a/tin-ts-t.webp" alt="" width="15" height="28"><small>The 3 shades + Terracotta Sunset</small></span>
           <span class="ut">Just $10 more for a 4th colour</span></span>
