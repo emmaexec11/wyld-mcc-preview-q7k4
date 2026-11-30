@@ -1248,6 +1248,29 @@ details.full>summary::after{
 }
 .chips{padding-left:0;margin-left:0;overflow:visible}
 .chips button:first-child{margin-left:0;padding-left:0}
+
+/* r20b: typographic Best value on the 4-colour row only */
+.tier .tb .best{
+  display:block;
+  position:static;
+  margin:0 0 3px;
+  padding:0;
+  background:none;
+  border:0;
+  box-shadow:none;
+  color:var(--accent);
+  font-size:10px;
+  font-weight:500;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  line-height:1;
+  white-space:nowrap;
+}
+/* room for the 10px label so the button stays in 844 */
+.hero .slide{aspect-ratio:390/340}
+@media (max-width:360px){
+  .hero .slide{aspect-ratio:360/294}
+}
 </style>
 </head>
 <body>
@@ -1337,7 +1360,7 @@ details.full>summary::after{
       -->
       <!-- TODO-4TIN resolved: Devon OK'd the $10 Terracotta Sunset variant 49513723461889 for the 4-tin (Nov 30). Read-only checkout check Nov 30 (no order placed): tester $90 - $60 "Tester Pack LP Intro" = $30, Terracotta $10, Holiday Spice balm FREE, shipping $12 -> FREE (MMC FREESHIP), subtotal $40, + tax (AB GST $2) = $42. -->
       <label class="tier" data-t="4"><!-- Round 11c: old tag "Add a 4th colour for $10 + get a free lip balm" replaced by "Best value" (balm stays in the FREE GIFT row) --><input type="radio" name="tier" value="4"><span class="rb"></span>
-        <span class="tb"><b>4 colours + free balm</b>
+        <span class="tb"><span class="best">Best value</span><b>4 colours + free balm</b>
           <span class="swatch" aria-hidden="true"><img src="a/tin-hz-t.webp" alt="" width="20" height="37" fetchpriority="low"><img src="a/tin-fl-t.webp" alt="" width="20" height="37" fetchpriority="low"><img src="a/tin-rk-t.webp" alt="" width="20" height="37" fetchpriority="low"><img src="a/tin-ts-t.webp" alt="" width="20" height="37" fetchpriority="low"><img class="balm" src="a/balm-label.webp" alt="" width="22" height="37" fetchpriority="low"></span>
           <small>Adds Terracotta Sunset<span class="desk-dot"> · </span><br class="only-m">7 g · free balm</small></span>
         <span class="pr"><b>$40</b><s>$99.80</s><em class="sv">Save $71.80</em><i class="pt">incl. free shipping</i></span>
@@ -1682,7 +1705,7 @@ addEventListener("load",function(){setTimeout(function(){var s=document.createEl
  window.nwClarity={set:ct,event:ce,live:live};
  if(!live)return;
  (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,"clarity","script","xd8w4v25p5");
- ct("lp_version","challenger-r20");
+ ct("lp_version","challenger-r20b");
  ct("lp_angle",(window.__NW&&window.__NW.k)||"default");
  ct("pack","3tin");
  function pk(){var o=document.querySelector(".tier.on");return o&&o.dataset.t=="4"?"4tin":"3tin"}
