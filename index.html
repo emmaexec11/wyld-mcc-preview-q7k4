@@ -1439,6 +1439,129 @@ h2 em{
   display:block;
   margin-bottom:4px;
 }
+
+/* r22: punchier savings, stronger urgency, varied section rhythm */
+.tier .pr .sv,.pr .sv,.sv{
+  display:block;
+  width:100%;
+  text-align:right;
+  margin:3px 0 0;
+  font-family:"Instrument Serif",Georgia,serif;
+  font-size:16px;
+  font-weight:400;
+  font-style:italic;
+  line-height:1.15;
+  letter-spacing:-.02em;
+  color:var(--accent);
+  background:none;
+  padding:0;
+  border-radius:0;
+  white-space:nowrap;
+}
+.offer .pr,.tier .pr,.pr{max-width:124px}
+.tier[data-t="4"] .tb b{white-space:nowrap}
+
+.urgent{
+  margin:10px 0 0;
+  font-size:13px;
+  line-height:1.4;
+  color:var(--ink);
+  font-weight:500;
+  text-align:left;
+  letter-spacing:0;
+}
+.hero .slide{aspect-ratio:390/318}
+@media (max-width:360px){
+  .hero .slide{aspect-ratio:360/278}
+}
+.offer{margin-top:14px}
+#buy .cta,.offer .cta{margin-top:10px}
+
+.priceband{
+  background:var(--accent);
+  color:#fff;
+  padding:48px 20px;
+  text-align:center;
+}
+.priceband .wrap{max-width:640px;margin:0 auto}
+.pb-kicker{
+  margin:0 0 12px;
+  font-size:11px;
+  font-weight:500;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:#F3E6EA;
+}
+.pb-eq{
+  margin:0;
+  font-family:"Instrument Serif",Georgia,serif;
+  font-weight:400;
+  letter-spacing:-.03em;
+  line-height:1;
+  display:flex;
+  align-items:baseline;
+  justify-content:center;
+  gap:14px;
+  flex-wrap:wrap;
+}
+.pb-eq s{
+  font-size:28px;
+  color:#F3E6EA;
+  text-decoration:line-through;
+  text-decoration-thickness:1px;
+  opacity:.9;
+}
+.pb-eq span{font-size:28px;color:#F3E6EA;font-style:normal}
+.pb-eq b{
+  font-size:56px;
+  font-weight:400;
+  color:#fff;
+  font-family:"Instrument Serif",Georgia,serif;
+}
+.pb-note{
+  margin:16px 0 0;
+  font-size:14px;
+  line-height:1.4;
+  color:#F3E6EA;
+  font-weight:400;
+}
+
+.pullquote{
+  background:#F3E6EA;
+  padding:48px 20px;
+}
+.pullquote blockquote{margin:0;max-width:640px}
+.pullquote p{
+  margin:0;
+  font-family:"Instrument Serif",Georgia,serif;
+  font-style:italic;
+  font-size:28px;
+  line-height:1.25;
+  letter-spacing:-.02em;
+  color:var(--accent);
+  font-weight:400;
+}
+.pullquote footer{
+  margin:16px 0 0;
+  font-size:12px;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  color:var(--ink);
+  font-style:normal;
+  font-weight:500;
+}
+
+#howto.s-tint{background:var(--tint)}
+.final{text-align:center;background:transparent;background-image:none;border-radius:0}
+.pullquote blockquote{border:0;padding:0;margin:0;max-width:640px}
+@media (min-width:720px){
+  .priceband{padding:64px 24px}
+  .pb-eq b{font-size:72px}
+  .pb-eq s,.pb-eq span{font-size:36px}
+  .pullquote{padding:64px 24px}
+  .pullquote p{font-size:36px}
+}
+
 </style>
 </head>
 <body>
@@ -1586,7 +1709,7 @@ h2 em{
     </figure>
     <figure>
       <img data-src="a/r21-pack.webp" alt="Three open Multi-Colour Cream tins: Hazelnut, Fallen Leaves and Raspberry Kiss" width="540" height="540" loading="lazy" fetchpriority="low">
-      <figcaption>One tin for all three</figcaption>
+      <figcaption>3 tins, your whole face</figcaption>
     </figure>
   </div>
   <div class="uses3">
@@ -1609,7 +1732,7 @@ h2 em{
 </div></section>
 
 <!-- 5. HOW TO USE (round 13/14): Nev's how-to video + 3 steps, moved above Why so the clip is visible on the first scroll. Customer clips stay in the proof strip (no repeats). -->
-<section class="lazy anchor" id="howto"><div class="wrap">
+<section class="lazy anchor s-tint" id="howto"><div class="wrap">
   <div class="head">
     <h2>How to <em>wear it</em></h2>
     <p class="lede">Use your finger. Done in 60 seconds.</p>
@@ -1653,6 +1776,15 @@ h2 em{
     </div>
   </div>
 </div></section>
+
+<!-- r22: typographic price comparison, honest intro price + shipping-inclusive save -->
+<section class="priceband" aria-label="Intro price">
+  <div class="wrap">
+    <p class="pb-kicker">The intro price</p>
+    <p class="pb-eq"><s>$74.85</s> <span aria-hidden="true">→</span> <b>$30</b></p>
+    <p class="pb-note">3 colours. Save $56.85 incl. free shipping.</p>
+  </div>
+</section>
 
 <!-- 2. WHAT'S IN IT (r16): merged the old Why table and the Ingredients chips. One idea, icon rows first; details hold the chips, the compare table, and the full list. -->
 <!-- TODO-INCI: facts use only ingredients that appear on BOTH the page list and the draft tin label (beet root, bilberry, mica, iron oxides, shea, jojoba, castor, bayberry wax, candelilla). Dad's final INCI is still pending; raspberry powder / sunflower lecithin are on the page list but not on the draft label. -->
@@ -1705,6 +1837,16 @@ h2 em{
   </details>
 </div></section>
 
+<!-- r22: one real review, given its own coloured moment -->
+<section class="pullquote" aria-label="A review">
+  <div class="wrap">
+    <blockquote>
+      <p>So easy to use, lasts all day on my eyes, subtle but beautiful.</p>
+      <footer>Peggy · Verified buyer</footer>
+    </blockquote>
+  </div>
+</section>
+
 <!-- 7. REVIEWS: job = answer "will it work for me?" with real words -->
 <section class="lazy anchor" id="reviews"><div class="wrap">
   <div class="head">
@@ -1741,7 +1883,7 @@ h2 em{
 <!-- 9. COMPARE: merged into the "Why this, not regular makeup" section in round 7 (old markup in index-r6.html) -->
 
 <!-- 10. PROMISE: job = who makes it + the guarantee (wording kept as-is) -->
-<section class="lazy"><div class="wrap promw">
+<section class="lazy s-tint"><div class="wrap promw">
   <div class="head">
     <h2>Made in <em>Kelowna</em></h2>
     <p class="lede">Hand-poured by our family, in small batches.</p>
@@ -1767,7 +1909,7 @@ h2 em{
 </div></section>
 
 <!-- 12. FINAL CTA: job = repeat the offer and close -->
-<section class="lazy"><div class="wrap">
+<section class="lazy s-tint"><div class="wrap">
   <div class="final">
     <h2>Try <em>3 colours</em> for $30</h2>
     <p class="trust final-trust">Plant colour · Free balm with 4 colours · Free shipping</p>
@@ -1910,7 +2052,7 @@ addEventListener("load",function(){setTimeout(function(){var s=document.createEl
  window.nwClarity={set:ct,event:ce,live:live};
  if(!live)return;
  (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,"clarity","script","xd8w4v25p5");
- ct("lp_version","challenger-r21");
+ ct("lp_version","challenger-r22");
  ct("lp_angle",(window.__NW&&window.__NW.k)||"default");
  ct("pack","3tin");
  function pk(){var o=document.querySelector(".tier.on");return o&&o.dataset.t=="4"?"4tin":"3tin"}
