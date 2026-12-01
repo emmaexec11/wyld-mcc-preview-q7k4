@@ -144,7 +144,7 @@
         '<div class="nwex-grid" id="nwex-grid"></div>'+
         '<button class="nwex-cta" id="nwex-cta" type="button">Get the bestseller pack — $30</button>'+
         '<p class="nwex-note">Free shipping · Ships in 2–5 business days</p>'+
-        '<a class="nwex-aov" id="nwex-aov" href="#buy">Want a 4th colour? Add one for $10 and get a free lip balm.<span>Holiday Spice lip balm, with the $40 set of 4 tins</span></a>'+
+        '<a class="nwex-aov" id="nwex-aov" href="#buy">Want 5 colours + a free balm? It is $50, with free shipping.<span>Holiday Spice lip balm, with the $50 set of 5 colours</span></a>'+
         '<button class="nwex-mail-toggle" id="nwex-mail-toggle" type="button">Not ready? Email me a link.</button>'+
         '<div class="nwex-mail" id="nwex-mail" hidden>'+
           // TODO: wire this form to a Klaviyo list after Devon OKs. Do not connect live from the preview.
