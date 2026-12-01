@@ -143,7 +143,6 @@
         '<p class="nwex-hint" id="nwex-hint">The bestsellers are picked for you. Tap a tin to swap it.</p>'+
         '<div class="nwex-grid" id="nwex-grid"></div>'+
         '<button class="nwex-cta" id="nwex-cta" type="button">Get the bestseller pack — $30</button>'+
-        '<p class="nwex-note">Free shipping · Ships in 2–5 business days</p>'+
         '<a class="nwex-aov" id="nwex-aov" href="#buy">Want 5 colours + a free balm? It is $50, with free shipping.<span>Holiday Spice lip balm, with the $50 set of 5 colours</span></a>'+
         '<button class="nwex-mail-toggle" id="nwex-mail-toggle" type="button">Not ready? Email me a link.</button>'+
         '<div class="nwex-mail" id="nwex-mail" hidden>'+
