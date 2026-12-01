@@ -1562,6 +1562,133 @@ h2 em{
   .pullquote p{font-size:36px}
 }
 
+
+/* r22b: richer offer rows, tins visible, gift chip, trust icons, urgency in fold */
+.tier .specs{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:4px;
+  margin:4px 0 0;
+}
+.tier .specs .swatch, #buy .specs .swatch{
+  margin:0;
+  flex:none;
+}
+.tier .specs small{
+  margin:0;
+  width:100%;
+  line-height:1.3;
+  white-space:normal;
+}
+label.tier[data-t="4"] .specs small{white-space:nowrap}
+#buy .swatch, .tier .swatch, .swatch{
+  display:flex;
+  align-items:flex-end;
+  gap:3px;
+  margin:0;
+  padding:0;
+  background:none;
+}
+#buy .swatch img, .tier .swatch img, .swatch img{
+  display:block;
+  width:16px;
+  height:30px;
+  object-fit:contain;
+  background:transparent;
+  border-radius:0;
+  box-shadow:none;
+}
+#buy .swatch img.balm, .swatch img.balm{display:none}
+
+.giftchip{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  margin:4px 0 0;
+  padding:4px 8px 4px 6px;
+  background:#F3E6EA;
+  color:var(--accent);
+  font-size:11px;
+  font-weight:500;
+  line-height:1.2;
+  letter-spacing:0;
+  border-radius:4px;
+  font-style:normal;
+  white-space:nowrap;
+}
+.giftchip .ic, .tier .giftchip .ic{
+  width:13px;
+  height:13px;
+  margin:0;
+  color:var(--accent);
+  background:transparent;
+  flex:none;
+  stroke:currentColor;
+  fill:none;
+  stroke-width:1.5;
+}
+
+.tier .pr .pt, .pt{
+  display:block;
+  width:100%;
+  text-align:right;
+  margin:2px 0 0;
+  font-size:11px;
+  font-weight:400;
+  font-style:normal;
+  color:var(--mute);
+  white-space:normal;
+  line-height:1.3;
+}
+
+.urgent{
+  margin:8px 0 0;
+  font-size:12px;
+  line-height:1.35;
+  color:var(--ink);
+  font-weight:500;
+  text-align:left;
+  letter-spacing:0;
+}
+
+.trust{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:8px;
+  margin:8px 0 0;
+  justify-content:flex-start;
+  text-align:left;
+  font-size:12px;
+  color:var(--mute);
+}
+.trust span{display:inline-flex;align-items:center;gap:5px}
+.trust .ic, .trust svg.ic{
+  width:15px;
+  height:15px;
+  margin:0;
+  color:var(--accent);
+  background:transparent;
+  flex:none;
+  stroke:currentColor;
+  fill:none;
+  stroke-width:1.5;
+}
+
+/* tighten first screen so urgency fits under the button in 844 */
+.hero .slide{aspect-ratio:390/250}
+@media (max-width:360px){
+  .hero .slide{aspect-ratio:360/208}
+}
+.hero h1{margin-top:10px}
+.hero h1 + p, .hero .sub{margin-top:6px}
+.hero .deal, .deal{margin-top:4px}
+.hero .clean, .clean{margin-top:4px}
+.hero .rate, .rate{margin-top:6px}
+.offer{margin-top:8px}
+#buy .cta, .offer .cta{margin-top:8px}
+
 </style>
 </head>
 <body>
@@ -1639,9 +1766,9 @@ h2 em{
       <h3 class="vh">Pick your set</h3>
       <label class="tier on" data-t="1"><!-- Round 11c: no badge on the 3-tin card (Devon Nov 30: make the upsell the stand-out) --><input type="radio" name="tier" value="1" checked><span class="rb"></span>
         <span class="tb"><b>3 colours</b>
-          <span class="swatch" aria-hidden="true"><img src="a/tin-hz-t.webp" alt="" width="20" height="37" fetchpriority="low"><img src="a/tin-fl-t.webp" alt="" width="20" height="37" fetchpriority="low"><img src="a/tin-rk-t.webp" alt="" width="20" height="37" fetchpriority="low"></span>
-          <small>Hazelnut, Fallen Leaves, Raspberry Kiss · 7 g</small></span>
-        <span class="pr"><b>$30</b><s>$74.85</s><em class="sv">Save $56.85</em><i class="pt">incl. free shipping</i></span>
+          <span class="specs"><span class="swatch" aria-hidden="true"><img src="a/tin-hz-t.webp" alt="" width="20" height="37" fetchpriority="low"><img src="a/tin-fl-t.webp" alt="" width="20" height="37" fetchpriority="low"><img src="a/tin-rk-t.webp" alt="" width="20" height="37" fetchpriority="low"></span>
+          <small>Hazelnut, Fallen Leaves, Raspberry Kiss · 7&nbsp;g</small></span></span>
+        <span class="pr"><b>$30</b><s>$74.85</s><em class="sv">Save $56.85</em><i class="pt">$10 a tin<br>incl. free shipping</i></span>
         <!-- VARIANT B (balm on every order): add a free-gift row here too -->
       </label>
       <!-- OLD 2-PACK OPTION (hidden in round 7, Devon asked for the 4-tin instead). To bring it back, un-comment and keep T[2] in the script.
@@ -1652,15 +1779,16 @@ h2 em{
       <!-- TODO-4TIN resolved: Devon OK'd the $10 Terracotta Sunset variant 49513723461889 for the 4-tin (Nov 30). Read-only checkout check Nov 30 (no order placed): tester $90 - $60 "Tester Pack LP Intro" = $30, Terracotta $10, Holiday Spice balm FREE, shipping $12 -> FREE (MMC FREESHIP), subtotal $40, + tax (AB GST $2) = $42. -->
       <label class="tier" data-t="4"><!-- Round 11c: old tag "Add a 4th colour for $10 + get a free lip balm" replaced by "Best value" (balm stays in the FREE GIFT row) --><input type="radio" name="tier" value="4"><span class="rb"></span>
         <span class="tb"><span class="best">Best value</span><b>4 colours + free balm</b>
-          <span class="swatch" aria-hidden="true"><img src="a/tin-hz-t.webp" alt="" width="20" height="37" fetchpriority="low"><img src="a/tin-fl-t.webp" alt="" width="20" height="37" fetchpriority="low"><img src="a/tin-rk-t.webp" alt="" width="20" height="37" fetchpriority="low"><img src="a/tin-ts-t.webp" alt="" width="20" height="37" fetchpriority="low"><img class="balm" src="a/balm-label.webp" alt="" width="22" height="37" fetchpriority="low"></span>
-          <small>Adds Terracotta Sunset<span class="desk-dot"> · </span><br class="only-m">7 g · free balm</small></span>
-        <span class="pr"><b>$40</b><s>$99.80</s><em class="sv">Save $71.80</em><i class="pt">incl. free shipping</i></span>
+          <span class="specs"><span class="swatch" aria-hidden="true"><img src="a/tin-hz-t.webp" alt="" width="20" height="37" fetchpriority="low"><img src="a/tin-fl-t.webp" alt="" width="20" height="37" fetchpriority="low"><img src="a/tin-rk-t.webp" alt="" width="20" height="37" fetchpriority="low"><img src="a/tin-ts-t.webp" alt="" width="20" height="37" fetchpriority="low"><img class="balm" src="a/balm-label.webp" alt="" width="22" height="37" fetchpriority="low"></span>
+          <small>Adds Terracotta Sunset</small></span>
+          <span class="giftchip"><svg class="ic" aria-hidden="true"><use href="#i-gift"/></svg>Free Holiday Spice lip balm</span></span>
+        <span class="pr"><b>$40</b><s>$99.80</s><em class="sv">Save $71.80</em><i class="pt">$10 a tin<br>incl. free shipping</i></span>
         <!-- Holiday Spice balm has no selling price in Shopify (LIP500, $0, unlisted), so no "$X value" is shown. Gift lives in the title + quiet line. -->
       </label>
       <a class="cta" id="cta" href="https://naturallywyld.ca/cart/46636732252417:1?checkout">Get 3 colours · $30</a>
       <!-- VARIANT B cart link (balm on every order): https://naturallywyld.ca/cart/46636732252417:1,51349960294657:1?checkout -->
-      <p class="urgent">$30 intro price. Free shipping. Free balm with 4 colours, while stock lasts.</p>
-      <p class="trust"><span>Free shipping</span><span aria-hidden="true">·</span><span><button class="linkbtn" type="button" data-open="faq-guarantee">30-day guarantee</button></span></p>
+      <p class="urgent">$30 intro price · Free shipping · Free balm while stock lasts</p>
+      <p class="trust"><span><svg class="ic" aria-hidden="true"><use href="#i-truck"/></svg>Free shipping</span><span aria-hidden="true">·</span><span><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg><button class="linkbtn" type="button" data-open="faq-guarantee">30-day guarantee</button></span></p>
       <!-- Round 12: real proof right under the button (moved up from the old "Real photos from buyers" section). Real Judge.me photos + quotes only. -->
       <div class="proof">
         <a class="pscore" href="#reviews"><b>Real buyers, real photos</b> <u>Read reviews</u></a>
@@ -2052,7 +2180,7 @@ addEventListener("load",function(){setTimeout(function(){var s=document.createEl
  window.nwClarity={set:ct,event:ce,live:live};
  if(!live)return;
  (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,"clarity","script","xd8w4v25p5");
- ct("lp_version","challenger-r22");
+ ct("lp_version","challenger-r22b");
  ct("lp_angle",(window.__NW&&window.__NW.k)||"default");
  ct("pack","3tin");
  function pk(){var o=document.querySelector(".tier.on");return o&&o.dataset.t=="4"?"4tin":"3tin"}
