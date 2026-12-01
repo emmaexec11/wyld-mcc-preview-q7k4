@@ -1271,6 +1271,174 @@ details.full>summary::after{
 @media (max-width:360px){
   .hero .slide{aspect-ratio:360/294}
 }
+
+/* r21: scannable graphics + section rhythm */
+h2 em{
+  font-style:italic;
+  font-weight:400;
+  color:var(--accent);
+  letter-spacing:-.02em;
+}
+.final h2 em{color:var(--accent)}
+
+.statsband{
+  background:#6B2D3C;
+  color:#fff;
+  padding:44px 20px;
+  margin:0;
+}
+.statsband ul{
+  list-style:none;
+  margin:0 auto;
+  padding:0;
+  max-width:880px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:32px 12px;
+  text-align:center;
+}
+.statsband li{margin:0}
+.statsband b{
+  display:block;
+  font-family:"Instrument Serif",Georgia,serif;
+  font-weight:400;
+  font-size:34px;
+  line-height:1;
+  letter-spacing:-.03em;
+  color:#fff;
+}
+.statsband span{
+  display:block;
+  margin-top:8px;
+  font-size:11px;
+  font-weight:500;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:#F3E6EA;
+  line-height:1.3;
+}
+@media (min-width:720px){
+  .statsband{padding:56px 24px}
+  .statsband ul{grid-template-columns:repeat(4,1fr);gap:24px}
+  .statsband b{font-size:40px}
+}
+
+.swap{padding:48px 0 40px}
+.swap h2{margin:0 0 20px}
+.ba{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+  margin:0;
+}
+.ba figure,.uses3-g figure{margin:0}
+.ba img,.uses3-g img{
+  width:100%;
+  height:auto;
+  aspect-ratio:1;
+  object-fit:cover;
+  display:block;
+  border-radius:0;
+  background:#F4F3F1;
+}
+.ba figcaption,.uses3-g figcaption{
+  margin:8px 0 0;
+  font-size:12px;
+  line-height:1.35;
+  font-weight:500;
+  color:var(--mute);
+  letter-spacing:.01em;
+}
+.uses3{margin-top:36px}
+.uses3-k{
+  font-family:"Instrument Serif",Georgia,serif;
+  font-size:22px;
+  line-height:1.2;
+  letter-spacing:-.02em;
+  margin:0 0 14px;
+  color:var(--ink);
+}
+.uses3-g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+
+.steps3{
+  list-style:none;
+  margin:28px 0 0;
+  padding:0;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px 8px;
+  text-align:center;
+}
+.steps3 li{margin:0;min-width:0}
+.steps3 .n{
+  display:block;
+  font-family:"Instrument Serif",Georgia,serif;
+  font-size:32px;
+  line-height:1;
+  font-weight:400;
+  color:var(--accent);
+  margin:0 0 8px;
+  letter-spacing:-.03em;
+}
+.steps3 b{
+  display:block;
+  font-size:14px;
+  font-weight:550;
+  letter-spacing:.02em;
+  color:var(--ink);
+}
+.steps3 small{
+  display:block;
+  margin-top:4px;
+  font-size:12px;
+  font-weight:400;
+  color:var(--mute);
+  line-height:1.3;
+}
+
+.s-tint{
+  background:#F4F3F1;
+  margin:0;
+  padding:48px 0;
+  border-radius:0;
+}
+.ingscan{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:16px 8px;
+  text-align:center;
+  margin:8px 0 20px;
+}
+.ingscan svg{
+  width:56px;
+  height:56px;
+  display:block;
+  margin:0 auto 10px;
+}
+.ingscan b{
+  display:block;
+  font-size:14px;
+  font-weight:550;
+  color:var(--ink);
+}
+.ingscan small{
+  display:block;
+  margin-top:3px;
+  font-size:12px;
+  color:var(--mute);
+  font-weight:400;
+}
+
+.sizeg .facts b,.facts b{
+  font-family:"Instrument Serif",Georgia,serif;
+  font-weight:400;
+  font-size:28px;
+  line-height:1;
+  letter-spacing:-.03em;
+  color:var(--ink);
+  display:block;
+  margin-bottom:4px;
+}
 </style>
 </head>
 <body>
@@ -1369,7 +1537,7 @@ details.full>summary::after{
       <a class="cta" id="cta" href="https://naturallywyld.ca/cart/46636732252417:1?checkout">Get 3 colours · $30</a>
       <!-- VARIANT B cart link (balm on every order): https://naturallywyld.ca/cart/46636732252417:1,51349960294657:1?checkout -->
       <p class="urgent">$30 intro price. Free shipping. Free balm with 4 colours, while stock lasts.</p>
-      <p class="trust"><span>24,000+ orders</span><span aria-hidden="true">·</span><span>Free shipping</span><span aria-hidden="true">·</span><span><button class="linkbtn" type="button" data-open="faq-guarantee">30-day guarantee</button></span></p>
+      <p class="trust"><span>Free shipping</span><span aria-hidden="true">·</span><span><button class="linkbtn" type="button" data-open="faq-guarantee">30-day guarantee</button></span></p>
       <!-- Round 12: real proof right under the button (moved up from the old "Real photos from buyers" section). Real Judge.me photos + quotes only. -->
       <div class="proof">
         <a class="pscore" href="#reviews"><b>Real buyers, real photos</b> <u>Read reviews</u></a>
@@ -1390,43 +1558,70 @@ details.full>summary::after{
           <figure><img data-src="a/rv-peggy-t.webp" alt="Peggy" width="40" height="40" loading="lazy" fetchpriority="low"><figcaption>“So easy to use, lasts all day on my eyes, subtle but beautiful.” <span>Peggy, verified buyer</span></figcaption></figure>
           <figure><img data-src="a/rv-kelsey-t.webp" alt="Kelsey E." width="40" height="40" loading="lazy" fetchpriority="low"><figcaption>“Color is subtle yet such a beautiful addition to a natural look.” <span>Kelsey E., verified buyer</span></figcaption></figure>
         </div>
-        <p class="hwlink">That pile of half-used makeup? You don’t need it.</p>
-      </div>
-      <!-- FLAG r16: "Ships in 2-5 business days" was removed from the first screen (the ship line is now a quiet “Free shipping · 30-day guarantee” trust row). It still appears in the exit popup. Devon (Nov 30) said shipping is about 2 weeks door to door. Do not change the popup wording until he confirms what "2-5 business days" covers. -->
-      <p class="xmas" id="xmas"><svg class="ic" aria-hidden="true"><use href="#i-gift"/></svg><span><b>Free balm with 4 colours</b>, while holiday stock lasts.</span></p>
-      <!-- r16: QA boxes and badge row were cut (they repeated the rating, the shades/size sections, the founder line and the FAQ). Checkout $90/$60 note now lives only in the check-order modal and the FAQ. -->
-      <!-- TODO-A3: confirm price history before live (ordinary-price test) -->
-      <p class="fine">A single 7 g tin is $24.95 on our site. That is $10 a tin in this pack. You save $44.85 on the tins plus $12 shipping, or $59.80 plus $12 with 4 colours. Tax is added at checkout.</p>
+        </div>
+      <!-- FLAG r16: shipping timing still only in the exit popup until Devon confirms 2-5 business days vs ~2 weeks door to door. -->
+      <!-- Savings math stays in the FAQ and check-order modal only (it repeated the offer). -->
     </div>
   </div>
 </div></section>
 
-<!-- r19: short pain-to-solution, high on the page. Claims already used on this page only. -->
-<section class="swap" id="swap"><div class="wrap">
-  <h2>A simpler morning</h2>
-  <ul>
-    <li><span>A bag of half-used makeup</span><b>One tin for lips, cheeks and eyes</b></li>
-    <li><span>Too many products at once</span><b>Done in 60 seconds</b></li>
-    <li><span>Not sure what is in your makeup</span><b>Colour from fruit, veg and minerals, made in Kelowna</b></li>
-  </ul>
+<section class="statsband" aria-label="At a glance">
+  <div class="wrap">
+    <ul>
+      <li><b>24,000+</b><span>orders</span></li>
+      <li><b>4.9★</b><span>436+ reviews</span></li>
+      <li><b>1 tin</b><span>= 3 uses</span></li>
+      <li><b>Kelowna</b><span>Made in B.C.</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- r21: visual before/after + 1 tin, 3 uses. Same claims as r19/r20, shown as pictures. -->
+<section class="swap lazy" id="swap"><div class="wrap">
+  <h2>A <em>simpler</em> morning</h2>
+  <div class="ba">
+    <figure>
+      <img data-src="a/r21-bag.webp" alt="A messy bag of half-used makeup" width="540" height="540" loading="lazy" fetchpriority="low">
+      <figcaption>A bag of half-used makeup</figcaption>
+    </figure>
+    <figure>
+      <img data-src="a/r21-pack.webp" alt="Three open Multi-Colour Cream tins: Hazelnut, Fallen Leaves and Raspberry Kiss" width="540" height="540" loading="lazy" fetchpriority="low">
+      <figcaption>One tin for all three</figcaption>
+    </figure>
+  </div>
+  <div class="uses3">
+    <p class="uses3-k">1 tin, 3 uses</p>
+    <div class="uses3-g">
+      <figure>
+        <img data-src="a/r21-use-lips.webp" alt="Colour on lips" width="400" height="400" loading="lazy" fetchpriority="low">
+        <figcaption>Lips</figcaption>
+      </figure>
+      <figure>
+        <img data-src="a/r21-use-cheeks.webp" alt="Colour on cheeks" width="400" height="400" loading="lazy" fetchpriority="low">
+        <figcaption>Cheeks</figcaption>
+      </figure>
+      <figure>
+        <img data-src="a/r21-use-eyes.webp" alt="Colour on eyelids" width="400" height="400" loading="lazy" fetchpriority="low">
+        <figcaption>Eyes</figcaption>
+      </figure>
+    </div>
+  </div>
 </div></section>
 
 <!-- 5. HOW TO USE (round 13/14): Nev's how-to video + 3 steps, moved above Why so the clip is visible on the first scroll. Customer clips stay in the proof strip (no repeats). -->
 <section class="lazy anchor" id="howto"><div class="wrap">
   <div class="head">
-    <h2>How to wear it</h2>
+    <h2>How to <em>wear it</em></h2>
     <p class="lede">Use your finger. Done in 60 seconds.</p>
   </div>
   <div class="hwfeat">
     <div class="vid"><video muted loop playsinline webkit-playsinline preload="none" poster="a/howto-wear-poster.webp" data-src="a/howto-wear.mp4"></video><button type="button" aria-label="Play or pause the how-to video"></button><span class="pl" data-s="p"></span><span>How to wear it · cheeks, lips and eyes</span></div>
   </div>
-  <div class="howgrid one">
-    <div class="uses">
-      <div><span class="ico"><svg class="ic" aria-hidden="true"><use href="#i-lips"/></svg></span><b>Lips</b><small>Swipe it on</small></div>
-      <div><span class="ico"><svg class="ic" aria-hidden="true"><use href="#i-cheek"/></svg></span><b>Cheeks</b><small>Dab and blend</small></div>
-      <div><span class="ico"><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg></span><b>Eyes</b><small>Tap it on lids</small></div>
-    </div>
-  </div>
+  <ol class="steps3">
+    <li><span class="n">1</span><b>Warm</b><small>On your finger</small></li>
+    <li><span class="n">2</span><b>Tap</b><small>Lips, cheeks or lids</small></li>
+    <li><span class="n">3</span><b>Blend</b><small>60 seconds</small></li>
+  </ol>
 </div></section>
 <!-- 3. PROOF: moved into the buy box in round 12 (photos + clip + quote under the button). Old markup in index-r11c.html. -->
 
@@ -1461,16 +1656,24 @@ details.full>summary::after{
 
 <!-- 2. WHAT'S IN IT (r16): merged the old Why table and the Ingredients chips. One idea, icon rows first; details hold the chips, the compare table, and the full list. -->
 <!-- TODO-INCI: facts use only ingredients that appear on BOTH the page list and the draft tin label (beet root, bilberry, mica, iron oxides, shea, jojoba, castor, bayberry wax, candelilla). Dad's final INCI is still pending; raspberry powder / sunflower lecithin are on the page list but not on the draft label. -->
-<section class="why s-sand" id="why"><div class="wrap">
+<section class="why s-tint" id="why"><div class="wrap">
   <div class="head">
-    <h2>What's in it</h2>
+    <h2>What's <em>in it</em></h2>
     <p class="lede">Colour from fruit, veg and minerals.</p>
   </div>
-  <div class="uses whyuses" aria-label="What is in our tin">
-    <div><span class="ico"><svg class="ic" aria-hidden="true"><use href="#i-berry"/></svg></span><b>Plant colour</b><small>Beet, berry, minerals</small></div>
-    <div><span class="ico"><svg class="ic" aria-hidden="true"><use href="#i-drop"/></svg></span><b>Plant oils</b><small>Shea, jojoba, castor</small></div>
-    <div><span class="ico"><svg class="ic" aria-hidden="true"><use href="#i-tin"/></svg></span><b>Metal tin</b><small>No plastic pack</small></div>
-    <div><span class="ico"><svg class="ic" aria-hidden="true"><use href="#i-sparkle"/></svg></span><b>One tin</b><small>Lips, cheeks, eyes</small></div>
+  <div class="ingscan" aria-label="What is in our tin">
+    <div>
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 15c-1.5-5.5-6-9-11-9 .8 5.2 5 9 11 9z" fill="#4F5D3E"/><path d="M24 15c.8-6.5 4.8-10.5 10-11-.6 6-4.3 10-10 11z" fill="#6A7A55"/><path d="M24 14c8.5 0 13.5 6 13.5 13 0 9-8 14.5-13.5 20-5.5-5.5-13.5-11-13.5-20 0-7 5-13 13.5-13z" fill="#6B2D3C"/><path d="M18 24c1.5-2.5 4-3.8 6.5-4" stroke="#fff" stroke-opacity=".35" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+      <b>Beet</b><small>Plant colour</small>
+    </div>
+    <div>
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M27 10c3-4 8-5 12-3-2 4-7 6-12 3z" fill="#6A7A55"/><circle cx="17" cy="27" r="8" fill="#4d4470"/><circle cx="31" cy="24" r="8.5" fill="#5d5285"/><circle cx="25" cy="36" r="7.5" fill="#433b63"/><circle cx="31" cy="21" r="1.6" fill="#fff" fill-opacity=".4"/><circle cx="15" cy="24" r="1.4" fill="#fff" fill-opacity=".4"/></svg>
+      <b>Berry</b><small>Plant colour</small>
+    </div>
+    <div>
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 30l7-12h10l5 12-11 9z" fill="#b5764f"/><path d="M27 18l9 2 4 11-8-1z" fill="#cf9f78"/><path d="M17 18l4 21-11-9z" fill="#9c5f3d"/><path d="M30 33l8-1-3 7-9 1z" fill="#e2c2a1"/></svg>
+      <b>Minerals</b><small>Colour and shine</small>
+    </div>
   </div>
   <p class="fine">Left out on purpose: parabens, talc, added scent, PEGs, petroleum and carmine.</p>
   <details class="full">
@@ -1540,7 +1743,7 @@ details.full>summary::after{
 <!-- 10. PROMISE: job = who makes it + the guarantee (wording kept as-is) -->
 <section class="lazy"><div class="wrap promw">
   <div class="head">
-    <h2>Made in Kelowna</h2>
+    <h2>Made in <em>Kelowna</em></h2>
     <p class="lede">Hand-poured by our family, in small batches.</p>
   </div>
   <div class="promg">
@@ -1566,7 +1769,7 @@ details.full>summary::after{
 <!-- 12. FINAL CTA: job = repeat the offer and close -->
 <section class="lazy"><div class="wrap">
   <div class="final">
-    <h2>Try 3 colours for $30</h2>
+    <h2>Try <em>3 colours</em> for $30</h2>
     <p class="trust final-trust">Plant colour · Free balm with 4 colours · Free shipping</p>
     <a class="cta" id="cta2" href="https://naturallywyld.ca/cart/46636732252417:1?checkout">Get 3 colours · $30</a>
     <p class="fine"><a href="#buy" style="text-decoration:underline">Change pack</a> · Tax at checkout · <span class="nw">30-day guarantee</span></p>
@@ -1647,9 +1850,11 @@ $$(".navb").forEach(function(b){b.onclick=function(){go(cur()+ +b.dataset.step)}
 var st=$("#sticky");
 if("IntersectionObserver" in window){
  var vis={};var so=new IntersectionObserver(function(es){es.forEach(function(e){vis[e.target.id]=e.isIntersecting});var hide=vis.cta||vis.buy;st.classList.toggle("show",!hide);st.setAttribute("aria-hidden",hide);var sc=$("#cta3");if(sc){if(hide)sc.setAttribute("tabindex","-1");else sc.removeAttribute("tabindex")}});so.observe(cta);so.observe($("#buy"));
+ var sio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var im=e.target;if(im.dataset.src){im.src=im.dataset.src;im.removeAttribute("data-src")}sio.unobserve(im)}})},{rootMargin:"400px"});
+ $$("#swap img[data-src]").forEach(function(im){sio.observe(im)});
  var vo=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){if(v.dataset.poster){v.poster=v.dataset.poster;v.removeAttribute("data-poster")}if(!v.src&&v.dataset.src){v.src=v.dataset.src}if(!v.dataset.user){var p=v.play();p&&p.catch&&p.catch(function(){})}}else{v.pause()}})},{rootMargin:"300px"});
  $$("video[data-src]:not([data-tap])").forEach(function(v){vo.observe(v)});
-}else{st.classList.add("show");$$("video[data-src]").forEach(function(v){if(v.dataset.poster)v.poster=v.dataset.poster;v.src=v.dataset.src})}
+}else{st.classList.add("show");$$("video[data-src]").forEach(function(v){if(v.dataset.poster)v.poster=v.dataset.poster;v.src=v.dataset.src});$$("#swap img[data-src]").forEach(function(im){im.src=im.dataset.src;im.removeAttribute("data-src")})}
 // Round 14: proof-strip posters wait until after first paint so they don't compete with the hero for LCP
 function ap(){$$("video[data-poster][data-tap]").forEach(function(v){v.poster=v.dataset.poster;v.removeAttribute("data-poster")});$$(".prow img[data-src], .pqs img[data-src]").forEach(function(im){im.src=im.dataset.src;im.removeAttribute("data-src")})}
 // Wait until after LCP (hero photo) before decoding proof thumbs
@@ -1705,7 +1910,7 @@ addEventListener("load",function(){setTimeout(function(){var s=document.createEl
  window.nwClarity={set:ct,event:ce,live:live};
  if(!live)return;
  (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,"clarity","script","xd8w4v25p5");
- ct("lp_version","challenger-r20b");
+ ct("lp_version","challenger-r21");
  ct("lp_angle",(window.__NW&&window.__NW.k)||"default");
  ct("pack","3tin");
  function pk(){var o=document.querySelector(".tier.on");return o&&o.dataset.t=="4"?"4tin":"3tin"}
