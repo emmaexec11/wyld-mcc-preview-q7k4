@@ -112,14 +112,17 @@
       var on = selected.indexOf(id) !== -1;
       btn.classList.toggle("is-on", on);
       btn.setAttribute("aria-pressed", on ? "true" : "false");
-      if (n === MAX && !on) btn.setAttribute("disabled","disabled");
-      else btn.removeAttribute("disabled");
     });
   }
+  /* Dec 9: with 3 picked, tapping another shade swaps out the oldest-picked one
+     (keeps exactly 3). Tapping a selected shade still deselects it. */
   function toggleShade(id){
     var i = selected.indexOf(id);
     if (i !== -1) selected.splice(i,1);
-    else if (selected.length < MAX) selected.push(id);
+    else {
+      if (selected.length >= MAX) selected.shift();
+      selected.push(id);
+    }
     updateCta();
   }
 

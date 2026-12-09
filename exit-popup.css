@@ -60,11 +60,11 @@
 .nwex-shade{
   appearance:none;border:0;background:transparent;cursor:pointer;
   display:flex;flex-direction:column;align-items:center;gap:5px;
-  padding:4px 2px 2px;font:500 10px/1.2 Inter,sans-serif;color:#5C5C5C;
+  padding:4px 2px 2px;font:600 11px/1.2 Inter,sans-serif;color:#1A1A1A;
   -webkit-tap-highlight-color:transparent;border-radius:8px;
 }
 .nwex-shade:focus-visible{outline:2px solid #6B2D3C;outline-offset:2px}
-.nwex-shade[disabled]{opacity:.32;cursor:not-allowed}
+/* Dec 9: unselected shades stay at full true colour (no disabled fade). */
 .nwex-tin{
   position:relative;width:52px;height:52px;border-radius:50%;
   background:#F4F3F1 center/cover no-repeat;
@@ -138,7 +138,7 @@
   .nwex-card{padding:10px 14px calc(16px + env(safe-area-inset-bottom,0px))}
   .nwex-title{font-size:24px}
   .nwex-tin{width:46px;height:46px}
-  .nwex-name{font-size:9.5px;max-width:60px}
+  .nwex-name{font-size:10.5px;max-width:62px}
   .nwex-mail form{flex-direction:column}
 }
 @media(prefers-reduced-motion:reduce){
