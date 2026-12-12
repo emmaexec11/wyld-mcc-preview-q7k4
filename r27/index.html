@@ -1929,13 +1929,49 @@ a,button,summary,label,.tier{touch-action:manipulation}
   .hero h1{font-size:32px}
   .oc-body{padding:14px}
 }
+/* r27c: "$10 a tin" beside the price on mobile saves a line so the Full Face Kit shows on the first screen */
+@media(max-width:899px){.oc-pr{flex-direction:row;align-items:baseline;gap:6px}}
+
 @media(min-width:900px){
   .hero .slide{aspect-ratio:390/234}
+  .offer .tier.oc[data-t="4"]{margin-top:28px}
+  .oc-tag{top:0;transform:translateY(-100%)}
   .hero .slide img:not(.hero-inset){object-position:center 28%}
   .hero .slide img.hero-inset{width:88px;height:88px;left:20px;bottom:20px}
   .hero h1{margin-top:0;font-size:48px}
   .hero .sub{font-size:17px}
   .hero .rate{margin-top:16px}
+}
+
+/* r27c: show both cards' names and prices on the first 390x844 screen (compact Trio, shorter strips, slightly shorter hero). */
+.hero .slide{aspect-ratio:390/236}
+.hero .slide img:not(.hero-inset){object-position:center 14%}
+.hero h1{margin-top:20px}
+.offer{margin-top:16px}
+.offer .tier.oc{margin-bottom:12px}
+.offer .tier.oc[data-t="4"]{margin-top:16px}
+.oc-pic{aspect-ratio:330/76}
+.tier[data-t="1"] .oc-pic{aspect-ratio:330/64}
+.oc-body{padding:12px 16px}
+.oc-notline{margin:8px 0 0;font-size:12.5px;line-height:18px;color:#766d66}
+.tier[data-t="1"] .oc-solo{margin-top:8px;padding-top:8px}
+.oc-tag{top:-4px}
+@media(max-width:899px){
+  .hero h1{margin-top:16px}
+  .hero .rate{margin-top:8px}
+  .offer{margin-top:12px}
+  .offer .tier.oc[data-t="4"]{margin-top:14px}
+  .oc-pic{aspect-ratio:330/68}
+  .tier[data-t="4"] .oc-body{padding-top:12px}
+}
+@media(max-width:374px){
+  .hero .slide{aspect-ratio:360/220}
+  .hero h1{margin-top:12px}
+  .offer{margin-top:10px}
+  .tier[data-t="1"] .oc-pic{aspect-ratio:330/58}
+  .oc-pic{aspect-ratio:330/62}
+  .hero .slide img:not(.hero-inset){object-position:center 14%}
+  .oc-body{padding:12px 14px}
 }
 </style>
 </head>
@@ -2018,12 +2054,7 @@ a,button,summary,label,.tier{touch-action:manipulation}
         <span class="oc-main">
           <span class="oc-head"><b class="oc-name">Starter Trio</b><span class="oc-pr"><b class="oc-price">$30</b><small class="oc-unit">$10 a tin</small></span></span>
           <span class="oc-subtxt">3 colours · Free shipping</span>
-          <ul class="oc-list oc-miss" aria-label="Not in the Starter Trio">
-            <li>Bronze glow colour</li>
-            <li>Everyday lip and cheek colour</li>
-            <li>Free lip balm</li>
-            <li>$10 credit</li>
-          </ul>
+          <p class="oc-notline">Not included: bronze shade, lip and cheek shade, free balm, $10 credit</p>
           <small class="oc-solo">Sold one by one: $74.85</small>
         </span></span>
       </label>
@@ -2354,7 +2385,7 @@ a,button,summary,label,.tier{touch-action:manipulation}
   <div class="faq">
   <details class="anchor"><summary>Is it ok for sensitive skin or dry lips?</summary><p>Patch test first. Dab a little on your inner arm.<br>Every ingredient is on the tin. Check it for anything you avoid.<br>There is no added scent.<br>It is a soft cream, not a wax stick, made with shea, jojoba and castor oil.</p></details>
   <details id="faq-guarantee" class="anchor"><summary>What is the 30-day guarantee?</summary><p>You have 30 days. Not happy with your order? Email hello@naturallywyld.ca.<br>Our family will work to make it right.<br>We make small batches, so we do not take normal returns.<br>The guarantee covers up to 2 items on a first order.<br>If something has to go back, you pay the return shipping. The exception is an item that came damaged, faulty or wrong.<br>Shipping fees are not refunded.<br>Damaged order? Email photos to sos@naturallywyld.ca within 14 days of getting it.<br><a href="https://naturallywyld.ca/policies/refund-policy">Read the full terms</a>.</p></details>
-  <details id="faq-gift" class="anchor"><summary>How do I get the free lip balm?</summary><!-- VARIANT B: Yes. It is added to your cart at $0.<br>You get one Holiday Spice lip balm (6 g tin) with your order.<br>We only have a set amount. When they are gone, the gift ends. -->
+  <details id="faq-gift" class="anchor"><summary>How do I get the free lip balm?</summary><!-- VARIANT B: Yes. It is added to your cart at $0.<br>You get one free lip balm (6 g tin) with your order.<br>We only have a set amount. When they are gone, the gift ends. -->
 <p>Yes. Choose the Full Face Kit (the $50 set) and we add one free lip balm (6 g tin) to your cart at $0.<br>The Starter Trio (the $30 set) does not come with the balm.<br>We only have a set amount. When they are gone, the gift ends.</p></details>
   <details id="faq-xmas" class="anchor"><summary>Will it come by Christmas?</summary><p>We have not posted a holiday cutoff date yet.<br>Far-north and rural towns can take longer.</p></details>
   <details id="faq-cost" class="anchor"><summary>What will I pay at checkout?</summary><p>The Starter Trio is 3 colours (7 g tins) for $30. Sold one by one, the 3 tins are $74.85.<br>The Full Face Kit is 5 colours for $50. It adds Terracotta Sunset and Rosewood, a free lip balm, and $10 off your next order of $35+.<br>Sold one by one, the 5 tins are $124.75, plus a free balm.<br>Standard shipping in Canada is $12. On this order, shipping is free.<br>Tax for your province is added at checkout.<br>At checkout the 3-colour pack may show as $90 with a $60 discount. You still pay $30 for the Starter Trio, or $50 for the Full Face Kit.<br>Checkout is secure, with Shopify. You can use Shop Pay, Apple Pay, Google Pay or a card.</p></details>
