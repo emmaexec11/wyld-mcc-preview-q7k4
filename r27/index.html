@@ -1977,6 +1977,31 @@ a,button,summary,label,.tier{touch-action:manipulation}
   .hero .slide img:not(.hero-inset){object-position:center 14%}
   .oc-body{padding:12px 14px}
 }
+
+/* r27e: 3 short benefit points under the subline; hero shows eyes and lips; both card names and prices on the first 390x844 screen */
+.hben{list-style:none;display:grid;grid-template-columns:1.2fr 1.1fr .8fr;gap:10px;margin:8px 0 0;padding:0 20px}
+.hben li{display:flex;align-items:flex-start;gap:5px;font-size:12px;line-height:15px;color:var(--pb-ink);font-weight:500}
+.hben .ic{width:15px;height:15px;flex:none;margin-top:0;color:var(--pb-accent);fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.hero .rate{margin-top:6px}
+@media(max-width:899px){
+  .hero .slide{aspect-ratio:390/232}
+  .hero .slide img:not(.hero-inset){object-position:center 28%}
+  .hero h1{margin-top:12px}
+  .offer{margin-top:8px}
+  .oc-pic{aspect-ratio:330/66}
+  .tier[data-t="1"] .oc-pic{aspect-ratio:330/56}
+  .offer .tier.oc{margin-bottom:10px}
+  .offer .tier.oc[data-t="4"]{margin-top:12px}
+}
+@media(max-width:374px){
+  .hero .slide{aspect-ratio:360/214}
+  .hero .slide img:not(.hero-inset){object-position:center 28%}
+  .oc-pic{aspect-ratio:330/54}
+  .tier[data-t="1"] .oc-pic{aspect-ratio:330/50}
+  .hben{padding:0 16px;gap:8px}
+  .hben li{font-size:11.5px;gap:4px}
+}
+@media(min-width:900px){.hben{padding:0;margin-top:16px;gap:12px}.hben li{font-size:13px;line-height:17px}}
 </style>
 </head>
 <body>
@@ -2044,6 +2069,11 @@ a,button,summary,label,.tier{touch-action:manipulation}
   <noscript><h1>Finally, natural makeup that actually works.</h1>
   <p class="sub">Real beet, berry and minerals. Made in Kelowna.</p></noscript>
   <script>if((window.__NW||{}).k!=="default")document.write('<p class="clean">Colour from fruit, veg and minerals. Made in Kelowna.</p>')</script><noscript></noscript>
+  <ul class="hben" aria-label="Why people buy it">
+    <li><svg class="ic" aria-hidden="true"><use href="#i-lips"/></svg><span>Lips, cheeks and eyes in one tin</span></li>
+    <li><svg class="ic" aria-hidden="true"><use href="#i-berry"/></svg><span>Made from real fruit and minerals</span></li>
+    <li><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg><span>30-day guarantee</span></li>
+  </ul>
   <a class="rate" href="#reviews"><span class="stars" aria-hidden="true">★★★★★</span><span><b>4.9</b> · <u>436+ reviews</u></span></a>
 
 
@@ -2488,7 +2518,7 @@ $$(".navb").forEach(function(b){b.onclick=function(){go(cur()+ +b.dataset.step)}
 // sticky CTA whenever the main CTA is off screen
 var st=$("#sticky");
 if("IntersectionObserver" in window){
- var vis={};var so=new IntersectionObserver(function(es){es.forEach(function(e){vis[e.target.id]=e.isIntersecting});var hide=vis.cta||vis.buy||vis.cta2;st.classList.toggle("show",!hide);st.setAttribute("aria-hidden",hide);var sc=$("#cta3");if(sc){if(hide)sc.setAttribute("tabindex","-1");else sc.removeAttribute("tabindex")}});so.observe(cta);so.observe($("#buy"));so.observe(cta2);
+ var vis={};var so=new IntersectionObserver(function(es){es.forEach(function(e){vis[e.target.id]=e.isIntersecting});var hide=vis.cta||vis.cta2||window.scrollY<8;st.classList.toggle("show",!hide);/* r27e: show once scrolled, whenever the main buy button is off screen */st.setAttribute("aria-hidden",hide);var sc=$("#cta3");if(sc){if(hide)sc.setAttribute("tabindex","-1");else sc.removeAttribute("tabindex")}});so.observe(cta);so.observe(cta2);var stkT=0;addEventListener("scroll",function(){if(stkT)return;stkT=requestAnimationFrame(function(){stkT=0;var hide=vis.cta||vis.cta2||window.scrollY<8;st.classList.toggle("show",!hide);st.setAttribute("aria-hidden",hide);var sc=$("#cta3");if(sc){if(hide)sc.setAttribute("tabindex","-1");else sc.removeAttribute("tabindex")}})},{passive:true});
  var sio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var im=e.target;if(im.dataset.src){im.src=im.dataset.src;im.removeAttribute("data-src")}sio.unobserve(im)}})},{rootMargin:"400px"});
  $$("#swap img[data-src]").forEach(function(im){sio.observe(im)});
  var vo=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){if(v.dataset.poster){v.poster=v.dataset.poster;v.removeAttribute("data-poster")}if(!v.src&&v.dataset.src){v.src=v.dataset.src}if(!v.dataset.user){var p=v.play();p&&p.catch&&p.catch(function(){})}}else{v.pause()}})},{rootMargin:"300px"});
