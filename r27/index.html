@@ -1929,6 +1929,10 @@ a,button,summary,label,.tier{touch-action:manipulation}
   .hero h1{font-size:32px}
   .oc-body{padding:14px}
 }
+/* r27d: kit price was falling back to .tier b (16px); match the Trio price and make $50 slightly stronger */
+.tier.oc .oc-price{font-size:26px;line-height:24px}
+.tier.oc[data-t="4"] .oc-price{font-size:27px;font-weight:700}
+
 /* r27c: "$10 a tin" beside the price on mobile saves a line so the Full Face Kit shows on the first screen */
 @media(max-width:899px){.oc-pr{flex-direction:row;align-items:baseline;gap:6px}}
 
