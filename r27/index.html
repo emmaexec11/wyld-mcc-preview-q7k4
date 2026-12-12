@@ -79,7 +79,7 @@
     raw=(p.get('angle')||p.get('utm_content')||'').toLowerCase().replace(/\s+/g,'-');
   }catch(e){}
   var key=A[raw]?raw:(ALIAS[raw]||'');
-  var def={h:'Finally, natural makeup that actually works.',s:'Real beet, berry and minerals.<br>Made in Kelowna.',img:FACE.img,srcset:FACE.srcset,alt:FACE.alt,chip:FACE.chip,k:'default'};
+  var def={h:'Finally, natural makeup that actually works.',s:'Real beet, berry and minerals. Made in Kelowna.',img:FACE.img,srcset:FACE.srcset,alt:FACE.alt,chip:FACE.chip,k:'default'};
   var c=key?Object.assign({k:key},A[key]):def;
   window.__NW=c;
   var sizes='(max-width:560px) 100vw, 560px';
@@ -1861,6 +1861,82 @@ a,button,summary,label,.tier{touch-action:manipulation}
 @media(max-width:389px){.hero .deal,.deal{font-size:17px;white-space:nowrap}.hero .deal b{font-size:17px}}
 @media(max-width:374px){.hero .slide{aspect-ratio:360/124}.hero .sub{font-size:14px}}
 @media(min-width:900px){.hero .slide{aspect-ratio:390/234}.hero .slide img:not(.hero-inset){object-position:center 28%}.hero .slide img.hero-inset{width:88px;height:88px;left:16px;bottom:16px}.hero .sub br{display:inline}.hero .sub{font-size:16px}}
+
+/* r27b: pro design pass (premium pack selector). Copy, offer and cart links unchanged. */
+:root{--pb-ink:#1c1a18;--pb-line:#e6dfd7;--pb-tint:#fbf1ee;--pb-accent:#8e2a43;--pb-soft:#f3ede6}
+
+/* hero */
+.hero .slide{aspect-ratio:390/256}
+.hero .slide img:not(.hero-inset){object-position:center 16%}
+.hero .slide img.hero-inset{width:72px;height:72px;left:16px;bottom:16px;border-radius:8px;box-shadow:0 2px 10px rgba(40,25,15,.14)}
+.hero h1{margin-top:24px;font-size:36px;line-height:1.1;letter-spacing:-.012em}
+.hero .sub{margin-top:8px;font-size:15px;line-height:1.5}
+.hero .sub br{display:none}
+.hero .rate{display:inline-flex;align-items:center;gap:8px;margin-top:12px;min-height:24px;font-size:13px;color:var(--mute)}
+.hero .rate .stars{color:var(--pb-accent);font-size:13px;letter-spacing:2px;line-height:1}
+.hero .rate b{color:var(--pb-ink);font-weight:600}
+.hero .rate u{text-underline-offset:3px}
+.hero .rate span:not(.stars){display:inline-flex;align-items:center;gap:6px}
+.hero .rate{position:relative}
+.hero .rate:after{content:"";position:absolute;inset:-10px -8px}
+
+/* cards */
+.offer{margin-top:20px}
+.offer .tier.oc{position:relative;display:block;padding:0;margin:0 0 16px;border:1.5px solid var(--pb-line);border-radius:16px;background:#fff;box-shadow:0 1px 2px rgba(40,25,15,.04),0 6px 18px rgba(40,25,15,.05);overflow:visible;transition:border-color .2s,background .2s,box-shadow .2s;cursor:pointer}
+.offer .tier.oc.on,.offer .tier.oc[data-t="4"].on{border-color:var(--pb-accent);background:var(--pb-tint);box-shadow:0 0 0 1px var(--pb-accent),0 8px 22px rgba(142,42,67,.10)}
+.offer .tier.oc[data-t="4"]{margin-top:20px}
+.oc-pic{display:block;aspect-ratio:330/104;overflow:hidden;border-radius:14px 14px 0 0;background:var(--pb-soft)}
+.oc-pic img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+.oc-body{display:grid;grid-template-columns:20px minmax(0,1fr);gap:12px;align-items:start;padding:16px}
+.oc .rb,.oc-body .rb{width:20px;height:20px;margin:2px 0 0;border-radius:50%;border:1.5px solid #b9b1a8;background:#fff;box-shadow:none;display:grid;place-items:center;transition:border-color .2s}
+.oc.on .rb{border-color:var(--pb-accent);background:#fff;box-shadow:none}
+.oc.on .rb:after{content:"";width:10px;height:10px;border-radius:50%;background:var(--pb-accent)}
+.oc input:focus-visible~.oc-pic,.oc input:focus-visible~.oc-body{outline:none}
+.oc:has(input:focus-visible){outline:2px solid var(--pb-accent);outline-offset:3px}
+.oc-tag{position:absolute;top:0;right:16px;transform:translateY(-50%);z-index:2;display:inline-flex;align-items:center;height:24px;margin:0;padding:0 12px;border-radius:999px;background:var(--pb-accent);color:#fff;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;line-height:1;box-shadow:0 2px 6px rgba(142,42,67,.22)}
+.oc-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.tier[data-t="1"] .oc-head{justify-content:space-between;gap:12px}
+.oc-name{font-size:18px;font-weight:600;letter-spacing:-.015em;line-height:24px;color:var(--pb-ink)}
+.oc-pr{display:flex;flex-direction:column;align-items:flex-end;gap:2px;text-align:right}
+.oc-price,.tier[data-t="1"] .oc-price{margin-left:0;font-size:26px;font-weight:600;letter-spacing:-.03em;line-height:24px;color:var(--pb-ink)}
+.oc-unit{font-size:12px;line-height:16px;color:var(--mute);font-weight:500}
+.oc-subtxt{display:block;margin:4px 0 0;font-size:13px;line-height:18px;color:var(--mute)}
+.oc-more{display:block;margin:4px 0 0;font-size:14px;font-weight:600;line-height:18px;color:var(--pb-accent);letter-spacing:0}
+.oc-list{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px}
+.oc-list li{display:flex;align-items:center;gap:8px;font-size:14px;line-height:20px;color:var(--pb-ink)}
+.oc-list .ic{width:18px;height:18px;flex:none;padding:3px;border-radius:50%;background:rgba(142,42,67,.10);color:var(--pb-accent);fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;box-sizing:border-box}
+.oc-has li>span{display:inline}
+.oc-miss{gap:4px}
+.oc-miss li{color:#766d66;font-size:13px;line-height:20px}
+.oc-miss li:before{content:"";flex:none;width:18px;height:18px;border-radius:50%;background:rgba(120,105,95,.08) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 12h10' stroke='%23a39a92' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") center/18px 18px no-repeat}
+.oc-solo{display:block;margin:12px 0 0;padding-top:12px;border-top:1px solid rgba(120,105,95,.14);font-size:12px;line-height:16px;color:var(--mute)}
+.oc-in{margin:4px 0 0}
+.oc-in summary{display:inline-flex;align-items:center;min-height:32px;font-size:13px;font-weight:500;color:var(--pb-ink);text-decoration:underline;text-underline-offset:3px}
+.oc-in ul{margin-top:4px}
+.oc-in li{font-size:13px;line-height:18px}
+
+/* button + trust */
+#buy .cta,.offer .cta{margin-top:8px;min-height:56px;border-radius:14px;background:var(--pb-ink);font-size:16px;font-weight:600;letter-spacing:.005em;box-shadow:0 1px 2px rgba(28,26,24,.18),0 8px 20px rgba(28,26,24,.14)}
+#buy .urgent{margin:12px 0 0;font-size:12px;line-height:16px;text-align:center;color:var(--mute);letter-spacing:.01em}
+#buy .assure{margin:8px 0 0;display:flex;flex-direction:column;align-items:center}
+#buy .as-line{justify-content:center;font-size:12px;line-height:16px}
+#buy .pay{justify-content:center;margin-top:12px;gap:6px}
+#buy .pay li{width:40px;height:26px;border-radius:5px;border-color:#ebe5de}
+
+@media(max-width:374px){
+  .hero .slide{aspect-ratio:360/236}
+  .hero .slide img:not(.hero-inset){object-position:center 16%}
+  .hero h1{font-size:32px}
+  .oc-body{padding:14px}
+}
+@media(min-width:900px){
+  .hero .slide{aspect-ratio:390/234}
+  .hero .slide img:not(.hero-inset){object-position:center 28%}
+  .hero .slide img.hero-inset{width:88px;height:88px;left:20px;bottom:20px}
+  .hero h1{margin-top:0;font-size:48px}
+  .hero .sub{font-size:17px}
+  .hero .rate{margin-top:16px}
+}
 </style>
 </head>
 <body>
@@ -1926,8 +2002,7 @@ a,button,summary,label,.tier{touch-action:manipulation}
 })();
 </script>
   <noscript><h1>Finally, natural makeup that actually works.</h1>
-  <p class="sub">Real beet, berry and minerals.<br>Made in Kelowna.</p></noscript>
-  <p class="deal"><b>Starter Trio $30 · Full Face Kit $50.</b></p>
+  <p class="sub">Real beet, berry and minerals. Made in Kelowna.</p></noscript>
   <script>if((window.__NW||{}).k!=="default")document.write('<p class="clean">Colour from fruit, veg and minerals. Made in Kelowna.</p>')</script><noscript></noscript>
   <a class="rate" href="#reviews"><span class="stars" aria-hidden="true">★★★★★</span><span><b>4.9</b> · <u>436+ reviews</u></span></a>
 
@@ -1937,18 +2012,20 @@ a,button,summary,label,.tier{touch-action:manipulation}
     <!-- TODO-A3: crossed-out prices need price history proof before live -->
     <div class="offer">
       <h3 class="vh">Pick your set</h3>
-      <label class="tier oc" data-t="1"><input type="radio" name="tier" value="1"><span class="rb"></span>
+      <label class="tier oc" data-t="1"><input type="radio" name="tier" value="1">
+        <span class="oc-pic"><img src="n/oc-trio.webp" alt="The 3 Starter Trio tins: Hazelnut, Fallen Leaves and Raspberry Kiss" width="330" height="104" decoding="async"></span>
+        <span class="oc-body"><span class="rb" aria-hidden="true"></span>
         <span class="oc-main">
-          <span class="oc-head"><b class="oc-name">Starter Trio</b><span class="swatch" aria-hidden="true"><img src="../a/tin-hz-t.webp" alt="" width="20" height="37" fetchpriority="low"><img src="../a/tin-fl-t.webp" alt="" width="20" height="37" fetchpriority="low"><img src="../a/tin-rk-t.webp" alt="" width="20" height="37" fetchpriority="low"></span><b class="oc-price">$30</b></span>
+          <span class="oc-head"><b class="oc-name">Starter Trio</b><span class="oc-pr"><b class="oc-price">$30</b><small class="oc-unit">$10 a tin</small></span></span>
           <span class="oc-subtxt">3 colours · Free shipping</span>
           <ul class="oc-list oc-miss" aria-label="Not in the Starter Trio">
-            <li><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg>Bronze glow colour</li>
-            <li><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg>Everyday lip and cheek colour</li>
-            <li><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg>Free lip balm</li>
-            <li><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg>$10 credit</li>
+            <li>Bronze glow colour</li>
+            <li>Everyday lip and cheek colour</li>
+            <li>Free lip balm</li>
+            <li>$10 credit</li>
           </ul>
           <small class="oc-solo">Sold one by one: $74.85</small>
-        </span>
+        </span></span>
       </label>
       <!-- OLD 2-PACK OPTION (hidden in round 7, Devon asked for the 4-tin instead). To bring it back, un-comment and keep T[2] in the script.
       <label class="tier" data-t="2"><span class="tag">Keep one, give one</span><input type="radio" name="tier" value="2"><span class="rb"></span>
@@ -1956,13 +2033,15 @@ a,button,summary,label,.tier{touch-action:manipulation}
         <span class="pr"><b>$50</b><s>$149.70</s><em class="sv">Save $99.70</em></span></label>
       -->
       <!-- TODO-4TIN resolved: Devon OK'd the $10 Terracotta Sunset variant 49513723461889 for the 4-tin (Nov 30). Read-only checkout check Nov 30 (no order placed): tester $90 - $60 "Tester Pack LP Intro" = $30, Terracotta $10, Holiday Spice balm FREE, shipping $12 -> FREE (MMC FREESHIP), subtotal $40, + tax (AB GST $2) = $42. -->
-      <label class="tier oc on" data-t="4"><input type="radio" name="tier" value="4" checked><span class="rb"></span>
+      <label class="tier oc on" data-t="4"><input type="radio" name="tier" value="4" checked>
+        <span class="oc-tag">Best value</span>
+        <span class="oc-pic"><img src="n/oc-kit.webp" alt="The 5 Full Face Kit tins: Hazelnut, Fallen Leaves, Raspberry Kiss, Terracotta Sunset and Rosewood" width="330" height="104" decoding="async"></span>
+        <span class="oc-body"><span class="rb" aria-hidden="true"></span>
         <span class="oc-main">
-          <span class="oc-tag">Best value</span>
-          <span class="oc-head"><b class="oc-name">Full Face Kit</b><b class="oc-price">$50</b></span>
+          <span class="oc-head"><b class="oc-name">Full Face Kit</b><span class="oc-pr"><b class="oc-price">$50</b><small class="oc-unit">$10 a tin</small></span></span>
           <span class="oc-more">Just $20 more</span>
           <ul class="oc-list oc-has">
-            <li><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>5 colours<span class="swatch" aria-hidden="true"><img src="../a/tin-hz-t.webp" alt="" width="20" height="37" fetchpriority="low"><img src="../a/tin-fl-t.webp" alt="" width="20" height="37" fetchpriority="low"><img src="../a/tin-rk-t.webp" alt="" width="20" height="37" fetchpriority="low"><img src="../a/tin-ts-t.webp" alt="" width="20" height="37" fetchpriority="low"><img src="../a/tin-rw-t.webp" alt="" width="20" height="37" fetchpriority="low"></span></span></li>
+            <li><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>5 colours</span></li>
             <li><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Free lip balm</span></li>
             <li><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>$10 off your next order of $35+</span></li>
             <li><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Free shipping</span></li>
@@ -1976,7 +2055,7 @@ a,button,summary,label,.tier{touch-action:manipulation}
             </ul>
           </details>
           <small class="oc-solo">Sold one by one: $124.75 + a free balm.</small>
-        </span>
+        </span></span>
       </label>
       <a class="cta" id="cta" href="https://naturallywyld.ca/cart/46636732252417:1?checkout">Get my Full Face Kit · $50</a>
       <!-- VARIANT B cart link (balm on every order): https://naturallywyld.ca/cart/46636732252417:1,51349960294657:1?checkout -->
