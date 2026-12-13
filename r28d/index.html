@@ -1697,6 +1697,42 @@ label.tier[data-t="4"] .specs small{white-space:normal;font-size:11px;line-heigh
 .offer{margin-top:8px}
 #buy .cta, .offer .cta{margin-top:8px}
 
+
+/* r28d-sw: pack cards show one pack photo + round shade swatches (colours sampled from real cream photos) and small matching perk icons; upgrade sheet shows the 2 added shades as swatches plus gift and tag icons. */
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.csrow{display:flex;align-items:flex-start;gap:6px;margin:12px 0 0}
+.csrow .cs{display:flex;flex-direction:column;align-items:center;gap:5px;flex:0 1 58px;min-width:0;text-align:center}
+.csrow .cs i{display:block;width:32px;height:32px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.10),0 0 0 2px #fff,0 0 0 3px rgba(120,105,95,.18)}
+.csrow .cs.add i{box-shadow:inset 0 0 0 1px rgba(0,0,0,.10),0 0 0 2px #fff,0 0 0 3px var(--pb-accent)}
+.csrow .csn{display:block;font-size:11px;line-height:13px;color:#5e554f;letter-spacing:-.005em}
+.csrow .csplus{flex:none;align-self:flex-start;height:32px;display:flex;align-items:center;font-size:16px;font-weight:600;color:var(--pb-accent);padding:0 1px}
+.pk{list-style:none;margin:12px 0 0;padding:10px 0 0;border-top:1px solid rgba(120,105,95,.14);display:grid;gap:6px}
+.pk li{display:flex;align-items:center;gap:8px;font-size:14px;line-height:20px;color:var(--pb-ink)}
+.pk .cpi{width:17px;height:17px;flex:none;fill:none;stroke:var(--pb-accent);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.tier[data-t="1"] .oc-solo{margin-top:8px;padding-top:8px}
+#up .upk{margin:0 0 8px;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#665d57}
+#up .up4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+#up .up4 li{display:flex;flex-direction:column;align-items:center;gap:7px;padding:12px 4px 10px;border-radius:14px;background:var(--pb-soft);text-align:center}
+#up .up4 .cub{display:flex;align-items:center;justify-content:center;height:48px}
+#up .up4 .cud{display:block;width:46px;height:46px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.10),0 0 0 3px #fff,0 0 0 4px rgba(120,105,95,.18)}
+#up .up4 .ui{width:38px;height:38px;fill:none;stroke:var(--pb-accent);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+#up .up4 .cul{display:block;font-size:12px;line-height:15px;font-weight:500;color:var(--pb-ink)}
+#up .upt{margin:14px 0 0;font-size:15px;line-height:1.45;text-align:center}
+@media(max-width:374px){.csrow{gap:4px}.csrow .cs{flex-basis:52px}.csrow .cs i{width:30px;height:30px}.csrow .csn{font-size:10.5px}#up .up4{gap:6px}#up .up4 .cul{font-size:11.5px}}
+
+/* r28d-sw2: Kit swatch row spreads across the card so names never touch at 360; Trio row centres its 3 swatches. */
+.csrow{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:2px;align-items:start;justify-items:center}
+.csrow .cs{flex:none;width:100%}
+.tier[data-t="1"] .csrow{grid-auto-columns:minmax(0,72px);justify-content:center}
+.csrow .csplus{justify-self:center}
+
+.csrow .csn{font-size:10.5px}
+@media(max-width:374px){.csrow .csn{font-size:10px}}
+.csrow .csn{font-size:10px;letter-spacing:-.01em}
+.csrow .cs.add i{width:29px;height:29px;margin:1.5px 0}
+/* r28d-sw3: swatch rows use the full card width (under the radio too) so 5 shade names never touch, even in the narrower final section. */
+.csrow{margin-left:-32px;width:calc(100% + 32px)}
+.tier[data-t="4"] .csrow .csn{font-size:9.5px}
 </style>
 <style id="r24">
 /* r24: customer video strip, dirty-truth stats, why-not list, review photos. Fast: no media loads until it scrolls near. */
@@ -2112,6 +2148,7 @@ html{scroll-behavior:smooth}
  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 8-7.5 9.5-4.3-1.5-7.5-4.9-7.5-9.5V6z"/><path d="M8.8 12.2l2.2 2.2 4.2-4.4"/></symbol>
  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="1.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></symbol>
  <symbol id="i-truck" viewBox="0 0 24 24"><path d="M2.5 6.5h11v9.5h-11zM13.5 9.5h4l3.5 3.5v3h-7.5"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></symbol>
+ <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3.5 12.2V4.5a1 1 0 0 1 1-1h7.7a1 1 0 0 1 .7.3l7.4 7.4a1 1 0 0 1 0 1.4l-7.7 7.7a1 1 0 0 1-1.4 0L3.8 12.9a1 1 0 0 1-.3-.7z"/><circle cx="8" cy="8" r="1.5"/></symbol>
  <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3.5" y="10" width="17" height="10.5" rx="1"/><path d="M12 10v10.5M3.5 14h17M12 10c-2-3.6-5.6-4-6-2.1-.3 1.5 2 2.1 6 2.1zm0 0c2-3.6 5.6-4 6-2.1.3 1.5-2 2.1-6 2.1z"/></symbol>
  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="14.5" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></symbol>
  <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19c0-8.5 6-14 15-14 0 9-5.5 15-14 15"/><path d="M5 19l8.5-8.5"/></symbol>
@@ -2246,15 +2283,15 @@ html{scroll-behavior:smooth}
     <p class="lede">The Starter Trio has 3. The Full Face Kit adds 2 more.</p>
   </div>
   <div class="sg">
-    <details class="sh"><summary><span class="sw" style="background:#f1e6dc"><img src="../a/tin-hz-t.webp" alt="Hazelnut tin" width="30" height="56" loading="lazy" fetchpriority="low"></span><div><b>Hazelnut</b><span class="dot" style="background:var(--hz)"></span><p>Warm nude. Soft on lids or lips.</p><div class="use"><span>Lids</span><span>Lips</span></div></div></summary>
+    <details class="sh"><summary><span class="cs" style="background:#f1e6dc"><img src="../a/tin-hz-t.webp" alt="Hazelnut tin" width="30" height="56" loading="lazy" fetchpriority="low"></span><div><b>Hazelnut</b><span class="dot" style="background:var(--hz)"></span><p>Warm nude. Soft on lids or lips.</p><div class="use"><span>Lids</span><span>Lips</span></div></div></summary>
       <p class="how">"The carmel colour is so pretty on my eyes. Dark brown eyes." · Debbie, verified buyer<br>"The browns are awesome for eye shadow layers." · Kim H., verified buyer</p></details>
-    <details class="sh"><summary><span class="sw" style="background:#efe1e1"><img src="../a/tin-fl-t.webp" alt="Fallen Leaves tin" width="30" height="56" loading="lazy" fetchpriority="low"></span><div><b>Fallen Leaves</b><span class="dot" style="background:var(--fl)"></span><p>Deep cranberry. Dab it light on cheeks. Layer it on lips.</p><div class="use"><span>Cheeks</span><span>Lips</span></div></div></summary>
+    <details class="sh"><summary><span class="cs" style="background:#efe1e1"><img src="../a/tin-fl-t.webp" alt="Fallen Leaves tin" width="30" height="56" loading="lazy" fetchpriority="low"></span><div><b>Fallen Leaves</b><span class="dot" style="background:var(--fl)"></span><p>Deep cranberry. Dab it light on cheeks. Layer it on lips.</p><div class="use"><span>Cheeks</span><span>Lips</span></div></div></summary>
       <p class="how">"I'm fair with silver hair. I thought the Fallen Leaves and Coffee Bean might be too dark for me but I love them the best!" · Brenda, verified buyer</p></details>
-    <details class="sh"><summary><span class="sw" style="background:#f6e0e6"><img src="../a/tin-rk-t.webp" alt="Raspberry Kiss tin" width="30" height="56" loading="lazy" fetchpriority="low"></span><div><b>Raspberry Kiss</b><span class="dot" style="background:var(--rk)"></span><p>Berry pink. A glow on cheeks, a pop on lips.</p><div class="use"><span>Cheeks</span><span>Lips</span></div></div></summary>
+    <details class="sh"><summary><span class="cs" style="background:#f6e0e6"><img src="../a/tin-rk-t.webp" alt="Raspberry Kiss tin" width="30" height="56" loading="lazy" fetchpriority="low"></span><div><b>Raspberry Kiss</b><span class="dot" style="background:var(--rk)"></span><p>Berry pink. A glow on cheeks, a pop on lips.</p><div class="use"><span>Cheeks</span><span>Lips</span></div></div></summary>
       <p class="how">"Probably my favourite is the raspberry, the colour is vibrant and it sticks to the lips and does not bleed." · Victoria L., verified buyer</p></details>
-    <details class="sh kit"><summary><span class="sw" style="background:#f3e3d8"><img src="../a/tin-ts-t.webp" alt="Terracotta Sunset tin" width="30" height="56" loading="lazy" fetchpriority="low"></span><div><b>Terracotta Sunset</b><span class="dot" style="background:#b8683f"></span><span class="kt">In the Kit</span><p>Warm bronze. A sun-kissed glow.</p><div class="use"><span>Cheeks</span><span>Lids</span></div></div></summary>
+    <details class="sh kit"><summary><span class="cs" style="background:#f3e3d8"><img src="../a/tin-ts-t.webp" alt="Terracotta Sunset tin" width="30" height="56" loading="lazy" fetchpriority="low"></span><div><b>Terracotta Sunset</b><span class="dot" style="background:#b8683f"></span><span class="kt">In the Kit</span><p>Warm bronze. A sun-kissed glow.</p><div class="use"><span>Cheeks</span><span>Lids</span></div></div></summary>
       <p class="how">Comes in the Full Face Kit, with Rosewood and a free lip balm.</p></details>
-    <details class="sh kit"><summary><span class="sw" style="background:#f1dfdf"><img src="../a/tin-rw-t.webp" alt="Rosewood tin" width="30" height="56" loading="lazy" fetchpriority="low"></span><div><b>Rosewood</b><span class="dot" style="background:#a24a55"></span><span class="kt">In the Kit</span><p>Soft rose. An everyday lip and cheek colour.</p><div class="use"><span>Cheeks</span><span>Lips</span></div></div></summary>
+    <details class="sh kit"><summary><span class="cs" style="background:#f1dfdf"><img src="../a/tin-rw-t.webp" alt="Rosewood tin" width="30" height="56" loading="lazy" fetchpriority="low"></span><div><b>Rosewood</b><span class="dot" style="background:#a24a55"></span><span class="kt">In the Kit</span><p>Soft rose. An everyday lip and cheek colour.</p><div class="use"><span>Cheeks</span><span>Lips</span></div></div></summary>
       <p class="how">Comes in the Full Face Kit, with Terracotta Sunset and a free lip balm.</p></details>
   </div>
 <a class="pull" href="#packs"><span>Ready to pick your set?</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></a>
@@ -2273,8 +2310,8 @@ html{scroll-behavior:smooth}
         <span class="oc-body"><span class="rb" aria-hidden="true"></span>
         <span class="oc-main">
           <span class="oc-head"><b class="oc-name">Starter Trio</b><span class="oc-pr"><b class="oc-price">$30</b><small class="oc-unit">$10 a tin</small></span></span>
-          <span class="oc-subtxt">3 colours · Free shipping</span>
-          <p class="oc-notline">Not included: bronze shade, lip and cheek shade, free balm, $10 credit</p>
+          <span class="csrow" role="img" aria-label="3 colours: Hazelnut, Fallen Leaves, Raspberry Kiss"><span class="cs"><i style="background:#B2796E" aria-hidden="true"></i><span class="csn"><span class="vh">Hazelnut</span><span aria-hidden="true">Hazelnut</span></span></span><span class="cs"><i style="background:#974F57" aria-hidden="true"></i><span class="csn"><span class="vh">Fallen Leaves</span><span aria-hidden="true">Fallen Leaves</span></span></span><span class="cs"><i style="background:#983249" aria-hidden="true"></i><span class="csn"><span class="vh">Raspberry Kiss</span><span aria-hidden="true">Raspberry<br>Kiss</span></span></span></span>
+          <ul class="pk"><li><svg class="cpi" aria-hidden="true"><use href="#i-truck"/></svg><span>Free shipping</span></li></ul>
           <small class="oc-solo">Sold one by one: $74.85</small>
         </span></span>
       </label>
@@ -2291,12 +2328,8 @@ html{scroll-behavior:smooth}
         <span class="oc-main">
           <span class="oc-head"><b class="oc-name">Full Face Kit</b><span class="oc-pr"><b class="oc-price">$50</b><small class="oc-unit">$10 a tin</small></span></span>
           <span class="oc-more">Just $20 more</span>
-          <ul class="oc-list oc-has">
-            <li><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>5 colours</span></li>
-            <li><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Free lip balm</span></li>
-            <li><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>$10 off your next order of $35+</span></li>
-            <li><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Free shipping</span></li>
-          </ul>
+          <span class="csrow" role="img" aria-label="5 colours: Hazelnut, Fallen Leaves, Raspberry Kiss, plus Terracotta Sunset and Rosewood"><span class="cs"><i style="background:#B2796E" aria-hidden="true"></i><span class="csn"><span class="vh">Hazelnut</span><span aria-hidden="true">Hazelnut</span></span></span><span class="cs"><i style="background:#974F57" aria-hidden="true"></i><span class="csn"><span class="vh">Fallen Leaves</span><span aria-hidden="true">Fallen Leaves</span></span></span><span class="cs"><i style="background:#983249" aria-hidden="true"></i><span class="csn"><span class="vh">Raspberry Kiss</span><span aria-hidden="true">Raspberry<br>Kiss</span></span></span><span class="cs add"><i style="background:#C56053" aria-hidden="true"></i><span class="csn"><span class="vh">Terracotta Sunset</span><span aria-hidden="true">Terracotta</span></span></span><span class="cs add"><i style="background:#993334" aria-hidden="true"></i><span class="csn"><span class="vh">Rosewood</span><span aria-hidden="true">Rosewood</span></span></span></span>
+          <ul class="pk"><li><svg class="cpi" aria-hidden="true"><use href="#i-gift"/></svg><span>Free lip balm</span></li><li><svg class="cpi" aria-hidden="true"><use href="#i-tag"/></svg><span>$10 off your next $35+ order</span></li><li><svg class="cpi" aria-hidden="true"><use href="#i-truck"/></svg><span>Free shipping</span></li></ul>
           <details class="oc-in"><summary>What’s inside</summary>
             <ul>
               <li><b>Hazelnut, Fallen Leaves, Raspberry&nbsp;Kiss</b><span>The 3 colours in the Starter Trio</span></li>
@@ -2511,8 +2544,8 @@ html{scroll-behavior:smooth}
         <span class="oc-body"><span class="rb" aria-hidden="true"></span>
         <span class="oc-main">
           <span class="oc-head"><b class="oc-name">Starter Trio</b><span class="oc-pr"><b class="oc-price">$30</b><small class="oc-unit">$10 a tin</small></span></span>
-          <span class="oc-subtxt">3 colours · Free shipping</span>
-          <p class="oc-notline">Not included: bronze shade, lip and cheek shade, free balm, $10 credit</p>
+          <span class="csrow" role="img" aria-label="3 colours: Hazelnut, Fallen Leaves, Raspberry Kiss"><span class="cs"><i style="background:#B2796E" aria-hidden="true"></i><span class="csn"><span class="vh">Hazelnut</span><span aria-hidden="true">Hazelnut</span></span></span><span class="cs"><i style="background:#974F57" aria-hidden="true"></i><span class="csn"><span class="vh">Fallen Leaves</span><span aria-hidden="true">Fallen Leaves</span></span></span><span class="cs"><i style="background:#983249" aria-hidden="true"></i><span class="csn"><span class="vh">Raspberry Kiss</span><span aria-hidden="true">Raspberry<br>Kiss</span></span></span></span>
+          <ul class="pk"><li><svg class="cpi" aria-hidden="true"><use href="#i-truck"/></svg><span>Free shipping</span></li></ul>
           <small class="oc-solo">Sold one by one: $74.85</small>
         </span></span>
       </label>
@@ -2529,12 +2562,8 @@ html{scroll-behavior:smooth}
         <span class="oc-main">
           <span class="oc-head"><b class="oc-name">Full Face Kit</b><span class="oc-pr"><b class="oc-price">$50</b><small class="oc-unit">$10 a tin</small></span></span>
           <span class="oc-more">Just $20 more</span>
-          <ul class="oc-list oc-has">
-            <li><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>5 colours</span></li>
-            <li><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Free lip balm</span></li>
-            <li><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>$10 off your next order of $35+</span></li>
-            <li><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Free shipping</span></li>
-          </ul>
+          <span class="csrow" role="img" aria-label="5 colours: Hazelnut, Fallen Leaves, Raspberry Kiss, plus Terracotta Sunset and Rosewood"><span class="cs"><i style="background:#B2796E" aria-hidden="true"></i><span class="csn"><span class="vh">Hazelnut</span><span aria-hidden="true">Hazelnut</span></span></span><span class="cs"><i style="background:#974F57" aria-hidden="true"></i><span class="csn"><span class="vh">Fallen Leaves</span><span aria-hidden="true">Fallen Leaves</span></span></span><span class="cs"><i style="background:#983249" aria-hidden="true"></i><span class="csn"><span class="vh">Raspberry Kiss</span><span aria-hidden="true">Raspberry<br>Kiss</span></span></span><span class="cs add"><i style="background:#C56053" aria-hidden="true"></i><span class="csn"><span class="vh">Terracotta Sunset</span><span aria-hidden="true">Terracotta</span></span></span><span class="cs add"><i style="background:#993334" aria-hidden="true"></i><span class="csn"><span class="vh">Rosewood</span><span aria-hidden="true">Rosewood</span></span></span></span>
+          <ul class="pk"><li><svg class="cpi" aria-hidden="true"><use href="#i-gift"/></svg><span>Free lip balm</span></li><li><svg class="cpi" aria-hidden="true"><use href="#i-tag"/></svg><span>$10 off your next $35+ order</span></li><li><svg class="cpi" aria-hidden="true"><use href="#i-truck"/></svg><span>Free shipping</span></li></ul>
           <details class="oc-in"><summary>What’s inside</summary>
             <ul>
               <li><b>Hazelnut, Fallen Leaves, Raspberry&nbsp;Kiss</b><span>The 3 colours in the Starter Trio</span></li>
@@ -2570,12 +2599,14 @@ html{scroll-behavior:smooth}
 
 <dialog id="up" aria-labelledby="upH" tabindex="-1"><button class="x" type="button" aria-label="Close">×</button>
   <h3 id="upH">Add 2 more colours + a free balm for just $20?</h3>
-  <ul class="upv" aria-label="What you add">
-    <li><img src="n/up-ts.webp" alt="" width="208" height="362" loading="lazy"><span>Terracotta Sunset</span></li>
-    <li><img src="n/up-rw.webp" alt="" width="208" height="362" loading="lazy"><span>Rosewood</span></li>
-    <li class="balmcard"><span class="bicon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-gift"/></svg></span><span>Free lip balm</span></li>
+  <p class="upk">You add:</p>
+  <ul class="upv up4" aria-label="What you add">
+    <li class="cs"><span class="cub"><i class="cud" style="background:#C56053" aria-hidden="true"></i></span><span class="cul">Terracotta<br>Sunset</span></li>
+    <li class="cs"><span class="cub"><i class="cud" style="background:#993334" aria-hidden="true"></i></span><span class="cul">Rosewood</span></li>
+    <li class="cic"><span class="cub"><svg class="ui" aria-hidden="true"><use href="#i-gift"/></svg></span><span class="cul">Free lip<br>balm</span></li>
+    <li class="cic"><span class="cub"><svg class="ui" aria-hidden="true"><use href="#i-tag"/></svg></span><span class="cul">$10 off your<br>next $35+</span></li>
   </ul>
-  <p class="upt"><b>$10 off your next order of&nbsp;$35+</b>, plus<br>5 colours, a free balm and free shipping.<br><b class="tot">$50 total.</b></p>
+  <p class="upt">5 colours, a free balm and free shipping.<br><b class="tot">$50 total.</b></p>
   <a class="cta" id="upYes" href="https://naturallywyld.ca/cart/46636732252417:1,49513723461889:1,49513723101441:1,51349960294657:1?checkout">Yes, upgrade · $50</a>
   <a class="cta alt" id="upNo" href="https://naturallywyld.ca/cart/46636732252417:1?checkout">No thanks, keep my 3 · $30</a>
   <p class="cfn">Checkout may show $90 with $60 off. That is normal. You pay $30, or $50 with the upgrade.</p>
