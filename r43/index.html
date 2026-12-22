@@ -1538,6 +1538,8 @@ h1,.sec-h,.bb-title,.bb-price,.pt-name,.pt-price,.face-q,.rv-title,.ing-col h3{l
 @media(max-width:389px){.hero-media.is-kit .hero-shades .shade-name{font-size:9px;letter-spacing:-.02em}}
 @media(max-width:359px){.hero-media.is-kit .hero-shades .shade-name{font-size:8px;letter-spacing:-.025em}}
 @media(max-width:359px){.hero-media:not(.is-kit) .hero-shades .shade-name{font-size:10px;letter-spacing:-.02em}.hero-media:not(.is-kit) .hero-shades .shade-note{font-size:9.5px}}
+/* r43 fix: hide the shade names (keep their space, nothing jumps) while the real-skin photo is showing */
+.hero-media.hg-on-skin .hero-shades{visibility:hidden}
 </style>
 </head>
 <body>
@@ -2352,6 +2354,7 @@ h1,.sec-h,.bb-title,.bb-price,.pt-name,.pt-price,.face-q,.rv-title,.ing-col h3{l
       dots.forEach(function(d,i){ if(i===idx) d.setAttribute("aria-current","true"); else d.removeAttribute("aria-current"); });
       if(prev) prev.hidden = idx === 0;
       if(next) next.hidden = idx === dots.length - 1;
+      media.classList.toggle("hg-on-skin", idx > 0);
     }
     function go(i, smooth){
       i = Math.max(0, Math.min(dots.length - 1, i));
