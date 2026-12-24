@@ -4516,163 +4516,199 @@ html.tz-lock,html.tz-lock body{overflow:hidden}
 </script>
 
 <style id="wyld-exit-css">
-.wx-backdrop{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(28,18,22,.56);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .22s ease}
+.wx-backdrop{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(28,18,22,.58);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .22s ease}
 .wx-backdrop.is-open{opacity:1;pointer-events:auto}
 .wx-backdrop[hidden]{display:none!important}
-.wx-card{position:relative;width:100%;max-width:410px;background:#FAF7F4;border:1px solid rgba(140,36,70,.16);border-radius:22px;padding:28px 24px 22px;box-shadow:0 24px 60px rgba(24,12,18,.28);text-align:center;color:#1F1A1C;font-family:inherit;transform:translateY(10px) scale(.98);transition:transform .22s ease}
+.wx-card{position:relative;width:100%;max-width:420px;max-height:calc(100dvh - 32px);overflow-y:auto;background:#FAF7F4;border:1px solid rgba(140,36,70,.18);border-radius:22px;padding:26px 24px 20px;box-shadow:0 24px 64px rgba(24,12,18,.30);text-align:center;color:#1F1A1C;font-family:inherit;transform:translateY(10px) scale(.98);transition:transform .22s ease}
 .wx-backdrop.is-open .wx-card{transform:translateY(0) scale(1)}
-.wx-x{position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:999px;border:1px solid rgba(31,26,28,.12);background:#FFFFFF;color:#3D3337;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .15s ease,transform .15s ease}
+.wx-x{position:absolute;top:12px;right:12px;width:34px;height:34px;border-radius:999px;border:1px solid rgba(31,26,28,.12);background:#FFFFFF;color:#3D3337;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .15s ease}
 .wx-x:hover{background:#F3ECE6}
-.wx-badge{display:inline-block;background:rgba(140,36,70,.10);color:#8C2446;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:5px 12px;border-radius:999px;margin-bottom:12px}
-.wx-h{margin:0 0 10px;font-size:26px;line-height:1.15;font-weight:700;color:#1F1A1C;letter-spacing:-.02em}
-.wx-p{margin:0 0 16px;font-size:15px;line-height:1.45;color:#4D4347}
-.wx-list{list-style:none;margin:0 0 18px;padding:14px 16px;background:#FFFFFF;border:1px solid rgba(31,26,28,.08);border-radius:14px;text-align:left;font-size:14px;line-height:1.5;color:#2B2326}
+.wx-badge{display:inline-block;background:rgba(140,36,70,.10);color:#8C2446;font-size:10.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;padding:5px 12px;border-radius:999px;margin-bottom:11px}
+.wx-h{margin:0 0 8px;font-size:24px;line-height:1.15;font-weight:700;color:#1F1A1C;letter-spacing:-.02em}
+.wx-p{margin:0 0 14px;font-size:14.5px;line-height:1.42;color:#4D4347}
+.wx-list{list-style:none;margin:0 0 15px;padding:12px 14px;background:#FFFFFF;border:1px solid rgba(31,26,28,.08);border-radius:14px;text-align:left;font-size:13.5px;line-height:1.45;color:#2B2326}
 .wx-list li{display:flex;align-items:flex-start;gap:8px;padding:3px 0}
 .wx-list li span.wx-chk{color:#8C2446;font-weight:800;flex:0 0 auto}
-.wx-cta{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;padding:14px 18px;border-radius:14px;background:#8C2446;color:#FFFFFF!important;text-decoration:none;font-size:15px;font-weight:700;letter-spacing:.02em;box-shadow:0 8px 22px rgba(140,36,70,.26);transition:background .15s ease,transform .15s ease}
+.wx-price{display:flex;align-items:baseline;justify-content:center;gap:8px;margin:0 0 12px}
+.wx-now{font-size:30px;font-weight:800;color:#1F1A1C;letter-spacing:-.03em;line-height:1}
+.wx-was{font-size:15px;font-weight:500;color:#85787D;text-decoration:line-through}
+.wx-tag{font-size:11.5px;font-weight:700;color:#8C2446;background:rgba(140,36,70,.10);padding:3px 8px;border-radius:999px}
+.wx-cta{display:flex;align-items:center;justify-content:center;width:100%;min-height:50px;padding:13px 16px;border-radius:14px;background:#8C2446;color:#FFFFFF!important;text-decoration:none;font-size:14.5px;font-weight:700;letter-spacing:.02em;box-shadow:0 8px 22px rgba(140,36,70,.26);transition:background .15s ease,transform .15s ease}
 .wx-cta:hover{background:#761D3A;transform:translateY(-1px)}
-.wx-dismiss{display:inline-block;margin-top:12px;padding:6px 10px;background:none;border:0;color:#6E6368;font-size:13px;font-weight:500;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.wx-dismiss{display:inline-block;margin-top:10px;padding:5px 10px;background:none;border:0;color:#6E6368;font-size:12.5px;font-weight:500;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .wx-dismiss:hover{color:#1F1A1C}
-@media (max-width:420px){
-  .wx-card{padding:24px 18px 18px;border-radius:18px}
-  .wx-h{font-size:23px}
-  .wx-p{font-size:14px}
-  .wx-list{font-size:13.5px;padding:12px 14px}
-  .wx-cta{font-size:14px;padding:13px 14px}
+@media (max-width:400px){
+  .wx-backdrop{padding:12px}
+  .wx-card{padding:36px 16px 16px;border-radius:18px}
+  .wx-badge{font-size:9.5px;padding:4px 10px;margin-bottom:9px}
+  .wx-h{font-size:21px;margin-bottom:6px}
+  .wx-p{font-size:13.5px;margin-bottom:12px}
+  .wx-list{font-size:13px;padding:10px 12px;margin-bottom:12px}
+  .wx-now{font-size:27px}
+  .wx-cta{font-size:13.5px;min-height:46px;padding:12px 14px}
 }
 </style>
 <div id="wyld-exit-modal" class="wx-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="wxTitle">
   <div class="wx-card">
     <button type="button" class="wx-x" id="wxClose" aria-label="Close offer">
-      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
     </button>
-    <div class="wx-badge">BEFORE YOU GO</div>
-    <h2 class="wx-h" id="wxTitle">Take a free lip balm on us.</h2>
-    <p class="wx-p">Grab the 3-Pack Trio ($30) and we’ll include a full-size seasonal lip balm free — plus free Canadian shipping.</p>
+    <div class="wx-badge">BEFORE YOU GO · FREE GIFT UNLOCKED</div>
+    <h2 class="wx-h" id="wxTitle">Take a free lip balm with your&nbsp;$30&nbsp;Trio.</h2>
+    <p class="wx-p">Normally only in our $50 Kit — yours free if you grab the 3-Pack Trio today.</p>
     <ul class="wx-list">
-      <li><span class="wx-chk" aria-hidden="true">✓</span><span>3 full-size 7 g tins (Fallen Leaves, Raspberry Kiss &amp; Hazelnut)</span></li>
-      <li><span class="wx-chk" aria-hidden="true">✓</span><span>Free full-size seasonal lip balm</span></li>
-      <li><span class="wx-chk" aria-hidden="true">✓</span><span>Free shipping · Try risk-free</span></li>
+      <li><span class="wx-chk" aria-hidden="true">✓</span><span>3 full-size 7 g tins — Fallen Leaves, Raspberry Kiss &amp; Hazelnut (lasts months)</span></li>
+      <li><span class="wx-chk" aria-hidden="true">✓</span><span>Free full-size seasonal lip balm included</span></li>
+      <li><span class="wx-chk" aria-hidden="true">✓</span><span>Free Canadian shipping · Try risk-free · 1,500+ 5-star reviews</span></li>
     </ul>
+    <div class="wx-price">
+      <span class="wx-now">$30</span>
+      <span class="wx-was">$74.85+</span>
+      <span class="wx-tag">+ Free Lip Balm</span>
+    </div>
     <a class="wx-cta" id="wxCta" href="https://naturallywyld.ca/cart/46636732252417:1,51349960294657:1?checkout">CLAIM $30 TRIO + FREE LIP BALM →</a>
-    <button type="button" class="wx-dismiss" id="wxDismiss">No thanks, keep browsing</button>
+    <button type="button" class="wx-dismiss" id="wxDismiss">No thanks, I’ll pass on the free lip balm</button>
   </div>
 </div>
 <script id="wyld-exit-js">
+/* Conservative true-exit popup (no idle timer).
+   Desktop: top-edge mouseleave (clientY <= 12, moved within 300ms, >= 10s on page).
+   Mobile: popstate back-button guard (armed after interaction + >= 10s) + fast scroll-back-to-top exit
+           (velocity <= -1.15 px/ms into top 220px after >= 35% scroll & >= 10s).
+   Suppression: never in first 10s, never after checkout click or quantity stepper tap, never while
+                any video is actively unmuted/playing or tin zoom modal is open, once per session,
+                7-day quiet after close. Test: ?exit=1 or ?showpopup=1. Kill: ?nopopup=1. */
 (function(){
-  var modal=document.getElementById('wyld-exit-modal');
-  if(!modal) return;
-  var card=modal.querySelector('.wx-card');
-  var closeBtn=document.getElementById('wxClose');
-  var dismissBtn=document.getElementById('wxDismiss');
-  var ctaBtn=document.getElementById('wxCta');
-  var SESS_KEY='wyld_exit_shown_v1';
-  var QUIET_KEY='wyld_exit_quiet_v1';
-  var QUIET_MS=7*24*60*60*1000;
-  var clickedCheckout=false;
-  var opened=false;
-  var loadTs=Date.now();
-  var maxScrollPct=0;
-  var lastY=window.scrollY||0;
-  var upStartY=lastY;
-  var upStartTs=Date.now();
-  var idleTimer=null;
+  if (/(?:^|[?&])nopopup=1(?:&|$)/.test(location.search)) return;
+  var modal = document.getElementById('wyld-exit-modal');
+  if (!modal) return;
+  var card = modal.querySelector('.wx-card');
+  var closeBtn = document.getElementById('wxClose');
+  var dismissBtn = document.getElementById('wxDismiss');
+  var SS_SHOWN = 'wyld_exit_shown_v2';
+  var SS_BUY = 'wyld_exit_buy_v2';
+  var LS_QUIET = 'wyld_exit_quiet_v2';
+  var QUIET_MS = 7 * 24 * 60 * 60 * 1000;
+  var MIN_TIME = 10000;
+  var MOUSE_TOP = 12;
+  var UP_VEL = -1.15;
+  var TOP_ZONE = 220;
 
-  function markCheckout(){ clickedCheckout=true; }
-  document.addEventListener('click',function(e){
-    var a=e.target&&e.target.closest?e.target.closest('[data-checkout-btn], #stBtn, #wxCta'):null;
-    if(a) markCheckout();
-  },true);
+  var startTs = Date.now();
+  var opened = false;
+  var engagedBuy = false;
+  var lastMouseT = 0;
+  var lastY = window.pageYOffset || 0;
+  var lastT = Date.now();
+  var maxScrollPct = 0;
+  var backArmed = false;
 
-  function isQuiet(){
-    try{
-      if(sessionStorage.getItem(SESS_KEY)) return true;
-      var q=parseInt(localStorage.getItem(QUIET_KEY)||'0',10);
-      if(q && (Date.now()-q)<QUIET_MS) return true;
-    }catch(_){}
+  function ssGet(k){ try{ return sessionStorage.getItem(k); }catch(_){ return null; } }
+  function ssSet(k,v){ try{ sessionStorage.setItem(k,v); }catch(_){} }
+  function lsGet(k){ try{ return parseInt(localStorage.getItem(k)||'0',10)||0; }catch(_){ return 0; } }
+  function lsSet(k,v){ try{ localStorage.setItem(k,String(v)); }catch(_){} }
+
+  function isVideoActive(){
+    var vids = document.querySelectorAll('video');
+    for (var i = 0; i < vids.length; i++) {
+      if (!vids[i].muted && !vids[i].paused) return true;
+    }
+    if (document.querySelector('[data-vmute][aria-pressed="true"], #howUnboxMute[aria-pressed="true"]')) return true;
     return false;
   }
 
+  function isDialogOpen(){
+    return !!document.querySelector('.tz-modal.is-open');
+  }
+
   function canOpen(force){
-    if(opened) return false;
-    if(force) return true;
-    if(clickedCheckout) return false;
-    if(isQuiet()) return false;
-    var tz=document.querySelector('.tz-modal.is-open');
-    if(tz) return false;
+    if (opened) return false;
+    if (force) return true;
+    if (engagedBuy || ssGet(SS_BUY) === '1') return false;
+    if (ssGet(SS_SHOWN) === '1') return false;
+    if (Date.now() < lsGet(LS_QUIET)) return false;
+    if (Date.now() - startTs < MIN_TIME) return false;
+    if (isDialogOpen()) return false;
+    if (isVideoActive()) return false;
     return true;
   }
 
   function openModal(force){
-    if(!canOpen(force)) return;
-    opened=true;
-    if(idleTimer){ clearTimeout(idleTimer); idleTimer=null; }
-    if(!force){
-      try{ sessionStorage.setItem(SESS_KEY,'1'); }catch(_){}
-    }
-    modal.hidden=false;
+    if (!canOpen(force)) return;
+    opened = true;
+    if (!force) ssSet(SS_SHOWN, '1');
+    modal.hidden = false;
     requestAnimationFrame(function(){ modal.classList.add('is-open'); });
-    if(closeBtn) closeBtn.focus({preventScroll:true});
+    if (closeBtn) closeBtn.focus({preventScroll:true});
   }
 
   function closeModal(){
-    if(modal.hidden) return;
+    if (modal.hidden) return;
     modal.classList.remove('is-open');
-    modal.hidden=true;
-    try{
-      sessionStorage.setItem(SESS_KEY,'1');
-      localStorage.setItem(QUIET_KEY,String(Date.now()));
-    }catch(_){}
+    modal.hidden = true;
+    ssSet(SS_SHOWN, '1');
+    lsSet(LS_QUIET, Date.now() + QUIET_MS);
   }
 
-  if(closeBtn) closeBtn.addEventListener('click',closeModal);
-  if(dismissBtn) dismissBtn.addEventListener('click',closeModal);
-  modal.addEventListener('click',function(e){ if(card && !card.contains(e.target)) closeModal(); });
-  document.addEventListener('keydown',function(e){ if(!modal.hidden && e.key==='Escape'){ e.preventDefault(); closeModal(); } });
+  if (closeBtn) closeBtn.addEventListener('click', closeModal);
+  if (dismissBtn) dismissBtn.addEventListener('click', closeModal);
+  modal.addEventListener('click', function(e){ if (card && !card.contains(e.target)) closeModal(); });
+  document.addEventListener('keydown', function(e){ if (!modal.hidden && e.key === 'Escape') { e.preventDefault(); closeModal(); } });
 
-  // Instant test via ?exit=1
-  try{
-    var params=new URLSearchParams(window.location.search);
-    if(params.get('exit')==='1'){
-      setTimeout(function(){ openModal(true); }, 150);
-      return;
+  // Suppress after checkout click or quantity stepper interaction
+  document.addEventListener('click', function(e){
+    var el = e.target && e.target.closest ? e.target.closest('[data-checkout-btn], #stBtn, #wxCta, [data-qty-dec], [data-qty-inc], .qty-btn') : null;
+    if (el) {
+      engagedBuy = true;
+      ssSet(SS_BUY, '1');
     }
-  }catch(_){}
+  }, true);
 
-  // Desktop exit-intent: mouse leaves top edge after >= 6s
-  document.addEventListener('mouseout',function(e){
-    if(e.relatedTarget || e.toElement) return;
-    if(e.clientY<=8 && (Date.now()-loadTs)>=6000){ openModal(false); }
-  });
-
-  // Mobile exit-intent: fast upward scroll (>=180px within 350ms) after >=25% scroll
-  window.addEventListener('scroll',function(){
-    var y=window.scrollY||window.pageYOffset||0;
-    var docH=Math.max(1,document.documentElement.scrollHeight-window.innerHeight);
-    var pct=y/docH;
-    if(pct>maxScrollPct) maxScrollPct=pct;
-    var now=Date.now();
-    if(y<lastY){
-      if(now-upStartTs>350){ upStartY=lastY; upStartTs=now; }
-      if(maxScrollPct>=0.25 && (upStartY-y)>=180 && (now-upStartTs)<=350){
-        openModal(false);
-      }
-    }else{
-      upStartY=y; upStartTs=now;
-    }
-    lastY=y;
-  },{passive:true});
-
-  // Fallback mobile/desktop 28s idle with no checkout click
-  function resetIdle(){
-    if(opened || clickedCheckout) return;
-    if(idleTimer) clearTimeout(idleTimer);
-    idleTimer=setTimeout(function(){ openModal(false); }, 28000);
+  // Instant QA preview via ?exit=1 or ?showpopup=1
+  if (/(?:^|[?&])(?:exit|showpopup)=1(?:&|$)/.test(location.search)) {
+    setTimeout(function(){ openModal(true); }, 150);
+    return;
   }
-  ['scroll','touchstart','pointerdown','keydown','mousemove'].forEach(function(ev){
-    window.addEventListener(ev, resetIdle, {passive:true});
+
+  // Desktop: top-edge mouseleave (moved within 300ms, >= 10s on page)
+  document.addEventListener('mousemove', function(){ lastMouseT = Date.now(); }, {passive:true});
+  document.addEventListener('mouseleave', function(e){
+    if (e.clientY > MOUSE_TOP) return;
+    if (Date.now() - lastMouseT > 300) return;
+    openModal(false);
   });
-  resetIdle();
+
+  // Mobile: conservative back-button (popstate) guard — arms once after >=10s & user scrolled/interacted
+  function maybeArmBack(){
+    if (backArmed || opened || engagedBuy) return;
+    if (Date.now() - startTs < MIN_TIME) return;
+    if (ssGet(SS_SHOWN) === '1' || Date.now() < lsGet(LS_QUIET)) return;
+    backArmed = true;
+    try { history.pushState({wyldExitGuard: 1}, '', location.href); } catch(_){}
+  }
+  window.addEventListener('popstate', function(){
+    if (!backArmed) return;
+    backArmed = false;
+    openModal(false);
+  });
+
+  // Mobile: conservative fast scroll-back-to-top exit (>= 35% scroll depth, velocity <= -1.15 px/ms into top 220px)
+  window.addEventListener('scroll', function(){
+    var y = window.pageYOffset || 0;
+    var t = Date.now();
+    var dt = Math.max(t - lastT, 1);
+    var v = (y - lastY) / dt;
+    var docH = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    var pct = y / docH;
+    if (pct > maxScrollPct) maxScrollPct = pct;
+    lastY = y;
+    lastT = t;
+    if (maxScrollPct >= 0.15) maybeArmBack();
+    if (maxScrollPct < 0.35) return;
+    if (v > UP_VEL) return;
+    if (y > TOP_ZONE) return;
+    openModal(false);
+  }, {passive:true});
 })();
 </script>
 
