@@ -3623,6 +3623,157 @@ ul.hero-ticks, .buybox[data-buybox="hero"] > .hero-ticks, .hero-media .hero-tick
  margin-bottom:0!important;
 }
 [data-buybox="hero"] .pay + .bb-reassure{margin-top:10px!important}
+
+/* ══ r98: simpler, calmer offer cards ══ */
+[data-buybox] .pack-tiles{
+ grid-template-columns:minmax(0,.47fr) minmax(0,.53fr)!important;
+ gap:8px!important;align-items:stretch!important;
+}
+[data-buybox][data-buybox] .pack-tile.pack-tile{
+ background:#FFFFFF!important;background-image:none!important;
+ border:1.5px solid #DED8D2!important;box-shadow:none!important;
+ padding:16px!important;color:#302D2B!important;
+}
+[data-buybox][data-buybox] .pack-tile.pack-tile[aria-checked="true"]{
+ background:#FFFDF9!important;border-color:#9E2B4A!important;
+ box-shadow:inset 0 0 0 .5px #9E2B4A!important;
+}
+[data-buybox][data-buybox] .pack-tile.pack-tile .pt-name{color:#302D2B!important}
+[data-buybox][data-buybox] .pack-tile.pack-tile .pt-price{color:#9E2B4A!important}
+[data-buybox][data-buybox] .pack-tile.pack-tile .pt-was{color:#77716C!important}
+
+[data-buybox][data-buybox] .pack-tile.pack-tile .pt-list{
+ display:flex!important;flex-direction:column!important;
+ align-self:stretch!important;flex:1 1 auto!important;
+ margin:10px 0 0!important;padding:10px 0 0!important;
+ border-top:1px solid #EAE4DE!important;
+ gap:8px!important;justify-content:flex-start!important;
+ color:#302D2B!important;
+}
+[data-buybox][data-buybox] .pack-tile.pack-tile .pt-trio-title,
+[data-buybox][data-buybox] .pack-tile.pack-tile .pt-kit-title{
+ display:block!important;font-size:14px!important;font-weight:600!important;
+ line-height:1.25!important;letter-spacing:-.015em!important;
+ color:#302D2B!important;white-space:nowrap!important;margin:0!important;
+}
+[data-buybox][data-buybox] .pack-tile.pack-tile .pt-row{
+ display:flex!important;align-items:center!important;gap:5px!important;
+ margin:0!important;padding:0!important;
+ font-size:13px!important;line-height:1.25!important;
+ color:#302D2B!important;letter-spacing:-.01em!important;white-space:nowrap!important;
+}
+[data-buybox][data-buybox] .pack-tile.pack-tile .pt-row .pt-tx,
+[data-buybox][data-buybox] .pack-tile.pack-tile .pt-row.gift .pt-tx{
+ font-size:13px!important;font-weight:450!important;line-height:1.25!important;
+ color:#302D2B!important;letter-spacing:-.01em!important;
+}
+[data-buybox][data-buybox] .pack-tile.pack-tile .pt-row.gift .pt-tx{font-weight:500!important}
+[data-buybox][data-buybox] .pack-tile.pack-tile .pt-ck{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ flex:0 0 10px!important;width:10px!important;
+ color:#57514D!important;font-size:11px!important;line-height:1!important;
+}
+[data-buybox][data-buybox] .pack-tile.pack-tile .pt-kit-main .pt-tx{display:block!important;min-width:0!important}
+[data-buybox][data-buybox] .pack-tile.pack-tile .pt-kit-group{display:flex!important;flex-direction:column!important;min-width:0!important;gap:2px!important}
+[data-buybox][data-buybox] .pack-tile.pack-tile .pt-kit-extras{
+ display:block!important;width:100%!important;margin:0!important;padding:0 0 0 15px!important;
+ font-size:12px!important;font-weight:400!important;line-height:1.25!important;
+ letter-spacing:-.015em!important;color:#756F6A!important;
+ text-align:left!important;white-space:normal!important;text-wrap:balance;
+}
+[data-buybox][data-buybox] .pack-tile.pack-tile .pt-trio-shades{
+ display:flex!important;flex-direction:row!important;align-items:center!important;
+ gap:8px!important;margin:0!important;padding:2px 0!important;flex:0 0 auto!important;
+}
+[data-buybox][data-buybox] .pack-tile.pack-tile .pt-trio-shades .pt-dot{
+ display:block!important;flex:0 0 22px!important;width:22px!important;height:22px!important;
+ border-radius:50%!important;box-shadow:0 0 0 1px rgba(48,45,43,.10)!important;
+}
+[data-buybox][data-buybox] .pack-tile.pack-tile .pt-nudge{
+ display:block!important;align-self:stretch!important;
+ box-sizing:border-box!important;width:100%!important;
+ margin:8px 0 0!important;padding:6px 6px!important;
+ background:#F6F1EE!important;border:0!important;border-radius:8px!important;
+ color:#9E2B4A!important;font-size:12px!important;font-weight:600!important;
+ line-height:1.25!important;text-align:center!important;white-space:nowrap!important;
+}
+[data-buybox="hero"] .ship-dot{background:#9E2B4A!important}
+
+/* Group the Trio's shipping line at the bottom, aligned with the Kit pill area.
+   The spaces between its three items remain balanced. */
+[data-buybox][data-buybox] .pack-tile.pack-tile[data-pack="trio"] .pt-list{justify-content:space-between!important}
+
+@media(max-width:759px){
+ [data-buybox][data-buybox] .pack-tile.pack-tile{padding:12px 8px 11px!important}
+ [data-buybox][data-buybox] .pack-tile.pack-tile .pt-list{margin-top:7px!important;padding-top:7px!important;gap:7px!important}
+ [data-buybox][data-buybox] .pack-tile.pack-tile .pt-trio-title,
+ [data-buybox][data-buybox] .pack-tile.pack-tile .pt-kit-title{font-size:12px!important}
+ [data-buybox][data-buybox] .pack-tile.pack-tile .pt-row,
+ [data-buybox][data-buybox] .pack-tile.pack-tile .pt-row .pt-tx,
+ [data-buybox][data-buybox] .pack-tile.pack-tile .pt-row.gift .pt-tx{font-size:12px!important}
+ [data-buybox][data-buybox] .pack-tile.pack-tile .pt-kit-extras{font-size:12px!important;padding-left:0!important;white-space:nowrap!important}
+ [data-buybox][data-buybox] .pack-tile.pack-tile .pt-price,[data-buybox][data-buybox] .pack-tile.pack-tile .pt-price-row{margin-top:3px!important}
+ [data-buybox][data-buybox] .pack-tile.pack-tile .pt-nudge{margin-top:7px!important;padding:5px 4px!important;font-size:11px!important}
+}
+@media(max-width:389px){
+ [data-buybox] .pack-tiles{grid-template-columns:minmax(0,.46fr) minmax(0,.54fr)!important;gap:7px!important}
+ [data-buybox][data-buybox] .pack-tile.pack-tile{padding:11px 7px 10px!important}
+ [data-buybox][data-buybox] .pack-tile.pack-tile .pt-trio-title,
+ [data-buybox][data-buybox] .pack-tile.pack-tile .pt-kit-title{font-size:11px!important;letter-spacing:-.025em!important}
+ [data-buybox][data-buybox] .pack-tile.pack-tile .pt-row{gap:3px!important}
+ [data-buybox][data-buybox] .pack-tile.pack-tile .pt-ck{flex-basis:8px!important;width:8px!important;font-size:10px!important}
+ [data-buybox][data-buybox] .pack-tile.pack-tile .pt-row,
+ [data-buybox][data-buybox] .pack-tile.pack-tile .pt-row .pt-tx,
+ [data-buybox][data-buybox] .pack-tile.pack-tile .pt-row.gift .pt-tx{font-size:11.5px!important}
+ [data-buybox][data-buybox] .pack-tile.pack-tile .pt-list{gap:6px!important}
+ [data-buybox][data-buybox] .pack-tile.pack-tile .pt-kit-extras{font-size:11px!important;letter-spacing:-.025em!important}
+ [data-buybox][data-buybox] .pack-tile.pack-tile .pt-nudge{margin-top:6px!important}
+ [data-buybox][data-buybox] .pack-tile.pack-tile .pt-trio-shades .pt-dot{flex-basis:20px!important;width:20px!important;height:20px!important}
+}
+@media(max-width:339px){
+ [data-buybox][data-buybox] .pack-tile.pack-tile{padding-left:5px!important;padding-right:5px!important}
+ [data-buybox][data-buybox] .pack-tile.pack-tile .pt-trio-title,
+ [data-buybox][data-buybox] .pack-tile.pack-tile .pt-kit-title{font-size:10px!important}
+ [data-buybox][data-buybox] .pack-tile.pack-tile .pt-row,
+ [data-buybox][data-buybox] .pack-tile.pack-tile .pt-row .pt-tx,
+ [data-buybox][data-buybox] .pack-tile.pack-tile .pt-row.gift .pt-tx{font-size:10.5px!important}
+ [data-buybox][data-buybox] .pack-tile.pack-tile .pt-kit-title{white-space:normal!important}
+}
+
+/* Keep cards compact overall while preserving internal spacing */
+[data-buybox][data-buybox] .pack-tile.pack-tile[data-pack="trio"] .pt-list{justify-content:flex-start!important;gap:8px!important}
+[data-buybox][data-buybox] .pack-tile.pack-tile[data-pack="trio"] .pt-trio-shades{
+ flex:1 1 auto!important;justify-content:center!important;align-items:center!important;
+ background:#F6F1EE!important;border-radius:8px!important;padding:8px!important;
+ gap:0!important;min-height:36px!important;
+}
+[data-buybox][data-buybox] .pack-tile.pack-tile[data-pack="trio"] .pt-trio-shades .pt-dot{
+ flex:0 0 32px!important;width:32px!important;height:32px!important;
+ box-shadow:0 0 0 2px #F6F1EE!important;
+}
+[data-buybox][data-buybox] .pack-tile.pack-tile[data-pack="trio"] .pt-trio-shades .pt-dot + .pt-dot{margin-left:8px!important}
+[data-buybox][data-buybox] .pack-tile.pack-tile[data-pack="trio"] .pt-trio-ship{margin-bottom:3px!important}
+
+@media(max-width:759px){
+ [data-buybox][data-buybox] .pack-tile.pack-tile .pt-list{margin-top:6px!important;padding-top:6px!important}
+ [data-buybox][data-buybox] .pack-tile.pack-tile .pt-nudge{padding-top:4px!important;padding-bottom:4px!important}
+ [data-buybox][data-buybox] .pack-tile.pack-tile .pt-price{line-height:1!important;margin-top:3px!important}
+ [data-buybox][data-buybox] .pack-tile.pack-tile .pt-price-row{margin-top:3px!important}
+}
+@media(min-width:390px) and (max-width:759px){
+ [data-buybox] .pack-tiles{grid-template-columns:minmax(0,.465fr) minmax(0,.535fr)!important}
+ [data-buybox][data-buybox] .pack-tile.pack-tile .pt-trio-title,[data-buybox][data-buybox] .pack-tile.pack-tile .pt-kit-title{letter-spacing:-.025em!important}
+}
+@media(max-width:389px){
+ [data-buybox][data-buybox] .pack-tile.pack-tile{padding-top:10px!important;padding-bottom:9px!important}
+ [data-buybox][data-buybox] .pack-tile.pack-tile[data-pack="trio"] .pt-list{gap:6px!important}
+ [data-buybox][data-buybox] .pack-tile.pack-tile[data-pack="trio"] .pt-trio-shades .pt-dot{
+   flex:0 0 28px!important;width:28px!important;height:28px!important;
+ }
+}
+@media(max-width:359px){
+ [data-buybox][data-buybox] .pack-tile.pack-tile .pt-kit-extras{white-space:normal!important;font-size:12px!important}
+}
 </style>
 <style id="mcc-try-hide-app-widgets">.upcart-sticky-widget,[class*="upcart-sticky-widget"],iframe#chat-button,[class*="gorgias-chat"],#gorgias-chat-container{display:none !important;visibility:hidden !important}</style>
 
@@ -3710,8 +3861,8 @@ ul.hero-ticks, .buybox[data-buybox="hero"] > .hero-ticks, .hero-media .hero-tick
                 <span class="pt-name">3-Pack Trio</span>
                 <span class="pt-price">$30 <s class="pt-was" aria-label="Bought one by one: $74.85">$74.85</s></span>
                 <span class="pt-list">
-                  <span class="pt-trio-title">3 full-size best-sellers (7 g)</span>
-                  <span class="pt-trio-shades"><span class="pt-shade"><span class="pt-dot" style="background:#673338" aria-hidden="true"></span>Fallen Leaves</span><span class="pt-shade"><span class="pt-dot" style="background:#8E3A49" aria-hidden="true"></span>Raspberry Kiss</span><span class="pt-shade"><span class="pt-dot" style="background:#7C5143" aria-hidden="true"></span>Hazelnut</span></span>
+                  <span class="pt-trio-title">3 best-selling shades</span>
+                  <span class="pt-trio-shades" role="img" aria-label="Fallen Leaves, Raspberry Kiss and Hazelnut"><span class="pt-dot" title="Fallen Leaves" style="background:#673338" aria-hidden="true"></span><span class="pt-dot" title="Raspberry Kiss" style="background:#8E3A49" aria-hidden="true"></span><span class="pt-dot" title="Hazelnut" style="background:#7C5143" aria-hidden="true"></span></span>
                   <span class="pt-row pt-trio-ship"><span class="pt-ck" aria-hidden="true">✓</span><span class="pt-tx">Free shipping</span></span>
                 </span>
               </button>
@@ -3721,9 +3872,9 @@ ul.hero-ticks, .buybox[data-buybox="hero"] > .hero-ticks, .hero-media .hero-tick
                 <span class="pt-name">5-Pack Kit</span>
                 <span class="pt-price">$50 <s class="pt-was" aria-label="5 tins bought one by one: $124.75">$124.75</s></span>
                 <span class="pt-list">
-                  <span class="pt-kit-group"><span class="pt-row pt-kit-main"><span class="pt-ck" aria-hidden="true">✓</span><span class="pt-tx"><span class="pt-kit-title">The 3-Pack + 2 more shades</span></span></span><span class="pt-kit-extras"><span class="pt-kit-dots" aria-hidden="true"><span class="pt-dot" style="background:#832E26"></span><span class="pt-dot" style="background:#A45243"></span></span><span><i class="pt-dot pt-extra-dot" aria-hidden="true" style="background:#832E26"></i>Rosewood<span class="pt-extra-amp"> &amp; </span><br class="pt-extra-br"><i class="pt-dot pt-extra-dot" aria-hidden="true" style="background:#A45243"></i>Terracotta Sunset</span></span></span>
+                  <span class="pt-kit-group"><span class="pt-row pt-kit-main"><span class="pt-ck" aria-hidden="true">✓</span><span class="pt-tx"><span class="pt-kit-title">The 3-Pack + 2 more shades</span></span></span><span class="pt-kit-extras">Rosewood &amp; Terracotta Sunset</span></span>
                   <span class="pt-row gift pt-seasonal"><span class="pt-ck" aria-hidden="true">✓</span><span class="pt-tx">Free seasonal lip balm</span></span>
-                  <span class="pt-row gift"><span class="pt-ck" aria-hidden="true">✓</span><span class="pt-tx">$10 next-order credit</span></span>
+                  <span class="pt-row gift"><span class="pt-ck" aria-hidden="true">✓</span><span class="pt-tx">$10 off your next order</span></span>
                   <span class="pt-row gift"><span class="pt-ck" aria-hidden="true">✓</span><span class="pt-tx">Free shipping</span></span>
                 </span>
                 <span class="pt-nudge">🎁 Plus $30+ in bonuses</span>
@@ -4273,8 +4424,8 @@ ul.hero-ticks, .buybox[data-buybox="hero"] > .hero-ticks, .hero-media .hero-tick
                 <span class="pt-was">$74.85</span>
               </div>
               <div class="pt-list">
-                <span class="pt-trio-title">3 full-size best-sellers (7 g)</span>
-                  <span class="pt-trio-shades"><span class="pt-shade"><span class="pt-dot" style="background:#673338" aria-hidden="true"></span>Fallen Leaves</span><span class="pt-shade"><span class="pt-dot" style="background:#8E3A49" aria-hidden="true"></span>Raspberry Kiss</span><span class="pt-shade"><span class="pt-dot" style="background:#7C5143" aria-hidden="true"></span>Hazelnut</span></span>
+                <span class="pt-trio-title">3 best-selling shades</span>
+                  <span class="pt-trio-shades" role="img" aria-label="Fallen Leaves, Raspberry Kiss and Hazelnut"><span class="pt-dot" title="Fallen Leaves" style="background:#673338" aria-hidden="true"></span><span class="pt-dot" title="Raspberry Kiss" style="background:#8E3A49" aria-hidden="true"></span><span class="pt-dot" title="Hazelnut" style="background:#7C5143" aria-hidden="true"></span></span>
                 <span class="pt-row pt-trio-ship"><span class="pt-ck" aria-hidden="true">✓</span><span class="pt-tx">Free shipping</span></span>
               </div>
             </button>
@@ -4290,9 +4441,9 @@ ul.hero-ticks, .buybox[data-buybox="hero"] > .hero-ticks, .hero-media .hero-tick
                 <span class="pt-was">$124.75</span>
               </div>
               <div class="pt-list">
-                <span class="pt-kit-group"><span class="pt-row pt-kit-main"><span class="pt-ck" aria-hidden="true">✓</span><span class="pt-tx"><span class="pt-kit-title">The 3-Pack + 2 more shades</span></span></span><span class="pt-kit-extras"><span class="pt-kit-dots" aria-hidden="true"><span class="pt-dot" style="background:#832E26"></span><span class="pt-dot" style="background:#A45243"></span></span><span><i class="pt-dot pt-extra-dot" aria-hidden="true" style="background:#832E26"></i>Rosewood<span class="pt-extra-amp"> &amp; </span><br class="pt-extra-br"><i class="pt-dot pt-extra-dot" aria-hidden="true" style="background:#A45243"></i>Terracotta Sunset</span></span></span>
+                <span class="pt-kit-group"><span class="pt-row pt-kit-main"><span class="pt-ck" aria-hidden="true">✓</span><span class="pt-tx"><span class="pt-kit-title">The 3-Pack + 2 more shades</span></span></span><span class="pt-kit-extras">Rosewood &amp; Terracotta Sunset</span></span>
                 <span class="pt-row gift pt-seasonal"><span class="pt-ck" aria-hidden="true">✓</span><span class="pt-tx">Free seasonal lip balm</span></span>
-                <span class="pt-row gift"><span class="pt-ck" aria-hidden="true">✓</span><span class="pt-tx">$10 next-order credit</span></span>
+                <span class="pt-row gift"><span class="pt-ck" aria-hidden="true">✓</span><span class="pt-tx">$10 off your next order</span></span>
                 <span class="pt-row gift"><span class="pt-ck" aria-hidden="true">✓</span><span class="pt-tx">Free shipping</span></span>
               </div>
               <span class="pt-nudge">🎁 Plus $30+ in bonuses</span>
