@@ -3450,6 +3450,18 @@ html.tz-lock,html.tz-lock body{overflow:hidden}
 @media(max-width:374px){
  [data-buybox] .pack-tile[data-pack="kit"] .pt-kit-extras{font-size:10px;letter-spacing:-.02em}
 }
+
+/* r96: distribute Trio lines evenly */
+[data-buybox] .pack-tile[data-pack="trio"] .pt-list{
+  flex:1 1 auto;
+  justify-content:space-between;
+}
+[data-buybox] .pack-tile[data-pack="trio"] .pt-trio-shades{
+  display:contents;
+}
+[data-buybox] .pack-tile[data-pack="trio"] .pt-trio-ship{
+  margin-top:0!important;
+}
 </style>
 <style id="mcc-try-hide-app-widgets">.upcart-sticky-widget,[class*="upcart-sticky-widget"],iframe#chat-button,[class*="gorgias-chat"],#gorgias-chat-container{display:none !important;visibility:hidden !important}</style>
 
