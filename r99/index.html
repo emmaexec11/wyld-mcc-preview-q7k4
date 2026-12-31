@@ -3837,6 +3837,53 @@ ul.hero-ticks, .buybox[data-buybox="hero"] > .hero-ticks, .hero-media .hero-tick
 [data-buybox][data-buybox] .pack-tile.pack-tile[data-pack="kit"] .pt-list{border-top-color:#E4E4E7!important}
 [data-buybox][data-buybox] .pack-tile.pack-tile[data-pack="kit"] .pt-kit-extras{color:#71717A!important}
 [data-buybox][data-buybox] .pack-tile.pack-tile[data-pack="kit"] .pt-was{color:#71717A!important}
+
+/* r99-final-3: Trio size and clearer shade names on very small screens */
+[data-buybox][data-buybox] .pack-tile.pack-tile[data-pack="trio"] .pt-list{container-type:inline-size;container-name:trio-list}
+[data-buybox][data-buybox] .pack-tile.pack-tile[data-pack="trio"] .pt-trio-title .pt-trio-detail{display:inline;font:inherit;color:inherit;letter-spacing:inherit}
+@container trio-list (max-width:209px){
+ [data-buybox][data-buybox] .pack-tile.pack-tile[data-pack="trio"] .pt-trio-title .pt-trio-detail{display:block!important;font-size:11px!important;font-weight:400!important;color:#71717A!important;letter-spacing:0!important;line-height:1.1!important;margin:1px 0 0!important}
+}
+@media(max-width:759px){
+ @container trio-list (min-width:177px){
+  [data-buybox][data-buybox] .pack-tile.pack-tile[data-pack="trio"] .pt-trio-title .pt-trio-detail{display:inline;font:inherit;color:inherit;letter-spacing:inherit;margin-top:0}
+ }
+}
+@media(max-width:339.98px){
+ [data-buybox][data-buybox] .pack-tile.pack-tile[data-pack="trio"] .pt-dot-name{font-size:9.5px!important}
+ [data-buybox][data-buybox] .pack-tile.pack-tile[data-pack="trio"] .pt-trio-shades .pt-dot{flex:0 0 16px!important;width:16px!important;height:16px!important}
+}
+
+@container trio-list (min-width:210px){
+ [data-buybox][data-buybox] .pack-tile.pack-tile[data-pack="trio"] .pt-trio-title .pt-trio-detail{display:inline!important}
+}
+@container trio-list (max-width:209px){
+ [data-buybox][data-buybox] .pack-tile.pack-tile[data-pack="trio"] .pt-trio-title .pt-trio-detail{font-size:12px!important}
+ [data-buybox][data-buybox] .pack-tile.pack-tile[data-pack="trio"] .pt-trio-title{margin-bottom:-2px!important}
+}
+@media(max-width:759px){
+ @container trio-list (max-width:209px){
+  [data-buybox][data-buybox] .pack-tile.pack-tile[data-pack="trio"] .pt-trio-title .pt-trio-detail{font-size:11px!important}
+ }
+ @container trio-list (min-width:177px){
+  [data-buybox][data-buybox] .pack-tile.pack-tile[data-pack="trio"] .pt-trio-title .pt-trio-detail{display:inline!important;font-size:inherit!important;font-weight:inherit!important;color:inherit!important;letter-spacing:inherit!important;line-height:inherit!important;margin:0!important}
+  [data-buybox][data-buybox] .pack-tile.pack-tile[data-pack="trio"] .pt-trio-title{margin-bottom:0!important}
+ }
+}
+@media(max-width:389px){
+ @container trio-list (max-width:209px){
+  [data-buybox][data-buybox] .pack-tile.pack-tile[data-pack="trio"] .pt-trio-title{line-height:1.15!important;margin-bottom:-2px!important}
+  [data-buybox][data-buybox] .pack-tile.pack-tile[data-pack="trio"] .pt-trio-title .pt-trio-detail{font-size:10px!important;margin-top:2px!important}
+ }
+}
+@media(max-width:339.98px){
+ @container trio-list (max-width:209px){
+  [data-buybox][data-buybox] .pack-tile.pack-tile[data-pack="trio"] .pt-trio-title .pt-trio-detail{font-size:9px!important}
+ }
+}
+@media(min-width:340px) and (max-width:359.98px){
+ [data-buybox][data-buybox] .pack-tile.pack-tile[data-pack="trio"] .pt-dot-name{font-size:10px!important}
+}
 </style>
 <style id="mcc-try-hide-app-widgets">.upcart-sticky-widget,[class*="upcart-sticky-widget"],iframe#chat-button,[class*="gorgias-chat"],#gorgias-chat-container{display:none !important;visibility:hidden !important}</style>
 
@@ -3924,7 +3971,7 @@ ul.hero-ticks, .buybox[data-buybox="hero"] > .hero-ticks, .hero-media .hero-tick
                 <span class="pt-name">3-Pack Trio</span>
                 <span class="pt-price">$30 <s class="pt-was" aria-label="Bought one by one: $74.85">$74.85</s></span>
                 <span class="pt-list">
-                  <span class="pt-trio-title">3 full-size best-sellers</span>
+                  <span class="pt-trio-title">Our 3 best-sellers <span class="pt-trio-detail">(full-size 7 g)</span></span>
                   <span class="pt-trio-shades" role="list" aria-label="Included shades"><span class="pt-dot-item" role="listitem"><span class="pt-dot" style="background:#673338" aria-hidden="true"></span><span class="pt-dot-name">Fallen <br>Leaves</span></span><span class="pt-dot-item" role="listitem"><span class="pt-dot" style="background:#8E3A49" aria-hidden="true"></span><span class="pt-dot-name">Raspberry <br>Kiss</span></span><span class="pt-dot-item" role="listitem"><span class="pt-dot" style="background:#7C5143" aria-hidden="true"></span><span class="pt-dot-name">Hazelnut</span></span></span>
                   <span class="pt-row pt-trio-ship"><span class="pt-ck" aria-hidden="true">✓</span><span class="pt-tx">Free shipping</span></span>
                 </span>
@@ -4487,7 +4534,7 @@ ul.hero-ticks, .buybox[data-buybox="hero"] > .hero-ticks, .hero-media .hero-tick
                 <span class="pt-was">$74.85</span>
               </div>
               <div class="pt-list">
-                <span class="pt-trio-title">3 full-size best-sellers</span>
+                <span class="pt-trio-title">Our 3 best-sellers <span class="pt-trio-detail">(full-size 7 g)</span></span>
                   <span class="pt-trio-shades" role="list" aria-label="Included shades"><span class="pt-dot-item" role="listitem"><span class="pt-dot" style="background:#673338" aria-hidden="true"></span><span class="pt-dot-name">Fallen <br>Leaves</span></span><span class="pt-dot-item" role="listitem"><span class="pt-dot" style="background:#8E3A49" aria-hidden="true"></span><span class="pt-dot-name">Raspberry <br>Kiss</span></span><span class="pt-dot-item" role="listitem"><span class="pt-dot" style="background:#7C5143" aria-hidden="true"></span><span class="pt-dot-name">Hazelnut</span></span></span>
                 <span class="pt-row pt-trio-ship"><span class="pt-ck" aria-hidden="true">✓</span><span class="pt-tx">Free shipping</span></span>
               </div>
