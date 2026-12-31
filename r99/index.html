@@ -3777,48 +3777,66 @@ ul.hero-ticks, .buybox[data-buybox="hero"] > .hero-ticks, .hero-media .hero-tick
 
 /* ══ r99: named Trio shades and more visible Made in Canada ══ */
 [data-buybox][data-buybox] .pack-tile.pack-tile[data-pack="trio"] .pt-trio-shades{
- display:grid!important;grid-template-columns:minmax(0,37fr) minmax(0,53fr) minmax(0,49fr)!important;
- align-items:center!important;justify-content:center!important;
- padding:6px 2px!important;gap:3px!important;box-sizing:border-box!important;
+ display:grid!important;grid-template-columns:repeat(3,1fr)!important;
+ align-items:start!important;align-content:center!important;justify-content:center!important;justify-items:stretch!important;
+ padding:6px 4px!important;margin-left:0!important;margin-right:0!important;
+ gap:0!important;box-sizing:border-box!important;
 }
 [data-buybox][data-buybox] .pack-tile.pack-tile[data-pack="trio"] .pt-dot-item{
  display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;
- align-self:center!important;min-width:0!important;text-align:center!important;gap:5px!important;
+ align-self:stretch!important;justify-self:stretch!important;min-width:0!important;contain:inline-size!important;
+ text-align:center!important;gap:5px!important;margin:0!important;padding:0!important;
 }
 [data-buybox][data-buybox] .pack-tile.pack-tile[data-pack="trio"] .pt-trio-shades .pt-dot{
  display:block!important;flex:0 0 20px!important;width:20px!important;height:20px!important;margin:0!important;
 }
-[data-buybox][data-buybox] .pack-tile.pack-tile[data-pack="trio"] .pt-trio-shades .pt-dot + .pt-dot{margin-left:0!important}
 [data-buybox][data-buybox] .pack-tile.pack-tile[data-pack="trio"] .pt-dot-name{
  display:block!important;font-size:12px!important;font-weight:500!important;
  line-height:1.15!important;letter-spacing:-.025em!important;color:#302D2B!important;
  text-align:center!important;white-space:nowrap!important;height:2.3em!important;
+ width:100%!important;margin:0!important;padding:0!important;
 }
 .bb-canada{display:inline-flex;align-items:center;gap:3px;white-space:nowrap;font-weight:600;vertical-align:middle;color:#302D2B}
 .bb-guarantee .bb-maple{display:inline-block;flex:0 0 13px;width:13px;height:13px;fill:#D52B1E;vertical-align:middle}
 
 @media(max-width:759px){
  [data-buybox][data-buybox] .pack-tile.pack-tile[data-pack="trio"] .pt-dot-name{font-size:11px!important}
+ [data-buybox][data-buybox] .pack-tile.pack-tile[data-pack="trio"] .pt-trio-shades{margin-left:-3px!important;margin-right:-3px!important;padding:6px 1px!important}
 }
 @media(min-width:360px) and (max-width:759px){
  [data-buybox][data-buybox] .pack-tiles{grid-template-columns:minmax(0,.48fr) minmax(0,.52fr)!important;gap:6px!important}
  [data-buybox][data-buybox] .pack-tile.pack-tile[data-pack="kit"]{padding-left:6px!important;padding-right:6px!important}
- [data-buybox][data-buybox] .pack-tile.pack-tile[data-pack="trio"] .pt-trio-shades{margin-left:-3px!important;margin-right:-3px!important;padding:6px 4px!important;gap:6px!important}
 }
 @media(max-width:389px){
- [data-buybox][data-buybox] .pack-tile.pack-tile[data-pack="trio"] .pt-trio-shades{padding:6px 3px!important;gap:5px!important}
+ [data-buybox][data-buybox] .pack-tile.pack-tile[data-pack="trio"] .pt-trio-shades{margin-left:-4px!important;margin-right:-4px!important;padding:6px 0!important}
+ [data-buybox][data-buybox] .pack-tile.pack-tile[data-pack="trio"] .pt-dot-name{font-weight:400!important;letter-spacing:-.04em!important}
 }
-@media(min-width:414px) and (max-width:759px){
+@media(min-width:360px) and (max-width:389px){
+ [data-buybox][data-buybox] .pack-tiles{grid-template-columns:minmax(0,.488fr) minmax(0,.512fr)!important}
+ [data-buybox][data-buybox] .pack-tile.pack-tile[data-pack="kit"]{padding-left:5px!important;padding-right:5px!important}
+}
+@media(min-width:430px) and (max-width:759px){
  [data-buybox][data-buybox] .pack-tile.pack-tile[data-pack="trio"] .pt-dot-name{font-size:12px!important}
 }
-@media(max-width:359.98px){
- [data-buybox][data-buybox] .pack-tile.pack-tile[data-pack="trio"] .pt-trio-shades{margin:0!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;padding:3px 3px!important;gap:3px!important}
- [data-buybox][data-buybox] .pack-tile.pack-tile[data-pack="trio"] .pt-dot-item{flex-direction:row!important;align-self:stretch!important;gap:6px!important;justify-content:flex-start!important}
- [data-buybox][data-buybox] .pack-tile.pack-tile[data-pack="trio"] .pt-dot-item{margin:0!important;align-self:auto!important;width:100%!important;padding-left:10px!important;box-sizing:border-box!important}
- [data-buybox][data-buybox] .pack-tile.pack-tile[data-pack="trio"] .pt-trio-shades .pt-dot{flex:0 0 12px!important;width:12px!important;height:12px!important}
- [data-buybox][data-buybox] .pack-tile.pack-tile[data-pack="trio"] .pt-dot-name{height:auto!important}
- [data-buybox][data-buybox] .pack-tile.pack-tile[data-pack="trio"] .pt-dot-name br{display:none}
+
+/* Cool neutral card colours in both top and bottom sections */
+[data-buybox][data-buybox] .pack-tile.pack-tile{
+ background:#FFFFFF!important;background-image:none!important;border-color:#E0E0E3!important;
 }
+[data-buybox][data-buybox] .pack-tile.pack-tile[aria-checked="true"]{
+ background:#FFFFFF!important;background-image:none!important;border-color:#9E2B4A!important;
+}
+[data-buybox][data-buybox] .pack-tile.pack-tile[data-pack="trio"] .pt-trio-shades,
+[data-buybox][data-buybox] .pack-tile.pack-tile[data-pack="trio"] .pt-nudge{background:#F4F4F5!important;background-image:none!important}
+[data-buybox][data-buybox] .pack-tile.pack-tile[data-pack="trio"] .pt-trio-shades .pt-dot{box-shadow:0 0 0 2px #F4F4F5!important}
+[data-buybox][data-buybox] .pack-tile.pack-tile[data-pack="trio"] .pt-list{border-top-color:#E4E4E7!important}
+[data-buybox][data-buybox] .pack-tile.pack-tile[data-pack="trio"] .pt-kit-extras{color:#71717A!important}
+[data-buybox][data-buybox] .pack-tile.pack-tile[data-pack="trio"] .pt-was{color:#71717A!important}
+
+[data-buybox][data-buybox] .pack-tile.pack-tile[data-pack="kit"] .pt-nudge{background:#F4F4F5!important;background-image:none!important}
+[data-buybox][data-buybox] .pack-tile.pack-tile[data-pack="kit"] .pt-list{border-top-color:#E4E4E7!important}
+[data-buybox][data-buybox] .pack-tile.pack-tile[data-pack="kit"] .pt-kit-extras{color:#71717A!important}
+[data-buybox][data-buybox] .pack-tile.pack-tile[data-pack="kit"] .pt-was{color:#71717A!important}
 </style>
 <style id="mcc-try-hide-app-widgets">.upcart-sticky-widget,[class*="upcart-sticky-widget"],iframe#chat-button,[class*="gorgias-chat"],#gorgias-chat-container{display:none !important;visibility:hidden !important}</style>
 
