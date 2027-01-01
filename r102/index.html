@@ -4354,6 +4354,37 @@ ul.hero-ticks, .buybox[data-buybox="hero"] > .hero-ticks, .hero-media .hero-tick
                 <span class="pt-nudge">🎁 $30+ in free bonuses</span>
               </button>
             </div>
+<script id="r102-align-dots">
+(function(){
+ function align(){
+  document.querySelectorAll('[data-buybox]').forEach(function(bb){
+   var kit=bb.querySelector('.pt-kit-dot');
+   var items=bb.querySelectorAll('.pt-trio-shades .pt-dot-item');
+   if(!kit||!items.length)return;
+   items.forEach(function(item){item.style.transform='';});
+   var dot=items[0].querySelector('.pt-dot');
+   if(!dot)return;
+   var delta=kit.getBoundingClientRect().top-dot.getBoundingClientRect().top;
+   items.forEach(function(item){item.style.transform='translateY('+delta.toFixed(2)+'px)';});
+  });
+ }
+ align();
+ window.addEventListener('load',align);
+ window.addEventListener('resize',align);
+ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(align);
+ if(window.ResizeObserver){
+  var ro=new ResizeObserver(align);
+  var seen=new Set();
+  var observe=function(){
+   document.querySelectorAll('[data-buybox] .pack-tiles').forEach(function(el){if(!seen.has(el)){seen.add(el);ro.observe(el);}});
+  };
+  observe();
+  document.addEventListener('DOMContentLoaded',function(){align();observe();});
+ }else{
+  document.addEventListener('DOMContentLoaded',align);
+ }
+})();
+</script>
 
             <div class="bb-swatches" aria-label="Included colours">
               <span class="bb-sw"><span class="swatch" style="background:#7C5143"></span>Hazelnut</span>
